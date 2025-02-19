@@ -41,14 +41,14 @@ actor "event planner" as eventPlanner
 ' list all use cases in package
 package NextGenPOS{
 
-    usecase "Start student session" as startStudentSession
-    usecase "Filter events" as filterEvents
-    usecase "RSVP" as rsvpEvent
-    usecase "View event details" as viewEventDetails
-    usecase "Start event planner session" as startEventPlannerSession
+    usecase "start student session" as startStudentSession
+    usecase "find events" as filterEvents
+    usecase "subscribe org calendar" as rsvpEvent
+    usecase "view event details" as viewEventDetails
+    usecase "start event planner session" as startEventPlannerSession
     usecase "create event" as createEvent
-    usecase "Track event engagement" as trackEventEngagement
-    usecase "Edit event" as editEvent
+    usecase "track event engagement" as trackEventEngagement
+    usecase "edit event" as editEvent
 }
 
 ' list relationships between actors and use cases
