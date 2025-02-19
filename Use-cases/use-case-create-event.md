@@ -1,0 +1,56 @@
+# Create Event
+
+## 1. Primary actor and goals
+
+__Event Planner__: Wants to create an event for the students to view on the calendar
+
+
+## 2. Other stakeholders and their goals
+__Student__: Wants to view the event and its detials once created and added to calendar
+
+## 3. Preconditions
+* The user must have the role of Event Planner within the organization. 
+* All required event details (e.g., title, date, time, location) must be available.
+
+## 4. Postconditions
+
+* The event appears on calendar with details
+* The event is added to organiztion's event list
+
+
+
+## 5. Workflow
+
+
+```plantuml
+@startuml
+
+skin rose
+
+title Create Event (casual level)
+
+'define the lanes
+|#application|Event Planner|
+|#technology|App|
+
+|Event Planner|
+start
+while (view org page)
+: click 'create event';
+
+|App|
+: open event form;
+
+|Event Planner|
+: fill out form;
+
+|App|
+: add event to list and calendar;
+: close form;
+
+endwhile
+
+stop
+```
+
+
