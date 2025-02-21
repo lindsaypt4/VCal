@@ -2,19 +2,18 @@
 
 ## 1. Primary actor and goals
 
-__Event Planner__: Wants to view the list of students who RSVP for the event
+__Event Planner__: Wants to view the list of students who RSVP'd for the event
 
 
 ## 2. Other stakeholders and their goals
-__Student__: Event planner can contact the student if they RSVP for the event
-
+__Student__: Allows the event planner to contact them if they have RSVP'd for event
 ## 3. Preconditions
-* The event by the organization must exist
+* The event must exist within the organization
 * The user must have the role of Event Planner within the organization
 
 
 ## 4. Postconditions
-The list of attendees must show the student's name and student ID
+The attendee list must show the student's name and student ID
 
 
 
@@ -31,20 +30,15 @@ title Track Event Engagement (casual level)
 'define the lanes
 |#application|Event Planner|
 |#technology|App|
-
 |Event Planner|
 start
-while (View event details)
-: View event attendees ;
+while (Viewing event details)
+: View event attendees;
 
 |App|
-: Show list of attendees;
+: Display list of attendees;
 
 |Event Planner|
-: Close event details;
-
-|App|
-
 : Close event details;
 
 endwhile

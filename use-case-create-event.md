@@ -6,7 +6,7 @@ __Event Planner__: Wants to create an event for the students to view on the cale
 
 
 ## 2. Other stakeholders and their goals
-__Student__: Wants to view the event and its detials once created and added to calendar
+__Student__: Wants to view the event and its details once created and added to calendar
 
 ## 3. Preconditions
 * The user must have the role of Event Planner within the organization. 
@@ -15,7 +15,7 @@ __Student__: Wants to view the event and its detials once created and added to c
 ## 4. Postconditions
 
 * The event appears on calendar with details
-* The event is added to organiztion's event list
+* The event is added to organization's event list
 
 
 
