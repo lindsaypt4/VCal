@@ -30,29 +30,27 @@ skin rose
 
 title Edit event (casual level)
 
-'define the lanes
-|#application|Event Planner|
-|#technology|App|
-
-
-|Event Planner|
 start
-while (View organization page)
-: click on chosen event;
+while (Viewing calendar?) is (yes)
+#pink: click on chosen event;
 
-|App|
-: open event details;
+#palegreen: open event details;
 
-|Event Planner|
-: make edits or delete event;
+split
+#pink: make edits;
+#palegreen: update event in system;
+split again
+#pink: click delete;
+#palegreen: remove event from database;
+endsplit
+#palegreen: close event;
 
-|App|
-: update or delete event in system;
-: close event;
-
-endwhile
+endwhile (no)
 
 stop
+@enduml
+
+
 ```
 
 

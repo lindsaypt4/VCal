@@ -1,4 +1,4 @@
-# Track Event Engagement
+# View RSVP List
 
 ## 1. Primary actor and goals
 
@@ -8,6 +8,7 @@ __Event Planner__: Wants to view the list of students who RSVP'd for the event
 ## 2. Other stakeholders and their goals
 __Student__: Allows the event planner to contact them if they have RSVP'd for event
 ## 3. Preconditions
+* Event planner must view the event details
 * The event must exist within the organization
 * The user must have the role of Event Planner within the organization
 
