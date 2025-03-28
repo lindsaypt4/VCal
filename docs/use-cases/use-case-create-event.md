@@ -18,8 +18,6 @@ __Student__: Wants to view the event and its details once created and added to c
 * The event is added to organization's event list
 
 ## 5. Workflow
-
-
 ```plantuml
 @startuml
 
@@ -45,5 +43,29 @@ endwhile(no)
 
 stop
 ```
+## 5. Sequence Diagram 
+
+```plantuml
+@startuml
+hide footbox
+
+participant "Event Planner" as event_planner
+participant "UI" as ui
+participant "Controller" as controller
+participant "Event Database" as event_database
+participant "Event" as event
+
+controller -> ui: displayEventPlannerMenu()
+ui -> event_planner: display event creation form 
+ui -> controller: createEvent(organization, title, location, date, time)
+controller -> event_database: addEvent(organization, title, location, date, time)
+event_database -> event: Event(organization, title, location, date, time)
+event -> event_database: eventAdded()
+controller -> ui: createEvent()
+ui -> event_planner: show confirmation message of event creation 
+
+skin rose
+@enduml
+
 
 
