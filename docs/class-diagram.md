@@ -1,67 +1,85 @@
 
-# VCal Vision Document
+# VCal Class Diagrams
 
-## 1. Introduction
-
-VCalendar is a centralized event hub designed specifically for Vassar students to stay informed about campus activities. The app allows users to browse and filter events by category—such as student organization meetings, sports games, and theater performances—ensuring they never miss out on what matters to them. With features like real-time notifications, attendance tracking, and seamless map and weather integration, VCalendar enhances campus engagement in a way that existing solutions do not.
-
-## 2. Business case
-VCalendar addresses gaps in Vassar’s current event management system (Vassar EMS Website) by offering a streamlined, student-focused platform:
-1. Personalized Filtering: VCal allows students to easily sort events by category to match their interests, a feature not available on EMS
-2. Attendance Tracking: VCal allows students to view RSVP count for events, and event organizers to view engagement trends
-3. Map Integration: VCal allows students to easily locate event locations
-4. Mobile Optimization/ User friendly: VCal provides an intuitive, student-focused alternative to a competitor event management system, the Vassar EMS website
-
-
-## 3. Key functionality
-- Event Tagging & Filtering
-- Smart Notifications
-- Attendance Tracking & RSVP System
-- Integrated API features (GPS) OR PNG Campus map w/labeled locations
-- User Profiles & Vassar One authentication
-- Event Entry Requirements
-- Event Organizer Contact Info
-- Social Media Integration
-
-
-## 4. Stakeholder goals summary
-- Student: discover campus events, receive notifications & reminders, RSVP & track attendance, find event details, easily connect with students organizations
-- Event Organizers: manage users, manage event uploads, monitor event attendance & engagementr each sale
-
-
-## Use case diagram
+## Class Diagrams
 
 ```plantuml
 skin rose
+@startuml
 
-' human actors
-actor "student" as student
-actor "event planner" as eventPlanner
+hide empty methods
 
-' list all use cases in package
-package NextGenPOS{
+ ' classes
+ class Event {
+ - organization : String
+ - eventTitle : String
+ - location : String
+ - date : String
+ - time : String 
+ --
+ +Event()
+ +getOrganization()
+ +toString()
+ }
+ 
+ class EventDatabase {
+ - events : ArrayList<Event>
+ --
+ +EventDatabase() 
+ +addEvent() 
+ +getEvents()
+ 
+ }
+ 
+ class EventPlanner {
+ - UI : ui
+ - EventDatabase : database
+ --
+ +createNewEvent()
+ }
 
-    usecase "start student session" as startStudentSession
-    usecase "find events" as filterEvents
-    usecase "subscribe org calendar" as rsvpEvent
-    usecase "view event details" as viewEventDetails
-    usecase "start event planner session" as startEventPlannerSession
-    usecase "create event" as createEvent
-    usecase "track event engagement" as trackEventEngagement
-    usecase "edit event" as editEvent
+class Controller {
+- scanner : Scanner
+- database : EventDatabase
+- UI : ui 
+--
++Controller()
++studentRole()
++createEvent() 
++searchEventsByOrganization()
 }
 
-' list relationships between actors and use cases
-student --> startStudentSession
-eventPlanner --> startEventPlannerSession
+ 
+ class Student {
+ - UI : ui
+ - EventDatabase database
+ --
+ +Student()
+ +searchEventsByOrganization(String orgName) 
+ }
+ 
+ class UI {
+ - scanner : Scanner
+ - Listener : Listener
+ --
+ +UI ()
+ +setListener(Listener listener)
+ +endProgram()
+ +printRoleSelection()
+ +printStudentMenu()
+ +printEventPlannerMenu()
+ +displayEventsByOrganization()
+ }
 
-startStudentSession --> filterEvents: <<extends>>
-startStudentSession --> rsvpEvent : <<extends>>
-startStudentSession --> viewEventDetails : <<extends>>
+  ' associations
+Student "1" -- "1" UI : interacts with
+Student "1" -- "1" Controller : requests event searches
+Student "1" -- "1" EventDatabase : queries for events
+Controller "1" -- "1" UI : controls UI flow
+Controller "1" -- "1" EventDatabase : manages events
+EventPlanner "1" -- "1" UI : uses
+EventPlanner "1" -- "1" EventDatabase : creates events in
+EventDatabase "1" -- "*" Event : stores
+UI "1" -- "1" Controller : notifies actions
 
-startEventPlannerSession --> createEvent : <<extends>>
-startEventPlannerSession --> trackEventEngagement : <<extends>>
-startEventPlannerSession --> editEvent : <<extends>>
-
-
-```
+@enduml
