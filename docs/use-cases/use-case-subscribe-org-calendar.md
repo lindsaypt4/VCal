@@ -61,6 +61,26 @@ stop
 @enduml
 ```
 
+# 6. Sequence Diagram
+
+```plantuml
+@startuml
+hide footbox
+participant "Student" as student
+participant "UI" as ui
+participant ": Controller" as controller
+participant ": Organization Database" as org_database
+
+student --> ui: select "subscribe" to an organization
+ui --> controller: requestSubscription()
+controller --> org_database: addSubscriber()
+org_database -> controller: confirmSubscription()
+controller -> ui: displaySubscriptionSuccess()
+ui -> student: Show confirmation message
+
+skin rose
+
+
 
 
 

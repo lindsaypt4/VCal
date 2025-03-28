@@ -10,6 +10,7 @@ __Student__: Want to view the event with the latest updates made by the organiza
 ## 3. Preconditions
 
 * The event must already exist
+* Event planner is viewing the event 
 * The user must have the role of Event Planner within the organization.
 
 ## 4. Postconditions
@@ -52,5 +53,25 @@ stop
 
 
 ```
+## 5. Sequence Diagram 
+
+```plantuml
+@startuml
+hide footbox
+participant "Event Planner" as event_planner
+participant "UI" as ui
+participant ": Controller" as controller
+participant ": Event Database" as event_library
+
+event_planner --> ui: modify event details
+ui --> controller: updateEvent()
+controller --> event_library : saveUpdatedEvent()
+controller --> ui: eventUpdateConfirmation()
+ui --> event_planner: display confirmation message
+
+
+
+skin rose
+
 
 

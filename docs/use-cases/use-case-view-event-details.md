@@ -44,3 +44,24 @@ stop
 ```
 
 
+# 6. Sequence Diagram
+
+```plantuml
+@startuml
+hide footbox
+participant "Student" as student
+participant "UI" as ui
+participant ": Controller" as controller
+participant ": Event Database" as event_database
+
+student -> ui: select event to view details
+ui -> controller: requestEventDetails(eventID)
+controller -> event_database: getEvents()
+controller -> ui: displayEventDetails()
+ui -> student: Show event details
+
+
+skin rose
+
+
+

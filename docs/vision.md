@@ -26,7 +26,7 @@ VCalendar addresses gaps in Vassar’s current event management system (Vassar E
 
 ## 4. Stakeholder goals summary
 - Student: discover campus events, receive notifications & reminders, RSVP & track attendance, find event details, easily connect with students organizations
-- Event Organizers: manage users, manage event uploads, monitor event attendance & engagementr each sale
+- Event Organizers: manage users, manage event uploads, monitor event attendance & engagement
 
 
 ## Use case diagram
@@ -42,7 +42,7 @@ actor "event planner" as eventPlanner
 package NextGenPOS{
 
     usecase "start student session" as startStudentSession
-    usecase "find events" as filterEvents
+    usecase "find events" as findEvents
     usecase "subscribe org calendar" as rsvpEvent
     usecase "view event details" as viewEventDetails
     usecase "start event planner session" as startEventPlannerSession
@@ -55,9 +55,16 @@ package NextGenPOS{
 student --> startStudentSession
 eventPlanner --> startEventPlannerSession
 
-startStudentSession --> filterEvents: <<extends>>
+startStudentSession --> findEvents: <<extends>>
 startStudentSession --> rsvpEvent : <<extends>>
 startStudentSession --> viewEventDetails : <<extends>>
+
+trackEventEngagement --> viewEventDetails : <<extends>>
+editEvent --> viewEventDetails : <<extends>>
+viewEventDetails --> findEvents <<extends>>
+
+
+
 
 startEventPlannerSession --> createEvent : <<extends>>
 startEventPlannerSession --> trackEventEngagement : <<extends>>

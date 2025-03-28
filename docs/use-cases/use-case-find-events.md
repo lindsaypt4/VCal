@@ -34,8 +34,11 @@ title Find Events (Casual Level)
 |#application|Student|
 |#technology|App|
 
-|Student|
+|App|
 start
+:Display unfiltered calendar;
+
+|Student|
 while (viewing calendar?) is (yes)
 
 
@@ -51,6 +54,7 @@ while (viewing calendar?) is (yes)
 
 |App|
 :displays calendar;
+:view event details;
 
 
 |Student|
@@ -59,5 +63,23 @@ endwhile (no)
 stop
 @enduml
 ```
+## 6. Sequence Diagram
 
+```plantuml
+@startuml
+hide footbox
+participant "Student" as student
+participant "UI" as ui
+participant ": Controller" as controller
+participant ": Event Database" as event_library
+
+controller -> ui: printStudentMenu()
+student -> ui: search for organization
+ui -> controller: searchEventsByOrganization()
+controller -> event_library: getEvents()
+ui --> student: Show events for the organization
+controller --> ui: displayEventsByOrganization()
+
+
+skin rose
 
