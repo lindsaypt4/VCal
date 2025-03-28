@@ -1,5 +1,5 @@
 public class Student {
-// Class may not be needed!!
+    // Class may not be needed!!
     private UI ui;
     private EventDatabase database;
 

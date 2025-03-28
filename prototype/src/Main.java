@@ -6,7 +6,7 @@ public class Main {
         UI ui = new UI();
 
         // Create the Controller with ui and database inputs
-        Controller controller = new Controller(ui, database);
+        Controller controller = new Controller(ui, database, new SampleDataBase());
         ui.setListener(controller); // Connect UI to controller
 
         // Start the role selection. This will loop everytime the student and event planner tasks are complete

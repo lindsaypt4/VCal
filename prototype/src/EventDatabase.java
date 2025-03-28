@@ -8,11 +8,11 @@ public class EventDatabase {
     public EventDatabase() {
         events = new ArrayList<>();
     }
- // Add new event to the list
+    // Add new event to the list
     public void addEvent(Event event) {
         events.add(event);
     }
- // Returns list of all events stored in database
+    // Returns list of all events stored in database
     public ArrayList<Event> getEvents() {
         return events;
     }
