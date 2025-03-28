@@ -10,14 +10,12 @@ __Student__: Wants to view the event and its details once created and added to c
 
 ## 3. Preconditions
 * The user must have the role of Event Planner within the organization. 
-* All required event details (e.g., title, date, time, location) must be available.
+* All required event details (e.g., organization, event title, location, date, time) must be available.
 
 ## 4. Postconditions
 
 * The event appears on calendar with details
 * The event is added to organization's event list
-
-
 
 ## 5. Workflow
 
@@ -30,25 +28,20 @@ skin rose
 title Create Event (casual level)
 
 'define the lanes
-|#application|Event Planner|
-|#technology|App|
 
-|Event Planner|
+
 start
-while (view org page)
-: click 'create event';
+#pink:while (Viewing calendar?) is (yes)
+#pink:click 'create event';
 
-|App|
-: open event form;
+#palegreen: open event form;
 
-|Event Planner|
-: fill out form;
+#pink: fill out form (organization, event title, location, date, time);
 
-|App|
-: add event to list and calendar;
-: close form;
+#palegreen: add event to list and calendar;
+#palegreen: close form;
 
-endwhile
+endwhile(no)
 
 stop
 ```

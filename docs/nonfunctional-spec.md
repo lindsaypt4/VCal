@@ -1,8 +1,4 @@
 # Non-functional Specification
-## Functionality
-1. Role-based permissions: Event organizers can post/edit events, students can RSVP
-2. Require Vassar login to restrict access to students
-3. Use GPS for event locations
 
 ## Usability
 1. Simple UI with minimal setup -- users can view events instantly
@@ -29,9 +25,9 @@
 3. Users can customize between daily, weekly or monthly views
 
 ## Implementation
-1. App must run on all android devices
+1. The app must run on all Android devices, but older devices may not be supported due to limitations
 2. Software must be written in Java
 
 ## External Interfaces
-1. (Maybe) API
-2. (Maybe) database technologies
+1. (Maybe) Google Maps API or similar for event location mapping
+2. (Maybe) MySql or other database technologies for storing event data
