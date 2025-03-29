@@ -11,7 +11,7 @@ public class UI {
         this.scanner = new Scanner(System.in);
     }
 
-    // The Controller will be notficied of user actions
+    // The Controller will be notified of user actions
     public void setListener(Listener listener) {
         this.listener = listener;
     }
@@ -48,7 +48,6 @@ public class UI {
 
     // User selects role as student or event planner. Each slection will notify the listener (controller)
     public void printRoleSelection() {
-        //added next two lines
         boolean cont = true;
         while (cont) {
             System.out.println("Are you a Student or Event Planner?:");
