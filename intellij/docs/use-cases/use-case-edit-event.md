@@ -58,7 +58,7 @@ stop
 ```plantuml
 @startuml
 hide footbox
-participant "Event Planner" as event_planner
+actor "Event Planner" as event_planner
 participant "UI" as ui
 participant ": Controller" as controller
 participant ": Event Database" as event_library
