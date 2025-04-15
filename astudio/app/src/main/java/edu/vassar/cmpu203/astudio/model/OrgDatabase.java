@@ -3,7 +3,6 @@ package edu.vassar.cmpu203.astudio.model;
 import java.util.ArrayList;
 
 public class OrgDatabase {
-
     public static ArrayList<Organization> getSampleOrganizations() {
         ArrayList<Organization> orgs = new ArrayList<>();
 
