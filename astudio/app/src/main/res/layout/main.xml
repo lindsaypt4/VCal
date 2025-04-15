@@ -2,9 +2,10 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/welcomeContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+<<<<<<< HEAD:astudio/app/src/main/res/layout/main.xml
     tools:context="edu.vassar.cmpu203.astudio.controller.ControllerActivity">
 
     <androidx.fragment.app.FragmentContainerView
@@ -18,5 +19,48 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         tools:layout="@layout/fragment_create_event" />
+=======
+    android:background="@color/Vassar"
+    android:padding="30dp"
+    tools:context="controller.ControllerActivity">
+
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/dmsans_semibold"
+        android:text="Welcome to VCalendar!"
+        android:textColor="@color/Beige"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:layout_editor_absoluteX="30dp"
+        tools:layout_editor_absoluteY="16dp">
+
+        <Button
+            android:id="@+id/button3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button"
+            app:layout_constraintStart_toStartOf="parent"
+            tools:layout_editor_absoluteY="366dp" />
+
+        <Button
+            android:id="@+id/button2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/button3"
+            tools:layout_editor_absoluteY="366dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+>>>>>>> 85d90358fc4f53b9f1336d14a10dd90465baf24c:astudio/app/src/main/res/layout/activity_main.xml
 
 </androidx.constraintlayout.widget.ConstraintLayout>

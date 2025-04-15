@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="white2">#f0f0f0</color>
+    <color name="Vassar">#901616</color>
+    <color name="Beige">#FFF9EC</color>
+    <color name="Pink">#F5B6B6</color>
+    <color name="DarkGrey">#302e2f</color>
+    <color name="Grey">#e7e7e7</color>
+
+
+
+
 </resources>
