@@ -3,12 +3,12 @@ plugins {
 }
 
 android {
-    namespace = "com.example.astudio"
+    namespace = "edu.vassar.cmpu203.astudio"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.astudio"
-        minSdk = 24
+        applicationId = "edu.vassar.cmpu203.astudio"
+        minSdk = 30
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
@@ -29,6 +29,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures{
         viewBinding = true
     }
