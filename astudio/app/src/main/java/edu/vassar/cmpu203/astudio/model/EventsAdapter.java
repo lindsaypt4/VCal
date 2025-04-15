@@ -13,8 +13,6 @@ import com.example.astudio.R;
 
 import java.util.ArrayList;
 
-import view.OrganizationAdapter;
-
 public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.MyViewHolder> {
 
     // used to inflate layout

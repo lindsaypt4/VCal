@@ -14,8 +14,6 @@ import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.model.EventDatabase;
 import edu.vassar.cmpu203.astudio.view.CreateEventFragment;
 import edu.vassar.cmpu203.astudio.view.MainUI;
-import view.FindOrganization;
-import view.OrganizationAdapter;
 
 public class ControllerActivity extends AppCompatActivity implements FindOrganization.Listener    {
 

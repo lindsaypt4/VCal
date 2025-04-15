@@ -1,4 +1,4 @@
-package view;
+package edu.vassar.cmpu203.astudio.view;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

@@ -1,4 +1,4 @@
-package view;
+package edu.vassar.cmpu203.astudio.view;
 
 /**
  * Interface that defines the methods that the program's user interface should contain.

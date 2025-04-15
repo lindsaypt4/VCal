@@ -1,12 +1,16 @@
-package view;
+package edu.vassar.cmpu203.astudio.view;
+
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.astudio.R;
+
 import java.util.ArrayList;
 
 public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.MyViewHolder> {
@@ -27,15 +31,15 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
     @NonNull
     @Override
     // inlfating layout and giving look to each row
-    public OrganizationAdapter.MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
        LayoutInflater inflater = LayoutInflater.from(context);
        View view = inflater.inflate(R.layout.organization_view, parent, false);
-       return new OrganizationAdapter.MyViewHolder(view);
+       return new MyViewHolder(view);
     }
 
     // assign values to each rows as they come back on the screen; dependent on position of recycler view
     @Override
-    public void onBindViewHolder(@NonNull OrganizationAdapter.MyViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         holder.orgName.setText(organizations.get(position).getOrganizationName());
     }
 
