@@ -1,4 +1,4 @@
-package model;
+package edu.vassar.cmpu203.astudio.model;
 
 import java.util.ArrayList;
 

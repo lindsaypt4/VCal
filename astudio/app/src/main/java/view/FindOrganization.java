@@ -1,7 +1,5 @@
 package view;
 
-import model.Organization;
-
 /**
  * Interface that defines the methods that the program's user interface should contain.
  */

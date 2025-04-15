@@ -1,12 +1,16 @@
-package model;
+package edu.vassar.cmpu203.astudio.model;
+
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.example.astudio.R;
+
 import java.util.ArrayList;
 
 import view.OrganizationAdapter;
@@ -28,10 +32,10 @@ public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.MyViewHold
     @NonNull
     @Override
     // inlfating layout and giving look to each row
-    public EventsAdapter.MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(context);
         View view = inflater.inflate(R.layout.event_view, parent, false);
-        return new EventsAdapter.MyViewHolder(view);
+        return new MyViewHolder(view);
     }
 
     // assign values to each rows as they come back on the screen; dependent on position of recycler view

@@ -9,8 +9,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.astudio.R;
 import java.util.ArrayList;
 
-import model.Organization;
-
 public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.MyViewHolder> {
 
     // used to inflate layout
