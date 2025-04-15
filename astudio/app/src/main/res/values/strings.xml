@@ -1,3 +1,194 @@
 <resources>
-    <string name="app_name">astudio</string>
+    <string name="VCalendar">astudio</string>
+    <string name="welcome_msg_txt">Welcome to VCalendar! </string>
+    <string name="Org_Name">Organization Name: </string>
+    <string name="No_Org_Displayed">Search for an Organization: </string>
+
+    <string-array name="organization_names">
+        <item>Accidentals/Axies</item>
+        <item>African Students Union</item>
+        <item>Aikido</item>
+        <item>Aircapella</item>
+        <item>Amnesty International</item>
+        <item>Archery</item>
+        <item>Asian Students Alliance (ASA)</item>
+        <item>BAM</item>
+        <item>Barefoot Fireflies</item>
+        <item>Beauty and the Beats</item>
+        <item>Big K!dz</item>
+        <item>Big Night In</item>
+        <item>Black Students\' Union (BSU)</item>
+        <item>Burlesque</item>
+        <item>Camerata</item>
+        <item>Ceramics Club</item>
+        <item>Chabad Jewish Community</item>
+        <item>Challah For Hunger</item>
+        <item>Chinese Student Community</item>
+        <item>CHOICE</item>
+        <item>Climbing Team</item>
+        <item>Coalesce Dance Ensemble</item>
+        <item>Comedy Normative</item>
+        <item>Contrast</item>
+        <item>Council of Alana Seniors</item>
+        <item>Crafts Not Bombs</item>
+        <item>Democracy Matters</item>
+        <item>Doctors Without Borders</item>
+        <item>Flypeople</item>
+        <item>Forum for Political Thought</item>
+        <item>French Club</item>
+        <item>Future Waitstaff of America (FWA)</item>
+        <item>Gender Inclusivity in STEM</item>
+        <item>Generations</item>
+        <item>Grey Matters Journal VC</item>
+        <item>Habitat for Humanity</item>
+        <item>Happily Ever Laughter (HEL)</item>
+        <item>Home Brewed</item>
+        <item>Hunger Action</item>
+        <item>HYPE</item>
+        <item>Iced Brew</item>
+        <item>Idlewild</item>
+        <item>Indecent Exposure</item>
+        <item>Japanese Association for Students (JAS)</item>
+        <item>Jews of Color Caucus</item>
+        <item>Korean Dance Crew (KoDC)</item>
+        <item>Korean Student Association (KSA)</item>
+        <item>Latinx Student Union (LSU)</item>
+        <item>LiNK (Liberty in North Korea)</item>
+        <item>Mahagonny Ensemble</item>
+        <item>Majors</item>
+        <item>Measure 4 Measure</item>
+        <item>MENASA</item>
+        <item>Merely Players</item>
+        <item>Multiracial and Biracial Students Alliance (MBSA)</item>
+        <item>Native American Student Alliance (NAISA)</item>
+        <item>Night Owls</item>
+        <item>Nitrous Oxide</item>
+        <item>NSO (No Such Organization)</item>
+        <item>On Tap</item>
+        <item>Outing Club</item>
+        <item>PHOCUS</item>
+        <item>Portrait: Vassar’s Asian/Asian American Students’ Magazine</item>
+        <item>Primary Care Progress (PCP)</item>
+        <item>Prohealth</item>
+        <item>Project.Period</item>
+        <item>Quest Scholars Chapter of Vassar College</item>
+        <item>Quidditch</item>
+        <item>Relay for Life</item>
+        <item>Sailing Team</item>
+        <item>Senior Class Council</item>
+        <item>Shakespeare Troupe</item>
+        <item>Shiva Theatre</item>
+        <item>Sori</item>
+        <item>South Asian Students' Alliance (SASA)</item>
+        <item>Southeast Asian Students Alliance (SEASA)</item>
+        <item>Southeast European Society</item>
+        <item>Squirm</item>
+        <item>Students for Equitible Environmental Decisions (SEED)</item>
+        <item>Students for Justice in Palestine</item>
+        <item>Students for Sensible Drug Policy</item>
+        <item>Students of Caribbean Ancestry (SOCA)</item>
+        <item>TBD</item>
+        <item>The Limit</item>
+        <item>The Listening Center</item>
+        <item>The Miscellany News</item>
+        <item>The Philaletheis Society</item>
+        <item>the Underground</item>
+        <item>The Vassar Brew Coffee Bar</item>
+        <item>UJIMA</item>
+        <item>Ultimate Frisbee</item>
+        <item>Unbound Student Theater</item>
+        <item>Unitarian Universalists</item>
+        <item>Vass Shakers</item>
+        <item>Vassar Alliance of Women in Foreign Affairs (VAWFA)</item>
+        <item>Vassar Art Club</item>
+        <item>Vassar Asian American Studies Working Group (VASAM)</item>
+        <item>Vassar Bikes</item>
+        <item>Vassar Business Club</item>
+        <item>Vassar Catholic Community</item>
+        <item>Vassar Christian Fellowship (VXF)</item>
+        <item>Vassar College Alliance of Theatre Technicians (VCATT)</item>
+        <item>Vassar College Sound System (VCSS)</item>
+        <item>Vassar College Equestrian Team</item>
+        <item>Vassar College Pre- Veterinary and Animal Science Club (PAWS)</item>
+        <item>Vassar College Republicans</item>
+        <item>Vassar Cosmetics</item>
+        <item>Vassar Debate Society</item>
+        <item>Vassar Democrats</item>
+        <item>Vassar Devils</item>
+        <item>Vassar Disability Coalition (VDC)</item>
+        <item>Vassar Filmmakers</item>
+        <item>Vassar Finance Club</item>
+        <item>Vassar Food Community</item>
+        <item>Vassar Greens</item>
+        <item>Vassar Haiti Project</item>
+        <item>Vassar Healthcare Industry Club</item>
+        <item>Vassar College Vassar Improv (VCVI)</item>
+        <item>Vassar Insider</item>
+        <item>Vassar International Students Association (VISA)</item>
+        <item>Vassar Jewish Union (Hillel)</item>
+        <item>Vassar Knitwits</item>
+        <item>Vassar Law Club</item>
+        <item>HAAS (How we Approach Antisemitism as Students)</item>
+        <item>Vassar Quiz Bowl</item>
+        <item>Vassar Refugee Solidarity</item>
+        <item>Vassar Ski Team</item>
+        <item>Vassar Smash Club</item>
+        <item>Vassar Social Dancing Club</item>
+        <item>Vassar Student Musicians Union (StuMu)</item>
+        <item>Vassar Student Review</item>
+        <item>Vassar Urban Enrichment</item>
+        <item>Vassar Verse</item>
+        <item>Vassar Voices for Planned Parenthood</item>
+        <item>Vassar’s Muslim Student Association (MSA)</item>
+        <item>Vassarion</item>
+        <item>Vastards</item>
+        <item>VC Royalty</item>
+        <item>VC++</item>
+        <item>VCEMS</item>
+        <item>VCTV</item>
+        <item>ViCE Music</item>
+        <item>ViCE Weekly</item>
+        <item>Woodshed</item>
+        <item>WVKR</item>
+        <item>Conversations Unbound Vassar Chapter (CUVC)</item>
+        <item>Vassar Card Sharks</item>
+        <item>Vassar Leftist Union</item>
+        <item>Let's Nacho - A Bollywood Dance Org</item>
+        <item>Roadway to Research in Data Science, Artificial Intelligence, and Bioinformatics</item>
+        <item>Survivor's Healing Initiative for Education, Liberation, and Determination (SHIELD)</item>
+        <item>TEDxVassar</item>
+        <item>Vassar College Traditional Music (VC Trad)</item>
+        <item>Vassar International Medical Relief for Children</item>
+        <item>Vassar Post-Pasteurization Alliance (VPPA)</item>
+        <item>Vassar Veterans Association</item>
+        <item>Sikh Student Association</item>
+        <item>Team Ink</item>
+        <item>Best Buddies</item>
+        <item>Gradient</item>
+        <item>Just… Write</item>
+        <item>March for Our Lives</item>
+        <item>Universities Allied for Essential Medicines (UAEM)</item>
+        <item>Vassar Cricket Club</item>
+        <item>Biology Majors Committee</item>
+        <item>Mock Trial</item>
+        <item>RunVassar</item>
+        <item>Vassar College Chapter of Project Sunshine</item>
+        <item>Vassar Fellowship of Latter-Day Saints (FOLDS)</item>
+        <item>Roller Rats</item>
+        <item>Vassar College Coed Club Soccer Team</item>
+        <item>Vassar Linguistics Club</item>
+        <item>Vassar IEEE</item>
+        <item>Buddhist Sangha Community (BSC)</item>
+        <item>Maroon Society</item>
+        <item>Vassar Irish Dance</item>
+        <item>Express Yourself</item>
+        <item>Glassar</item>
+        <item>Mountain and Water</item>
+    </string-array>
+
+
+
+
+
+
 </resources>
