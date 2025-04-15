@@ -10,7 +10,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import edu.vassar.cmpu203.astudio.R;
-import edu.vassar.cmpu203.astudio.view.OrganizationAdapter;
 
 import java.util.ArrayList;
 
@@ -25,12 +24,11 @@ public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.MyViewHold
     public EventsAdapter(Context context, ArrayList<Event> events) {
         this.context = context;
         this.events = events;
-
     }
 
     @NonNull
     @Override
-    // inlfating layout and giving look to each row
+    // inflating layout and giving look to each row
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(context);
         View view = inflater.inflate(R.layout.event_view, parent, false);
@@ -38,18 +36,14 @@ public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.MyViewHold
     }
 
     @Override
+    // assign values to each row as they come back on the screen; dependent on position of recycler view
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-
-    }
-
-    // assign values to each rows as they come back on the screen; dependent on position of recycler view
-    @Override
-    public void onBindViewHolder(@NonNull OrganizationAdapter.MyViewHolder holder, int position) {
-        holder.org.setText(events.get(position).getOrganization());
-        holder.eventitle.setText(events.get(position).getEventTitle());
-        holder.location.setText(events.get(position).getLocation());
-        holder.date.setText(events.get(position).getDate());
-        holder.time.setText(events.get(position).getTime());
+        Event event = events.get(position);
+        holder.org.setText(event.getOrgName());
+        holder.eventTitle.setText(event.getEventTitle());
+        holder.location.setText(event.getLocation());
+        holder.date.setText(event.getDate());
+        holder.time.setText(event.getTime());
     }
 
     // wants to know how many items in total
@@ -58,8 +52,8 @@ public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.MyViewHold
         return events.size();
     }
 
-    // inner class; similar to oncreate method
-    // grabbing views from organization view row layout file
+    // inner class; similar to onCreate method
+    // grabbing views from event view row layout file
     public static class MyViewHolder extends RecyclerView.ViewHolder {
         TextView org, eventTitle, location, date, time;
 

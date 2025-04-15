@@ -22,5 +22,4 @@ public interface FindOrganization {
      * @param listener the listener object.
      */
     void setListener(final Listener listener);
-
 }

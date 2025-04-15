@@ -1,8 +1,7 @@
 package edu.vassar.cmpu203.astudio.model;
 
-
 /**
- * Represents an event which are added to the event database
+ * Represents an event that is added to the event database
  */
 public class Event {
 
@@ -28,7 +27,6 @@ public class Event {
     /**
      * Returns all event fields
      */
-
     public String getOrgName() {
         return orgName;
     }
@@ -37,21 +35,24 @@ public class Event {
         return eventTitle;
     }
 
-    public String getDescription(){return description;}
+    public String getDescription() {
+        return description;
+    }
 
     public String getLocation() {
         return location;
     }
 
-
-    public String getDay() {return day;
+    public String getDate() {
+        return day;
     }
 
     public String getTime() {
         return time;
     }
 
-    public Object getOrganization() {
-        return null;
+    // Correct the getOrganization method to return orgName
+    public String getOrganization() {
+        return orgName;
     }
 }
