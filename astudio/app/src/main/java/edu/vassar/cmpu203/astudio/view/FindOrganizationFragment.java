@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 
 import androidx.fragment.app.Fragment;
 
-import com.example.astudio.databinding.FragmentFindOrganizationBinding;
+import edu.vassar.cmpu203.astudio.databinding.FragmentFindOrganizationBinding;
 
 public class FindOrganizationFragment extends Fragment {
 

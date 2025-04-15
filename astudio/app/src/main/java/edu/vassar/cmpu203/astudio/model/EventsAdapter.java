@@ -9,7 +9,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.astudio.R;
+import edu.vassar.cmpu203.astudio.R;
+import edu.vassar.cmpu203.astudio.view.OrganizationAdapter;
 
 import java.util.ArrayList;
 
@@ -34,6 +35,11 @@ public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.MyViewHold
         LayoutInflater inflater = LayoutInflater.from(context);
         View view = inflater.inflate(R.layout.event_view, parent, false);
         return new MyViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+
     }
 
     // assign values to each rows as they come back on the screen; dependent on position of recycler view

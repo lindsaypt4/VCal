@@ -6,14 +6,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.astudio.R;
+import edu.vassar.cmpu203.astudio.R;
 
 import java.util.ArrayList;
 
 import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.model.EventDatabase;
+import edu.vassar.cmpu203.astudio.model.Organization;
 import edu.vassar.cmpu203.astudio.view.CreateEventFragment;
 import edu.vassar.cmpu203.astudio.view.MainUI;
+import edu.vassar.cmpu203.astudio.view.OrganizationAdapter;
 
 public class ControllerActivity extends AppCompatActivity implements FindOrganization.Listener    {
 

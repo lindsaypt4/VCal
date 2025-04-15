@@ -9,7 +9,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.astudio.R;
+import edu.vassar.cmpu203.astudio.R;
+import edu.vassar.cmpu203.astudio.model.Organization;
 
 import java.util.ArrayList;
 
