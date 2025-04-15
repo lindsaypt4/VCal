@@ -50,4 +50,8 @@ public class Event {
     public String getTime() {
         return time;
     }
+
+    public Object getOrganization() {
+        return null;
+    }
 }
