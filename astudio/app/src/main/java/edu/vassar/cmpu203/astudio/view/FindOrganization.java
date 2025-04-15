@@ -1,5 +1,7 @@
 package edu.vassar.cmpu203.astudio.view;
 
+import edu.vassar.cmpu203.astudio.model.Organization;
+
 /**
  * Interface that defines the methods that the program's user interface should contain.
  */

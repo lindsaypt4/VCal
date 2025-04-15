@@ -16,50 +16,46 @@ import java.util.ArrayList;
 
 public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.MyViewHolder> {
 
-    // used to inflate layout
-    Context context;
+    // Used to inflate layout
+    private Context context;
 
-    // holds models
-    ArrayList<Organization> organizations;
+    // Holds models
+    private ArrayList<Organization> organizations;
 
-    // constructor to get values for variables
-    public OrganizationAdapter(Context context, ArrayList<Organization> organizations){
+    // Constructor to get values for variables
+    public OrganizationAdapter(Context context, ArrayList<Organization> organizations) {
         this.context = context;
-        this.organizations= organizations;
-
+        this.organizations = organizations;
     }
 
     @NonNull
     @Override
-    // inlfating layout and giving look to each row
+    // Inflating layout and giving look to each row
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-       LayoutInflater inflater = LayoutInflater.from(context);
-       View view = inflater.inflate(R.layout.organization_view, parent, false);
-       return new MyViewHolder(view);
+        LayoutInflater inflater = LayoutInflater.from(context);
+        View view = inflater.inflate(R.layout.organization_view, parent, false);
+        return new MyViewHolder(view);
     }
 
-    // assign values to each rows as they come back on the screen; dependent on position of recycler view
+    // Assign values to each row as they come back on the screen; dependent on position of recycler view
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         holder.orgName.setText(organizations.get(position).getOrganizationName());
     }
 
-    // wants to know how many items in total
+    // Wants to know how many items in total
     @Override
     public int getItemCount() {
         return organizations.size();
     }
 
-    // inner class; similar to oncreate method
-    // grabbing views from organization view row layout file
-    public static class MyViewHolder extends RecyclerView.ViewHolder{
+    // Inner class to bind views from organization_view.xml
+    public static class MyViewHolder extends RecyclerView.ViewHolder {
         TextView orgName;
 
-        public MyViewHolder(@NonNull View textView) {
-            super(textView);
-
-            orgName = textView.findViewById(R.id.eventOrgName);
-
+        public MyViewHolder(@NonNull View itemView) {
+            super(itemView);
+            orgName = itemView.findViewById(R.id.eventOrgName);  // Ensure this ID exists in the XML
         }
     }
 }

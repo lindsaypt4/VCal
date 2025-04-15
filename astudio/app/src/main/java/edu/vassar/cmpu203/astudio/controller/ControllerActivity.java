@@ -14,6 +14,8 @@ import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.model.EventDatabase;
 import edu.vassar.cmpu203.astudio.model.Organization;
 import edu.vassar.cmpu203.astudio.view.CreateEventFragment;
+import edu.vassar.cmpu203.astudio.view.CreateEventUI;
+import edu.vassar.cmpu203.astudio.view.FindOrganization;
 import edu.vassar.cmpu203.astudio.view.MainUI;
 import edu.vassar.cmpu203.astudio.view.OrganizationAdapter;
 
@@ -41,7 +43,7 @@ public class ControllerActivity extends AppCompatActivity implements FindOrganiz
 
         // Initialize and display the CreateEventFragment
         CreateEventFragment createEventFragment = new CreateEventFragment();
-        createEventFragment.setListener(this); // Set the listener to this activity
+        createEventFragment.setListener((CreateEventUI.Listener) this); // Set the listener to this activity
 
         this.mainUI.displayFragment(createEventFragment);
 
@@ -65,7 +67,6 @@ public class ControllerActivity extends AppCompatActivity implements FindOrganiz
     }
 
     // for create event screen
-    @Override
     public void onAddDetails(String orgName, String eventTitle, String description, String location, String day, String time) {
         // Create a new Event object with the provided details
         Event newEvent = new Event(orgName, eventTitle, description, location, day, time);
