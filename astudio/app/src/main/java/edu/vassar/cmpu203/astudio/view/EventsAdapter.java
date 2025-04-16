@@ -1,4 +1,4 @@
-package edu.vassar.cmpu203.astudio.model;
+package edu.vassar.cmpu203.astudio.view;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import edu.vassar.cmpu203.astudio.R;
+import edu.vassar.cmpu203.astudio.model.Event;
 
 import java.util.ArrayList;
 
