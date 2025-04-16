@@ -24,4 +24,6 @@ public class Organization {
         return orgEvents;
     }
 
+    //getorgevents takes event and adds to the orgEVents. When click, the controller calls getorgEvents.
+
 }
