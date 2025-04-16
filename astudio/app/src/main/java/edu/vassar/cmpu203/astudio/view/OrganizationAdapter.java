@@ -1,17 +1,13 @@
 package edu.vassar.cmpu203.astudio.view;
-
+import static android.os.Build.VERSION_CODES.R;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
-import edu.vassar.cmpu203.astudio.R;
 import edu.vassar.cmpu203.astudio.model.Organization;
-
 import java.util.ArrayList;
 
 public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.MyViewHolder> {
@@ -33,7 +29,7 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
     // Inflating layout and giving look to each row
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(context);
-        View view = inflater.inflate(R.layout.organization_view, parent, false);
+        View view = inflater.inflate(R, parent, false);
         return new MyViewHolder(view);
     }
 
@@ -55,7 +51,11 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
-            orgName = itemView.findViewById(R.id.eventOrgName);  // Ensure this ID exists in the XML
+            orgName = itemView.findViewById(R);  // Ensure this ID exists in the XML
         }
+    }
+    public void updateList(List<Organization> newList) {
+        this.organizationList = new ArrayList<>(newList);
+        notifyDataSetChanged();
     }
 }

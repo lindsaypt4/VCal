@@ -48,6 +48,7 @@ public class ControllerActivity extends AppCompatActivity implements FindOrganiz
         this.mainUI.displayFragment(createEventFragment);
 
         setContentView(this.mainUI.getRootView());
+
     }
     private void setUpOrganizations() {
         String[] orgNames = getResources().getStringArray(R.array.organization_names);
@@ -71,6 +72,14 @@ public class ControllerActivity extends AppCompatActivity implements FindOrganiz
         // Create a new Event object with the provided details
         Event newEvent = new Event(orgName, eventTitle, description, location, day, time);
         eventDatabase.addEvent(newEvent);
+
+    }
+
+    public void showSubscribedOrgs (){
+        // listener holds all the methods the controller will call
+        // when user interacts with UI, listener will tell controller
+        // controller will go to database
+
 
     }
 }

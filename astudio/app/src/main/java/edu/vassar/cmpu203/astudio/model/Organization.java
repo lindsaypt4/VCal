@@ -19,7 +19,7 @@ public class Organization {
     public void setOrganizationName(String organizationName) {
         this.organizationName = organizationName;
     }
-
+    
     public ArrayList<Event> getOrgEvents() {
         return orgEvents;
     }

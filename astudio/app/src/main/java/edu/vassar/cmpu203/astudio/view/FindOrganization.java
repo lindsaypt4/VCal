@@ -12,10 +12,12 @@ public interface FindOrganization {
      * to the user interface should implement.
      */
     interface Listener {
-
         void onSearchOrganization(String orgName);
 
         void onOrgClicked(Organization organization);
+
+        void showSubscribedOrgs();
+
     }
 
     /**

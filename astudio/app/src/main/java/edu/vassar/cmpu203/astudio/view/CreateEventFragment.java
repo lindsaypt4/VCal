@@ -1,16 +1,13 @@
 package edu.vassar.cmpu203.astudio.view;
-
 import android.os.Bundle;
 import android.text.Editable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-
-import edu.vassar.cmpu203.astudio.databinding.FragmentCreateEventBinding;
+import com.example.astudio.databinding.FragmentCreateEventBinding;
 
 public class CreateEventFragment extends Fragment {
 
