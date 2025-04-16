@@ -19,7 +19,7 @@ import edu.vassar.cmpu203.astudio.view.FindOrganization;
 import edu.vassar.cmpu203.astudio.view.MainUI;
 import edu.vassar.cmpu203.astudio.view.OrganizationAdapter;
 
-public class ControllerActivity extends AppCompatActivity implements FindOrganization.Listener    {
+public class ControllerActivity extends AppCompatActivity implements FindOrganization.Listener, CreateEventUI.Listener    {
 
     ArrayList<Organization> organizations = new ArrayList<>();
 

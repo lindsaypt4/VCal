@@ -43,7 +43,7 @@ public class MainUI {
      */
     public void displayFragment(@NonNull Fragment frag) {
         FragmentTransaction ftrans = this.fmanager.beginTransaction();
-        ftrans.replace(this.binding.fragmentContainerView.getId(), frag);
+        ftrans.replace(this.binding.welcomeContainer.getId(), frag);
         ftrans.addToBackStack(null); // Optionally add the fragment transaction to the back stack
         ftrans.commitAllowingStateLoss();  // Use commitAllowingStateLoss if state might be lost
     }
