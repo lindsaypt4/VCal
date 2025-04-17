@@ -1,7 +1,9 @@
 package edu.vassar.cmpu203.astudio.view;
 
+
 import android.view.LayoutInflater;
 import android.view.View;
+
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -13,11 +15,14 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+
 import edu.vassar.cmpu203.astudio.databinding.MainBinding;
+
 
 public class MainUI {
     private final MainBinding binding;
     private final FragmentManager fmanager;
+
 
     /**
      * Constructor method.
@@ -26,6 +31,7 @@ public class MainUI {
     public MainUI (@NonNull FragmentActivity factivity) {
         this.binding = MainBinding.inflate(LayoutInflater.from(factivity));
         this.fmanager = factivity.getSupportFragmentManager();
+
 
         // eliminates colored bar at top of screen
         EdgeToEdge.enable(factivity);
@@ -36,6 +42,7 @@ public class MainUI {
         });
     }
 
+
     /**
      * Replaces the contents of the screen's fragment container with the one passed in as an argument.
      *
@@ -43,10 +50,10 @@ public class MainUI {
      */
     public void displayFragment(@NonNull Fragment frag) {
         FragmentTransaction ftrans = this.fmanager.beginTransaction();
-        ftrans.replace(this.binding.welcomeContainer.getId(), frag);
-        ftrans.addToBackStack(null); // Optionally add the fragment transaction to the back stack
-        ftrans.commitAllowingStateLoss();  // Use commitAllowingStateLoss if state might be lost
+        ftrans.replace(this.binding.fragmentContainerView.getId(), frag);
+        ftrans.commit();
     }
+
 
     /**
      * Retrieve the graphical widget (android view) at the root of the screen hierarchy.
@@ -54,7 +61,6 @@ public class MainUI {
      * @return the screen's root android view (widget)
      */
     @NonNull
-    public View getRootView() {
-        return this.binding.getRoot();
-    }
+    public View getRootView() { return this.binding.getRoot(); }
 }
+

@@ -1,59 +1,54 @@
 package edu.vassar.cmpu203.astudio.view;
 
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+
 
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
-import edu.vassar.cmpu203.astudio.databinding.FragmentFindOrganizationBinding;
-import edu.vassar.cmpu203.astudio.model.Organization;
 
-import java.util.ArrayList;
+import edu.vassar.cmpu203.astudio.R;
 
-public class FindOrganizationFragment extends Fragment implements FindOrganization {
 
-    private FragmentFindOrganizationBinding binding;
-    private FindOrganization.Listener listener;
-    private OrganizationAdapter organizationAdapter;
-    private ArrayList<Organization> organizations = new ArrayList<>();
+public class FindOrganizationFragment extends Fragment {
 
-    public FindOrganizationFragment() {
-        // Required empty public constructor
+
+    private Button mainScreenButton;  // Reference to the "Main Screen" button
+    private Listener listener;
+
+
+    public interface Listener {
+        void onMainScreenSelected();  // Interface method to go back to the WelcomeFragment
     }
+
+
+    public void setListener(Listener listener) {
+        this.listener = listener;
+    }
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_find_organization, container, false);
 
-        this.binding = FragmentFindOrganizationBinding.inflate(inflater, container, false);
 
-        // Initialize the organizations list
-        setUpOrganizations();
+        mainScreenButton = view.findViewById(R.id.button);  // Find the "Main Screen" button by its correct ID
 
-        // Set up the RecyclerView and adapter, passing Context and organizations list to the adapter constructor
-        organizationAdapter = new OrganizationAdapter(getContext(), organizations);
-        RecyclerView recyclerView = binding.AllOrgsRecView;
-        recyclerView.setAdapter(organizationAdapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        return binding.getRoot();
-    }
+        // Set the listener for the "Main Screen" button to navigate back to the WelcomeFragment
+        mainScreenButton.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onMainScreenSelected();  // Notify the listener to switch back to the WelcomeFragment
+            }
+        });
 
-    private void setUpOrganizations() {
-        // Add some sample organizations for demonstration purposes
-        organizations.add(new Organization("VC++"));
-        organizations.add(new Organization("ASA"));
-        organizations.add(new Organization("Vassar Greens"));
-        organizations.add(new Organization("ViCE Music"));
-        organizations.add(new Organization("Burlesque"));
-    }
 
-    @Override
-    public void setListener(Listener listener) {
-        this.listener = listener;
+        return view;
     }
 }
+

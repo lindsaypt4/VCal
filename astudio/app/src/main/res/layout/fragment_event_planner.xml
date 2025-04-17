@@ -2,11 +2,13 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/createEventEventPlanner"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/welcomeContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white2"
     android:padding="30dp">
+
 
     <!-- Main Screen Button (Bottom Left) -->
     <Button
@@ -22,6 +24,7 @@
         android:layout_marginBottom="16dp"
         android:layout_marginStart="16dp"/>
 
+
     <Button
         android:id="@+id/button"
         android:layout_width="wrap_content"
@@ -32,6 +35,7 @@
         android:backgroundTint="@color/Vassar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
 
     <TextView
         android:id="@+id/date"
@@ -45,6 +49,7 @@
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
 
     <TextView
         android:id="@+id/full_date"
@@ -60,6 +65,8 @@
         app:layout_constraintStart_toStartOf="parent" />
 
 
+
+
     <androidx.cardview.widget.CardView
         android:id="@+id/searchCard"
         android:layout_width="0dp"
@@ -70,12 +77,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+
         <SearchView
             android:id="@+id/searchView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:queryHint="Search events..." />
     </androidx.cardview.widget.CardView>
+
 
     <!-- Subscribed Organizations Header -->
     <TextView
@@ -90,6 +99,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="16dp" />
 
+
     <!-- Subscribed Orgs RecyclerView (with CardView background) -->
     <androidx.cardview.widget.CardView
         android:id="@+id/subscribedOrgsCard"
@@ -101,11 +111,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/AllOrgsRecView"
             android:layout_width="match_parent"
-            android:layout_height="450dp"
+            android:layout_height="wrap_content"
             android:padding="8dp" />
     </androidx.cardview.widget.CardView>
 
+
 </androidx.constraintlayout.widget.ConstraintLayout>
+
