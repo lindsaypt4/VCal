@@ -8,6 +8,20 @@
     android:background="@color/white2"
     android:padding="30dp">
 
+    <!-- Main Screen Button (Bottom Left) -->
+    <Button
+        android:id="@+id/mainScreenButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Main screen"
+        android:textColor="@color/Beige"
+        android:fontFamily="@font/dmsans_regular"
+        android:backgroundTint="@color/Vassar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"/>
+
     <Button
         android:id="@+id/button"
         android:layout_width="wrap_content"
@@ -63,7 +77,6 @@
             android:queryHint="Search events..." />
     </androidx.cardview.widget.CardView>
 
-
     <!-- Subscribed Organizations Header -->
     <TextView
         android:id="@+id/orgSectionTitle"
@@ -94,6 +107,5 @@
             android:layout_height="450dp"
             android:padding="8dp" />
     </androidx.cardview.widget.CardView>
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

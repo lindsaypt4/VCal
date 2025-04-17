@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import com.example.astudio.databinding.FragmentCreateEventBinding;
+import edu.vassar.cmpu203.astudio.databinding.FragmentCreateEventBinding;
 
 public class CreateEventFragment extends Fragment {
 

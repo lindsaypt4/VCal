@@ -4,12 +4,12 @@ import java.util.ArrayList;
 
 public class Organization {
 
-   private String organizationName;
-
-   private ArrayList<Event> orgEvents;
+    private String organizationName;
+    private ArrayList<Event> orgEvents;
 
     public Organization(String organizationName) {
         this.organizationName = organizationName;
+        this.orgEvents = new ArrayList<>();  // Initialize the event list
     }
 
     public String getOrganizationName() {
@@ -24,6 +24,7 @@ public class Organization {
         return orgEvents;
     }
 
-    //getorgevents takes event and adds to the orgEVents. When click, the controller calls getorgEvents.
-
+    public void addEvent(Event event) {
+        this.orgEvents.add(event);  // Add an event to the organization's event list
+    }
 }
