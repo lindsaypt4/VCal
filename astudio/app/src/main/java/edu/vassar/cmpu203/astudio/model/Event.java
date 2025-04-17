@@ -4,39 +4,28 @@ package edu.vassar.cmpu203.astudio.model;
  * Represents an event that is added to the event database
  */
 public class Event {
-
-    private String orgName;
-    private String eventTitle;
-    private String description;
+    private String title;
+    private String organization;
     private String location;
-    private String day;
+    private String date;
     private String time;
 
-    /**
-     * Creates an event with the given fields
-     */
-    public Event(String orgName, String eventTitle, String description, String location, String day, String time) {
-        this.orgName = orgName;
-        this.eventTitle = eventTitle;
-        this.description = description;
+    // Constructor
+    public Event(String title, String organization, String location, String date, String time) {
+        this.title = title;
+        this.organization = organization;
         this.location = location;
-        this.day = day;
+        this.date = date;
         this.time = time;
     }
 
-    /**
-     * Returns all event fields
-     */
-    public String getOrgName() {
-        return orgName;
+    // Getters
+    public String getTitle() {
+        return title;
     }
 
-    public String getEventTitle() {
-        return eventTitle;
-    }
-
-    public String getDescription() {
-        return description;
+    public String getOrganization() {
+        return organization;
     }
 
     public String getLocation() {
@@ -44,15 +33,15 @@ public class Event {
     }
 
     public String getDate() {
-        return day;
+        return date;
     }
 
     public String getTime() {
         return time;
     }
 
-    // Correct the getOrganization method to return orgName
-    public String getOrganization() {
-        return orgName;
+    // Corrected getEventTitle method
+    public String getEventTitle() {
+        return title;
     }
 }

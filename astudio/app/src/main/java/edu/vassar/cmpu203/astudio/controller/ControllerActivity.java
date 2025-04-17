@@ -1,76 +1,76 @@
 package edu.vassar.cmpu203.astudio.controller;
 
 import android.os.Bundle;
-
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
-import edu.vassar.cmpu203.astudio.R;
 
 import java.util.ArrayList;
 
-import edu.vassar.cmpu203.astudio.model.Event;
-import edu.vassar.cmpu203.astudio.model.EventDatabase;
 import edu.vassar.cmpu203.astudio.model.Organization;
 import edu.vassar.cmpu203.astudio.view.CreateEventFragment;
 import edu.vassar.cmpu203.astudio.view.CreateEventUI;
-import edu.vassar.cmpu203.astudio.view.FindOrganization;
+import edu.vassar.cmpu203.astudio.view.EventPlannerFragment;
+import edu.vassar.cmpu203.astudio.view.FindOrganizationFragment;
 import edu.vassar.cmpu203.astudio.view.MainUI;
-import edu.vassar.cmpu203.astudio.view.OrganizationAdapter;
+import edu.vassar.cmpu203.astudio.view.WelcomeFragment;
 
-public class ControllerActivity extends AppCompatActivity implements FindOrganization.Listener, CreateEventUI.Listener    {
-
-    ArrayList<Organization> organizations = new ArrayList<>();
+public class ControllerActivity extends AppCompatActivity implements
+        WelcomeFragment.Listener,
+        EventPlannerFragment.Listener,
+        FindOrganizationFragment.Listener,
+        CreateEventUI.Listener {
 
     private MainUI mainUI;
-    private EventDatabase eventDatabase;
+    private ArrayList<Organization> organizations = new ArrayList<>();
 
     @Override
-    public void onCreate (Bundle savedInstanceState){
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.fragment_find_organization);
-        RecyclerView recyclerView = findViewById(R.id.AllOrgsRecView);
-        setUpOrganizations();
-
-        OrganizationAdapter adapter = new OrganizationAdapter(this, organizations);
-        recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
 
         this.mainUI = new MainUI(this);
-        this.eventDatabase = new EventDatabase(); // Initialize the EventDatabase
-
-        // Initialize and display the CreateEventFragment
-        CreateEventFragment createEventFragment = new CreateEventFragment();
-        createEventFragment.setListener((CreateEventUI.Listener) this); // Set the listener to this activity
-
-        this.mainUI.displayFragment(createEventFragment);
-
         setContentView(this.mainUI.getRootView());
-    }
-    private void setUpOrganizations() {
-        String[] orgNames = getResources().getStringArray(R.array.organization_names);
 
-        for (int i = 0; i < orgNames.length; i++) {  // Corrected the loop condition
-            organizations.add(new Organization(orgNames[i]));
-        }
+        WelcomeFragment welcomeFragment = new WelcomeFragment();
+        welcomeFragment.setListener(this);
+        this.mainUI.displayFragment(welcomeFragment);
     }
+
     @Override
-    public void onSearchOrganization(String orgName) {
-        // implement
-
+    public void onStudentSelected() {
+        FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
+        findOrgFragment.setListener(this);
+        this.mainUI.displayFragment(findOrgFragment);
     }
+
     @Override
-    public void onOrgClicked(Organization organization) {
-        // transition to different screen
+    public void onEventPlannerSelected() {
+        EventPlannerFragment eventPlannerFragment = new EventPlannerFragment();
+        eventPlannerFragment.setListener(this);
+        this.mainUI.displayFragment(eventPlannerFragment);
     }
 
-    // for create event screen
+    @Override
+    public void onCreateEventSelected() {
+        CreateEventFragment createEventFragment = new CreateEventFragment();
+        createEventFragment.setListener(this); // Correctly set listener
+        this.mainUI.displayFragment(createEventFragment);
+    }
+
+    @Override
+    public void onCancelCreateEvent() {
+        EventPlannerFragment eventPlannerFragment = new EventPlannerFragment();
+        eventPlannerFragment.setListener(this);
+        this.mainUI.displayFragment(eventPlannerFragment);
+    }
+
+    @Override
     public void onAddDetails(String orgName, String eventTitle, String description, String location, String day, String time) {
-        // Create a new Event object with the provided details
-        Event newEvent = new Event(orgName, eventTitle, description, location, day, time);
-        eventDatabase.addEvent(newEvent);
+        // Implement event creation or processing logic here if needed
+    }
 
+    @Override
+    public void onMainScreenSelected() {
+        WelcomeFragment welcomeFragment = new WelcomeFragment();
+        welcomeFragment.setListener(this);
+        this.mainUI.displayFragment(welcomeFragment);
     }
 }
