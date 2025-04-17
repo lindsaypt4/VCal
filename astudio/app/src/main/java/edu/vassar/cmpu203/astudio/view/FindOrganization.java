@@ -1,5 +1,4 @@
 package edu.vassar.cmpu203.astudio.view;
-
 import edu.vassar.cmpu203.astudio.model.Organization;
 
 /**
@@ -16,8 +15,7 @@ public interface FindOrganization {
 
         void onOrgClicked(Organization organization);
 
-        void showSubscribedOrgs();
-
+        void onShowSubscribedOrgs();
     }
 
     /**

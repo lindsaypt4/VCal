@@ -8,10 +8,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.astudio.databinding.FragmentFindOrganizationBinding;
 import edu.vassar.cmpu203.astudio.model.Organization;
+import edu.vassar.cmpu203.astudio.model.OrgDatabase;
 import java.util.ArrayList;
 
 public class FindOrganizationFragment extends Fragment implements FindOrganization {
-
     private FragmentFindOrganizationBinding binding;
     private FindOrganization.Listener listener;
     private OrganizationAdapter organizationAdapter;
@@ -31,26 +31,15 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         this.binding = FragmentFindOrganizationBinding.inflate(inflater, container, false);
 
         // Initialize the organizations list
-        setUpOrganizations();
+        ArrayList<Organization> orgList = OrgDatabase.getSampleOrganizations();
 
         // Set up the RecyclerView and adapter, passing Context and organizations list to the adapter constructor
-        organizationAdapter = new OrganizationAdapter(getContext(), organizations);
+        organizationAdapter = new OrganizationAdapter(getContext(), orgList);
         RecyclerView recyclerView = binding.AllOrgsRecView;
         recyclerView.setAdapter(organizationAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
         return binding.getRoot();
-    }
-
-    private void setUpOrganizations() {
-            allOrganizations.add(new Organization("VC++"));
-            allOrganizations.add(new Organization("ASA"));
-            allOrganizations.add(new Organization("Vassar Greens"));
-            allOrganizations.add(new Organization("ViCE Music"));
-            allOrganizations.add(new Organization("Burlesque"));
-
-            // default view
-            displayedOrganizations.addAll(allOrganizations);
     }
 
     private void onClickSubscribe (){

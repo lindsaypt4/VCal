@@ -11,7 +11,7 @@ public class EventDatabase {
     private List<Event> eventList;
 
     /**
-     * Method crawtes new array list for event list
+     * Method creates new array list for event list
      */
 
     public EventDatabase() {

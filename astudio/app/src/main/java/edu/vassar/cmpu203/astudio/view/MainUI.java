@@ -1,8 +1,6 @@
 package edu.vassar.cmpu203.astudio.view;
-
 import android.view.LayoutInflater;
 import android.view.View;
-
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
@@ -12,11 +10,10 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
-
-import edu.vassar.cmpu203.astudio.databinding.MainBinding;
+import edu.vassar.cmpu203.astudio.databinding.FragmentMainBinding;
 
 public class MainUI {
-    private final MainBinding binding;
+    private final FragmentMainBinding binding;
     private final FragmentManager fmanager;
 
     /**
@@ -24,7 +21,7 @@ public class MainUI {
      * @param factivity The android activity the screen is associated with.
      */
     public MainUI (@NonNull FragmentActivity factivity) {
-        this.binding = MainBinding.inflate(LayoutInflater.from(factivity));
+        this.binding = FragmentMainBinding.inflate(LayoutInflater.from(factivity));
         this.fmanager = factivity.getSupportFragmentManager();
 
         // eliminates colored bar at top of screen
@@ -43,7 +40,7 @@ public class MainUI {
      */
     public void displayFragment(@NonNull Fragment frag) {
         FragmentTransaction ftrans = this.fmanager.beginTransaction();
-        ftrans.replace(this.binding.welcomeContainer.getId(), frag);
+        ftrans.replace(this.binding.main.getId(), frag);
         ftrans.addToBackStack(null); // Optionally add the fragment transaction to the back stack
         ftrans.commitAllowingStateLoss();  // Use commitAllowingStateLoss if state might be lost
     }

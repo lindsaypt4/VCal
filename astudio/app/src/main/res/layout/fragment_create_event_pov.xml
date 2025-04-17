@@ -2,8 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/welcomeContainer"
+    android:id="@+id/createEventEventPlanner"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white2"
@@ -92,7 +91,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/AllOrgsRecView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="450dp"
             android:padding="8dp" />
     </androidx.cardview.widget.CardView>
 

@@ -1,14 +1,12 @@
 package edu.vassar.cmpu203.astudio.controller;
-
 import android.os.Bundle;
-
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import edu.vassar.cmpu203.astudio.R;
-
 import java.util.ArrayList;
+import java.util.List;
 
 import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.model.EventDatabase;
@@ -19,11 +17,12 @@ import edu.vassar.cmpu203.astudio.view.FindOrganization;
 import edu.vassar.cmpu203.astudio.view.MainUI;
 import edu.vassar.cmpu203.astudio.view.OrganizationAdapter;
 
-public class ControllerActivity extends AppCompatActivity implements FindOrganization.Listener, CreateEventUI.Listener    {
+public class ControllerActivity extends AppCompatActivity implements FindOrganization.Listener  {
 
     ArrayList<Organization> organizations = new ArrayList<>();
 
     private MainUI mainUI;
+    private final MainBinding binding;
     private EventDatabase eventDatabase;
 
     @Override
@@ -31,12 +30,21 @@ public class ControllerActivity extends AppCompatActivity implements FindOrganiz
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_find_organization);
         RecyclerView recyclerView = findViewById(R.id.AllOrgsRecView);
-        setUpOrganizations();
 
+        //sample data
+        ArrayList<Organization> orgs = new ArrayList<>();
+
+            orgs.add(new Organization("VC++"));
+            orgs.add(new Organization("ASA"));
+            orgs.add(new Organization("Vassar Greens"));
+            orgs.add(new Organization("ViCE Music"));
+            orgs.add(new Organization("Burlesque"));
+
+       //layout manager
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        // set adapter
         OrganizationAdapter adapter = new OrganizationAdapter(this, organizations);
         recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
 
         this.mainUI = new MainUI(this);
         this.eventDatabase = new EventDatabase(); // Initialize the EventDatabase
@@ -65,6 +73,11 @@ public class ControllerActivity extends AppCompatActivity implements FindOrganiz
     @Override
     public void onOrgClicked(Organization organization) {
         // transition to different screen
+    }
+
+    @Override
+    public void onShowSubscribedOrgs() {
+
     }
 
     // for create event screen
