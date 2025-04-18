@@ -28,7 +28,7 @@ Casual level workflow for finding an organization's event calendar
 
 skin rose
 
-title Find Events (Casual Level)
+title Find Organizations (Casual Level)
 
 'define the lanes
 |#application|Student|
@@ -36,7 +36,7 @@ title Find Events (Casual Level)
 
 |App|
 start
-:Display unfiltered calendar;
+:Display list of organizations;
 
 |Student|
 while (viewing calendar?) is (yes)
@@ -44,7 +44,7 @@ while (viewing calendar?) is (yes)
 
 :Search organization;
 |App|
-:Display results;
+:Display filtered list of organizations;
 
 
 
@@ -53,33 +53,33 @@ while (viewing calendar?) is (yes)
 : selects organization;
 
 |App|
-:displays calendar;
-:view event details;
+: view organization details;
 
 
 |Student|
 endwhile (no)
 
 stop
+
 @enduml
 ```
+
 ## 6. Sequence Diagram
 
 ```plantuml
 @startuml
 hide footbox
+skin rose
+
 actor "Student" as student
 participant "UI" as ui
 participant ": Controller" as controller
-participant ": Event Database" as event_library
+participant ": Org Database" as org_db
 
-controller -> ui: printStudentMenu()
-student -> ui: search for organization
-ui -> controller: searchEventsByOrganization()
-controller -> event_library: getEvents()
-ui --> student: Show events for the organization
-controller --> ui: displayEventsByOrganization()
+controller -> org_db: getAllOrganizations()
+org_db --> controller: List<Organization>
+controller -> ui: displayOrganizations(List<Organization>)
 
 
-skin rose
-
+@enduml
+```

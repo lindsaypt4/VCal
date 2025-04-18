@@ -28,3 +28,16 @@ Our main priorities for the next iteration plan are the "subscribe to organizati
 an event planner actor. We chose these because they are vital to implementing the student and organization classes which we will create
 in this next iteration. This will require us to create sample lists of events, organizations, and student profiles to upload into the prototype. Taking into account feedback from Phase 1,
 we will also be focusing on the "view event details" as it will allow us to work up to the "editing event" and "tracking event engagement" use cases. 
+
+# Iteration Plan #3 
+| Rank       | Use Case                     | Actor         |
+|------------|------------------------------|---------------| 
+| __High__   | Subscribe to organization    | Student       |
+| __High__   | View organization ssubscribers | Event Planner |
+| __High__    | View event details           | Student       |
+| __Medium__ | Track event engagement       | Event Planner |
+
+## Why we chose these use cases
+For this iteration, we were unable to implement our goal use cases. Thurs far, our app only allows users to view the complete list of organizations and events. For our next iteration, we will prioritize the subscribe functionality and make each organization and event clickable so that users will be led to a new screen with more information. 
+
+Overall, we have simplified our goals for the app's functionality. Instead of having a calendar interface, and the user's subscribed orgs/events showing up on their calendar (similar to Googole Calendar), our final interface will more so resemble what we have in our current iteration. We intend that our final app will allow students to manage their list of subscribed organizations and events through a dashboard on their homescreen. Furthermore, event planners will be able to manage and view their list of subscribers, as well as edit the events they have created. 
