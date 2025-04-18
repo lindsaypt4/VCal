@@ -1,75 +1,56 @@
 package edu.vassar.cmpu203.astudio.view;
 
-
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.List;
 
 import edu.vassar.cmpu203.astudio.R;
 import edu.vassar.cmpu203.astudio.model.Organization;
 
+public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.OrganizationViewHolder> {
 
-import java.util.ArrayList;
+    private List<Organization> organizationList;
 
-
-public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.MyViewHolder> {
-
-
-    // Used to inflate layout
-    private Context context;
-
-
-    // Holds models
-    private ArrayList<Organization> organizations;
-
-
-    // Constructor to get values for variables
-    public OrganizationAdapter(Context context, ArrayList<Organization> organizations) {
-        this.context = context;
-        this.organizations = organizations;
+    public OrganizationAdapter(List<Organization> organizationList) {
+        this.organizationList = organizationList;
     }
-
 
     @NonNull
     @Override
-    // Inflating layout and giving look to each row
-    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        LayoutInflater inflater = LayoutInflater.from(context);
-        View view = inflater.inflate(R.layout.organization_view, parent, false);
-        return new MyViewHolder(view);
+    public OrganizationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.organization_item, parent, false);
+        return new OrganizationViewHolder(view);
     }
 
-
-    // Assign values to each row as they come back on the screen; dependent on position of recycler view
     @Override
-    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-        holder.orgName.setText(organizations.get(position).getOrganizationName());
+    public void onBindViewHolder(@NonNull OrganizationViewHolder holder, int position) {
+        final Organization org = organizationList.get(position);
+        holder.orgName.setText(org.getName());
     }
 
-
-    // Wants to know how many items in total
     @Override
     public int getItemCount() {
-        return organizations.size();
+        return organizationList != null ? organizationList.size() : 0;
     }
 
+    public void setOrganizations(List<Organization> organizations) {
+        this.organizationList = organizations;
+        notifyDataSetChanged();
+    }
 
-    // Inner class to bind views from organization_view.xml
-    public static class MyViewHolder extends RecyclerView.ViewHolder {
-        TextView orgName;
+    static class OrganizationViewHolder extends RecyclerView.ViewHolder {
+        final TextView orgName;
 
-
-        public MyViewHolder(@NonNull View itemView) {
+        public OrganizationViewHolder(@NonNull View itemView) {
             super(itemView);
-            orgName = itemView.findViewById(R.id.eventOrgName);  // Ensure this ID exists in the XML
+            orgName = itemView.findViewById(R.id.org_name);
         }
     }
 }
-

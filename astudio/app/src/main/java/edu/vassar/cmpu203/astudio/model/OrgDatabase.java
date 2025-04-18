@@ -1,51 +1,130 @@
 package edu.vassar.cmpu203.astudio.model;
 
-
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-
+/**
+ * Database for managing student organizations and their events.
+ */
 public class OrgDatabase {
-
 
     private static final Map<String, Organization> organizationMap = new HashMap<>();
 
-
-    // Adds event to an organization
+    /**
+     * Adds an event to the specified organization.
+     * If the organization does not exist, it is created.
+     */
     public static void addEventToOrganization(String orgName, Event event) {
+        // Fetch or create the organization
         Organization org = organizationMap.getOrDefault(orgName, new Organization(orgName));
+
+        // Add the event to the organization
         org.addEvent(event);
+
+        // Store or update the organization in the map
         organizationMap.put(orgName, org);
     }
 
-
-    // Example of an Organization class that stores events
-    static class Organization {
-        private String name;
-        private Map<String, Event> events = new HashMap<>();
-
-
-        public Organization(String name) {
-            this.name = name;
+    /**
+     * Returns a list of all events across all organizations.
+     */
+    public static ArrayList<Event> getAllEvents() {
+        ArrayList<Event> events = new ArrayList<>();
+        for (Organization org : organizationMap.values()) {
+            events.addAll(org.getEvents());
         }
-
-
-        public void addEvent(Event event) {
-            events.put(event.getTitle(), event);  // Adding event by its title as a key
-        }
+        return events;
     }
 
-    public static ArrayList<Organization> getSampleOrganizations() {
-        ArrayList<Organization> orgs = new ArrayList<>();
+    /**
+     * Returns the organization with the given name, or null if not found.
+     */
 
-        orgs.add(new Organization("VC++"));
-        orgs.add(new Organization("ASA"));
-        orgs.add(new Organization("Vassar Greens"));
-        orgs.add(new Organization("ViCE Music"));
-        orgs.add(new Organization("Burlesque"));
+    public static Organization getOrganization(String orgName) {
+        return organizationMap.get(orgName);
+    }
 
-        return orgs;
+    /**
+     * Adds a new organization to the database.
+     */
+
+    public static void addOrganization(Organization organization) {
+        organizationMap.put(organization.getName(), organization);
+    }
+
+    /**
+     * Returns all organizations currently in the map.
+     * For RecyclerView display.
+     */
+    public static List<Organization> getAllOrganizations() {
+        return new ArrayList<>(organizationMap.values());
+    }
+
+    /**
+     * Sample of orgs and events
+     */
+    public static void loadSampleOrganizations() {
+        if (!organizationMap.isEmpty()) return; // prevent duplicate loading
+
+        Organization vcPlusPlus = new Organization("VC++");
+        vcPlusPlus.addEvent(new Event(
+                vcPlusPlus, "Hackathon",
+                "Join us for 24 hours of coding!",
+                "Library",
+                "April 18",
+                "6 PM"
+        ));
+        vcPlusPlus.addEvent(new Event(
+                vcPlusPlus, "Coding Workshop",
+                "Intro to Android dev",
+                "Rocky 200",
+                "April 20",
+                "5 PM"
+        ));
+
+        Organization asa = new Organization("ASA");
+        asa.addEvent(new Event(
+                asa, "Culture Night",
+                "Celebrate with food & performances",
+                "College Center",
+                "April 21",
+                "7 PM"
+        ));
+
+        Organization greens = new Organization("Vassar Greens");
+        greens.addEvent(new Event(
+                greens, "Compost Workshop",
+                "Learn to compost your waste",
+                "Ferguson Lawn",
+                "April 22",
+                "2 PM"
+        ));
+
+        Organization vice = new Organization("ViCE");
+        vice.addEvent(new Event(
+                vice, "Spring Concert",
+                "Live music on Noyes Circle",
+                "Noyes Circle",
+                "April 23",
+                "8 PM"
+        ));
+
+        Organization burlesque = new Organization("HYPE");
+        burlesque.addEvent(new Event(
+                burlesque, "Showcase",
+                "Don’t miss our semester performance",
+                "Kenyon Hall",
+                "April 25",
+                "9 PM"
+        ));
+
+        addOrganization(vcPlusPlus);
+        addOrganization(asa);
+        addOrganization(greens);
+        addOrganization(vice);
+        addOrganization(burlesque);
     }
 }
 

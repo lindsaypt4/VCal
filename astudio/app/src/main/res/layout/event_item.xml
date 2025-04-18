@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/eventContainer"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_margin="12dp"
-    android:id="@+id/eventContainer"
     app:cardBackgroundColor="@color/Vassar"
     app:cardCornerRadius="12dp"
     app:cardElevation="4dp">
@@ -17,11 +17,11 @@
         android:padding="16dp">
 
         <TextView
-            android:id="@+id/evenTitle"
+            android:id="@+id/eventTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/dmsans_semibold"
-            android:text="Java Workshop"
+            android:text=""
             android:textColor="@color/Beige"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -31,7 +31,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/dmsans_regular"
-            android:text="VC++"
+            android:text=""
             android:textColor="@color/Beige"
             android:textSize="16sp" />
 
@@ -40,7 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/dmsans_regular"
-            android:text="Sanders Physics"
+            android:text=""
             android:textColor="@color/Beige"
             android:textSize="16sp" />
 
@@ -49,7 +49,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/dmsans_regular"
-            android:text="May 1"
+            android:text=""
             android:textColor="@color/Beige"
             android:textSize="16sp" />
 
@@ -58,7 +58,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/dmsans_regular"
-            android:text="9:30 PM"
+            android:text=""
+            android:textColor="@color/Beige"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/eventDescription"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/dmsans_regular"
+            android:text=""
             android:textColor="@color/Beige"
             android:textSize="16sp" />
     </LinearLayout>

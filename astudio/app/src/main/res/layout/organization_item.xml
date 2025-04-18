@@ -13,16 +13,17 @@
         android:padding="16dp"
         android:orientation="vertical">
 
+        <!-- TextView for displaying the organization name -->
         <TextView
-            android:id="@+id/eventRecView"
-            android:text="VC++"
+            android:id="@+id/org_name"
+            android:text="Organization Name"
             android:textStyle="bold"
             android:textSize="18sp"
             android:fontFamily="@font/dmsans_semibold"
             android:textColor="@color/Vassar"
             android:importantForAccessibility="yes"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

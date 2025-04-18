@@ -9,24 +9,23 @@
     android:background="@color/white2"
     android:padding="30dp">
 
-
     <!-- Main Screen Button (Bottom Left) -->
     <Button
         android:id="@+id/mainScreenButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="220dp"
+        android:layout_marginBottom="576dp"
+        android:backgroundTint="@color/Vassar"
+        android:fontFamily="@font/dmsans_regular"
         android:text="Main screen"
         android:textColor="@color/Beige"
-        android:fontFamily="@font/dmsans_regular"
-        android:backgroundTint="@color/Vassar"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        android:layout_marginBottom="16dp"
-        android:layout_marginStart="16dp"/>
+        app:layout_constraintStart_toStartOf="parent" />
 
-
+    <!-- Create Event Button -->
     <Button
-        android:id="@+id/button"
+        android:id="@+id/createButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Create Event"
@@ -36,7 +35,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
+    <!-- Date TextView -->
     <TextView
         android:id="@+id/date"
         android:layout_width="wrap_content"
@@ -50,7 +49,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-
+    <!-- Full Date TextView -->
     <TextView
         android:id="@+id/full_date"
         android:layout_width="wrap_content"
@@ -64,9 +63,7 @@
         app:layout_constraintTop_toBottomOf="@id/date"
         app:layout_constraintStart_toStartOf="parent" />
 
-
-
-
+    <!-- Search Card -->
     <androidx.cardview.widget.CardView
         android:id="@+id/searchCard"
         android:layout_width="0dp"
@@ -77,14 +74,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-
         <SearchView
             android:id="@+id/searchView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:queryHint="Search events..." />
     </androidx.cardview.widget.CardView>
-
 
     <!-- Subscribed Organizations Header -->
     <TextView
@@ -99,7 +94,6 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="16dp" />
 
-
     <!-- Subscribed Orgs RecyclerView (with CardView background) -->
     <androidx.cardview.widget.CardView
         android:id="@+id/subscribedOrgsCard"
@@ -111,7 +105,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/AllOrgsRecView"
             android:layout_width="match_parent"
@@ -119,6 +112,4 @@
             android:padding="8dp" />
     </androidx.cardview.widget.CardView>
 
-
 </androidx.constraintlayout.widget.ConstraintLayout>
-

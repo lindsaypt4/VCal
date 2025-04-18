@@ -12,7 +12,6 @@
     <string name="submit">Submit</string>
     <string name="cancel">Cancel</string>
 
-
     <!-- VCalendar Strings -->
     <string name="VCalendar">astudio</string>
     <string name="welcome_msg_txt">Welcome to VCalendar!</string>
@@ -26,7 +25,19 @@
         <item>Aikido</item>
         <item>Aircapella</item>
         <item>Amnesty International</item>
-        <!-- ... all other items ... -->
+        <item>Asian Students Alliance</item>
+        <item>Astronomy Club</item>
+        <item>Black Students Union</item>
+        <item>Chess Club</item>
+        <item>Christian Fellowship</item>
+        <item>Dance Team</item>
+        <item>Environmental Action Group</item>
+        <item>Film Club</item>
+        <item>Hip-Hop Dance Crew</item>
+        <item>International Students Association</item>
+        <item>Jazz Band</item>
+        <item>Literary Society</item>
         <item>Mountain and Water</item>
+        <!-- Add more organizations as needed -->
     </string-array>
 </resources>

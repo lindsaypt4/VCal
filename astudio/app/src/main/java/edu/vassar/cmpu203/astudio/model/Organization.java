@@ -1,39 +1,26 @@
 package edu.vassar.cmpu203.astudio.model;
 
-
 import java.util.ArrayList;
-
+import java.util.HashMap;
+import java.util.Map;
 
 public class Organization {
+    private String name;
+    private Map<String, Event> events = new HashMap<>();
 
-
-    private String organizationName;
-    private ArrayList<Event> orgEvents;
-
-
-    public Organization(String organizationName) {
-        this.organizationName = organizationName;
-        this.orgEvents = new ArrayList<>();  // Initialize the event list
+    public Organization(String name) {
+        this.name = name;
     }
 
-
-    public String getOrganizationName() {
-        return organizationName;
+    public String getName() {
+        return name;
     }
-
-
-    public void setOrganizationName(String organizationName) {
-        this.organizationName = organizationName;
-    }
-
-
-    public ArrayList<Event> getOrgEvents() {
-        return orgEvents;
-    }
-
 
     public void addEvent(Event event) {
-        this.orgEvents.add(event);  // Add an event to the organization's event list
+        events.put(event.getTitle(), event); // Use event title as the key
+    }
+
+    public ArrayList<Event> getEvents() {
+        return new ArrayList<>(events.values());
     }
 }
-

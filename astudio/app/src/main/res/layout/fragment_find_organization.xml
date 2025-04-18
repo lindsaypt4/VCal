@@ -9,6 +9,7 @@
     android:background="@color/white2"
     android:padding="30dp">
 
+
     <TextView
         android:id="@+id/date"
         android:layout_width="wrap_content"
@@ -21,6 +22,7 @@
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
 
     <TextView
         android:id="@+id/full_date"
@@ -35,14 +37,30 @@
         app:layout_constraintTop_toBottomOf="@id/date"
         app:layout_constraintStart_toStartOf="parent" />
 
+
+
+
     <Button
         android:id="@+id/button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="44dp"
+        android:backgroundTint="@color/Vassar"
+        android:fontFamily="@font/dmsans_regular"
+        android:text="Main Screen"
+        android:textColor="@color/Beige"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <Button
+        android:id="@+id/button4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/Vassar"
+        android:fontFamily="@font/dmsans_regular"
         android:text="Your Organizations"
         android:textColor="@color/Beige"
-        android:fontFamily="@font/dmsans_regular"
-        android:backgroundTint="@color/Vassar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -57,12 +75,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/full_date">
 
+
         <SearchView
             android:id="@+id/searchView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:queryHint="Search events..." />
     </androidx.cardview.widget.CardView>
+
+
 
 
     <!-- Subscribed Organizations Header -->
@@ -78,6 +99,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="16dp" />
 
+
     <CheckBox
         android:id="@+id/checkbox_meat"
         android:layout_width="wrap_content"
@@ -88,6 +110,7 @@
         app:layout_constraintStart_toEndOf="@id/orgSectionTitle"
         app:layout_constraintTop_toTopOf="@id/orgSectionTitle"
         app:layout_constraintBottom_toBottomOf="@id/orgSectionTitle" />
+
 
     <!-- Subscribed Orgs RecyclerView (with CardView background) -->
     <androidx.cardview.widget.CardView
@@ -100,12 +123,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/AllOrgsRecView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="8dp" />
+
     </androidx.cardview.widget.CardView>
+
 
     <!-- Events from Subscribed Orgs Title -->
     <TextView
@@ -120,6 +146,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:layout_marginTop="16dp" />
 
+
     <!-- Events RecyclerView (inside CardView) -->
     <androidx.cardview.widget.CardView
         android:id="@+id/subscribedEventsCard"
@@ -133,6 +160,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/subscribedEventsRecyclerView"
             android:layout_width="match_parent"
@@ -140,3 +168,4 @@
             android:padding="8dp" />
     </androidx.cardview.widget.CardView>
 </androidx.constraintlayout.widget.ConstraintLayout>
+
