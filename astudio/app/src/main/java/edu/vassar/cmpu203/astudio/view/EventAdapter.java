@@ -1,48 +1,32 @@
 package edu.vassar.cmpu203.astudio.view;
 
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.LinkedList;
 import java.util.List;
 
-import edu.vassar.cmpu203.astudio.R;
+import edu.vassar.cmpu203.astudio.databinding.EventItemBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
-    private List<Event> eventList;
-
-    public EventAdapter(List<Event> events) {
-        this.eventList = events;
-    }
-
-    public void updateEvents(List<Event> updatedEvents) {
-        this.eventList = updatedEvents;
-        notifyDataSetChanged();
-    }
+    private List<Event> eventList = new LinkedList<>();
 
     @NonNull
     @Override
     public EventViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.event_item, parent, false);
-        return new EventViewHolder(view);
+        EventItemBinding binding = EventItemBinding.inflate(
+                LayoutInflater.from(parent.getContext()), parent, false);
+        return new EventViewHolder(binding);
     }
 
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
-        Event event = eventList.get(position);
-        holder.org.setText("Org: " + event.getOrganization().getName());
-        holder.title.setText(event.getTitle());
-        holder.description.setText(event.getDescription());
-        holder.location.setText("Location: " + event.getLocation());
-        holder.date.setText("Date: " + event.getDate()); // Separate date
-        holder.time.setText("Time: " + event.getTime()); // Separate time
+        holder.bind(eventList.get(position));
     }
 
     @Override
@@ -50,17 +34,32 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         return eventList.size();
     }
 
-    static class EventViewHolder extends RecyclerView.ViewHolder {
-        TextView title, org, description, location, date, time;
+    public void updateEvents(@NonNull List<Event> eventList) {
+        this.eventList = eventList;
+        this.notifyDataSetChanged();
+    }
 
-        public EventViewHolder(View itemView) {
-            super(itemView);
-            org = itemView.findViewById(R.id.eventOrgName);
-            title = itemView.findViewById(R.id.eventTitle);
-            description = itemView.findViewById(R.id.eventDescription);
-            location = itemView.findViewById(R.id.eventLocation);
-            date = itemView.findViewById(R.id.eventDate); // Separate date
-            time = itemView.findViewById(R.id.eventTime); // Separate time
+    public List<Event> getEventList() {
+        return this.eventList;
+    }
+
+
+    static class EventViewHolder extends RecyclerView.ViewHolder {
+
+        private final EventItemBinding binding;
+
+        public EventViewHolder(@NonNull final EventItemBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
+
+        public void bind(Event event) {
+            binding.eventOrgName.setText("Organization: " + event.getOrganization().getName());
+            binding.eventTitle.setText(event.getTitle());
+            binding.eventDescription.setText(event.getDescription());
+            binding.eventLocation.setText("Location: " + event.getLocation());
+            binding.eventDate.setText("Date: " + event.getDate());
+            binding.eventTime.setText("Time: " + event.getTime());
         }
     }
 }
