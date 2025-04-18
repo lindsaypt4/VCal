@@ -59,12 +59,6 @@ public class ControllerActivity extends AppCompatActivity implements
     }
 
     @Override
-    public void onCreateEventClicked() {
-        // Handle create event logic here
-        // Example: Show a confirmation, create the event, or navigate to another fragment
-    }
-
-    @Override
     public void onAddDetails(String orgName, String eventTitle, String description, String location, String day, String time) {
         Organization org = OrgDatabase.getOrganization(orgName);
         if (org == null) {
@@ -85,9 +79,9 @@ public class ControllerActivity extends AppCompatActivity implements
 
     @Override
     public void onMainScreenSelected() {
+        // Navigate to the main screen, which is the WelcomeFragment
         WelcomeFragment welcomeFragment = new WelcomeFragment();
         welcomeFragment.setListener(this);
         this.mainUI.displayFragment(welcomeFragment);
     }
 }
-

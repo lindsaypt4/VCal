@@ -54,7 +54,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         }
 
         public void bind(Event event) {
-            binding.eventOrgName.setText("Org: " + event.getOrganization().getName());
+            binding.eventOrgName.setText("Organization: " + event.getOrganization().getName());
             binding.eventTitle.setText(event.getTitle());
             binding.eventDescription.setText(event.getDescription());
             binding.eventLocation.setText("Location: " + event.getLocation());

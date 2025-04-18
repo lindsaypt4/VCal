@@ -41,7 +41,6 @@ public class OrgDatabase {
     /**
      * Returns the organization with the given name, or null if not found.
      */
-
     public static Organization getOrganization(String orgName) {
         return organizationMap.get(orgName);
     }
@@ -49,7 +48,6 @@ public class OrgDatabase {
     /**
      * Adds a new organization to the database.
      */
-
     public static void addOrganization(Organization organization) {
         organizationMap.put(organization.getName(), organization);
     }
@@ -71,8 +69,8 @@ public class OrgDatabase {
         Organization vcPlusPlus = new Organization("VC++");
         vcPlusPlus.addEvent(new Event(
                 vcPlusPlus, "Hackathon",
-                "Join us for 24 hours of coding!",
                 "Library",
+                "Join us for 24 hours of coding!",
                 "April 18",
                 "6 PM"
         ));
@@ -112,7 +110,7 @@ public class OrgDatabase {
         ));
 
         Organization hype = new Organization("HYPE");
-       hype.addEvent(new Event(
+        hype.addEvent(new Event(
                 hype, "Showcase",
                 "Don’t miss our semester performance",
                 "Kenyon Hall",
@@ -120,6 +118,7 @@ public class OrgDatabase {
                 "9 PM"
         ));
 
+        // Add organizations to the database
         addOrganization(vcPlusPlus);
         addOrganization(asa);
         addOrganization(greens);
@@ -127,4 +126,3 @@ public class OrgDatabase {
         addOrganization(hype);
     }
 }
-
