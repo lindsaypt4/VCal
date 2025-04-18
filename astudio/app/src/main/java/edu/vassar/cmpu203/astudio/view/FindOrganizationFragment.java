@@ -1,54 +1,64 @@
 package edu.vassar.cmpu203.astudio.view;
 
-
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 
-
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
+import edu.vassar.cmpu203.astudio.databinding.FragmentFindOrganizationBinding;
+import edu.vassar.cmpu203.astudio.model.Event;
 
-import edu.vassar.cmpu203.astudio.R;
+/**
+ * Implements the FindOrganizationUI interface using an Android Fragment.
+ */
+public class FindOrganizationFragment extends Fragment implements FindOrganizationUI {
 
-
-public class FindOrganizationFragment extends Fragment {
-
-
-    private Button mainScreenButton;  // Reference to the "Main Screen" button
+    private FragmentFindOrganizationBinding binding;
     private Listener listener;
 
+    private final OrganizationAdapter organizationAdapter = new OrganizationAdapter();
+    private final EventAdapter eventAdapter = new EventAdapter();
 
-    public interface Listener {
-        void onMainScreenSelected();  // Interface method to go back to the WelcomeFragment
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        this.binding = FragmentFindOrganizationBinding.inflate(inflater, container, false);
+        return this.binding.getRoot();
     }
 
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
+        // Set up the RecyclerViews
+        this.binding.AllOrgsRecView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
+        this.binding.AllOrgsRecView.setAdapter(this.organizationAdapter);
+
+        this.binding.subscribedEventsRecyclerView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
+        this.binding.subscribedEventsRecyclerView.setAdapter(this.eventAdapter);
+
+        // Add an OnClickListener to the "Main Screen" button
+        this.binding.button.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onMainScreenSelected();
+            }
+        });
+    }
+
+    // Implement the setListener method from FindOrganizationUI
+    @Override
     public void setListener(Listener listener) {
         this.listener = listener;
     }
 
-
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_find_organization, container, false);
-
-
-        mainScreenButton = view.findViewById(R.id.button);  // Find the "Main Screen" button by its correct ID
-
-
-        // Set the listener for the "Main Screen" button to navigate back to the WelcomeFragment
-        mainScreenButton.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onMainScreenSelected();  // Notify the listener to switch back to the WelcomeFragment
-            }
-        });
-
-
-        return view;
+    // Interface definition for listener
+    public interface Listener {
+        void onMainScreenSelected();
+        void onCreateEventClicked();
     }
 }
-

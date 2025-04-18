@@ -8,18 +8,17 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import edu.vassar.cmpu203.astudio.R;
+import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.model.Organization;
 
 public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.OrganizationViewHolder> {
 
-    private List<Organization> organizationList;
+    private List<Organization> organizationList = new LinkedList<>();;
 
-    public OrganizationAdapter(List<Organization> organizationList) {
-        this.organizationList = organizationList;
-    }
 
     @NonNull
     @Override
@@ -44,7 +43,6 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
         this.organizationList = organizations;
         notifyDataSetChanged();
     }
-
     static class OrganizationViewHolder extends RecyclerView.ViewHolder {
         final TextView orgName;
 

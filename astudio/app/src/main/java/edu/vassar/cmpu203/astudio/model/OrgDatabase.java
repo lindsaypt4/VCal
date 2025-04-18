@@ -78,7 +78,7 @@ public class OrgDatabase {
         ));
         vcPlusPlus.addEvent(new Event(
                 vcPlusPlus, "Coding Workshop",
-                "Intro to Android dev",
+                "Intro to Android",
                 "Rocky 200",
                 "April 20",
                 "5 PM"
@@ -111,9 +111,9 @@ public class OrgDatabase {
                 "8 PM"
         ));
 
-        Organization burlesque = new Organization("HYPE");
-        burlesque.addEvent(new Event(
-                burlesque, "Showcase",
+        Organization hype = new Organization("HYPE");
+       hype.addEvent(new Event(
+                hype, "Showcase",
                 "Don’t miss our semester performance",
                 "Kenyon Hall",
                 "April 25",
@@ -124,7 +124,7 @@ public class OrgDatabase {
         addOrganization(asa);
         addOrganization(greens);
         addOrganization(vice);
-        addOrganization(burlesque);
+        addOrganization(hype);
     }
 }
 
