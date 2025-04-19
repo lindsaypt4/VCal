@@ -58,7 +58,6 @@ participant "Event" as event
 controller -> ui: displayEventPlannerMenu()
 ui -> event_planner: display event creation form 
 ui -> controller: createEvent(organization, title, location, date, time)
-controller -> event_database: addEvent(organization, title, location, date, time)
 event_database -> event: Event(organization, title, location, date, time)
 event -> event_database: eventAdded()
 controller -> ui: createEvent()

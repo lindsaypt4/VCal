@@ -76,10 +76,20 @@ participant "UI" as ui
 participant ": Controller" as controller
 participant ": Org Database" as org_db
 
+
+
 controller -> org_db: getAllOrganizations()
 org_db --> controller: List<Organization>
 controller -> ui: displayOrganizations(List<Organization>)
+ui --> student: show list of all organizations
 
+' Searching for an organization
+student -> ui: enter organization name
+ui -> controller: onSearchOrganization(String name)
+controller -> org_db: searchOrganization(String name)
+org_db --> controller: List<Organization>
+controller -> ui: displayOrganizations(List<Organization>)
+ui --> student: show filtered organization list
 
 @enduml
 ```
