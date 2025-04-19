@@ -55,9 +55,9 @@ package NextGenPOS{
 student --> startStudentSession
 eventPlanner --> startEventPlannerSession
 
-startStudentSession --> findEvents: <<extends>>
-startStudentSession --> rsvpEvent : <<extends>>
-startStudentSession --> viewEventDetails : <<extends>>
+startStudentSession -|> findEvents: <<extends>>
+startStudentSession -|> rsvpEvent : <<extends>>
+startStudentSession -|> viewEventDetails : <<extends>>
 
 trackEventEngagement --> viewEventDetails : <<extends>>
 editEvent --> viewEventDetails : <<extends>>

@@ -32,7 +32,7 @@ skin rose
 title Edit event (casual level)
 
 start
-while (Viewing calendar?) is (yes)
+
 #pink: click on chosen event;
 
 #palegreen: open event details;
@@ -46,7 +46,7 @@ split again
 endsplit
 #palegreen: close event;
 
-endwhile (no)
+
 
 stop
 @enduml
