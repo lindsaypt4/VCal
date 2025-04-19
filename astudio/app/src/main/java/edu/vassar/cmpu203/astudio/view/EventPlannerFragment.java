@@ -4,18 +4,27 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import edu.vassar.cmpu203.astudio.R;
+import androidx.recyclerview.widget.LinearLayoutManager;
+
+import java.util.List;
+
+import edu.vassar.cmpu203.astudio.databinding.FragmentEventPlannerBinding;
+import edu.vassar.cmpu203.astudio.model.Event;
+import edu.vassar.cmpu203.astudio.model.OrgDatabase;
 
 public class EventPlannerFragment extends Fragment {
 
-    private Button createEventButton;
-    private Button mainScreenButton;
+    private FragmentEventPlannerBinding binding;
     private Listener listener;
+
+    private final EventAdapter eventAdapter = new EventAdapter();
 
     public interface Listener {
         void onCreateEventSelected();
+
         void onMainScreenSelected();
     }
 
@@ -24,25 +33,36 @@ public class EventPlannerFragment extends Fragment {
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_event_planner, container, false);
+        this.binding = FragmentEventPlannerBinding.inflate(inflater, container, false);
+        return this.binding.getRoot();
+    }
 
-        createEventButton = view.findViewById(R.id.createButton);
-        mainScreenButton = view.findViewById(R.id.mainScreenButton);
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
-        createEventButton.setOnClickListener(v -> {
+        // Load all events: user-created + organization events
+        List<Event> allEvents = OrgDatabase.getUserCreatedEvents();
+        this.eventAdapter.updateEvents(allEvents);
+
+        // Setup RecyclerView
+        this.binding.UserCreatedOrgsRecView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
+        this.binding.UserCreatedOrgsRecView.setAdapter(this.eventAdapter);
+
+        // Set up navigate to main screen button and create event button
+        this.binding.createButton.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onCreateEventSelected();
             }
         });
 
-        mainScreenButton.setOnClickListener(v -> {
+        this.binding.mainScreenButton.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onMainScreenSelected();
             }
         });
-
-        return view;
     }
+
 }

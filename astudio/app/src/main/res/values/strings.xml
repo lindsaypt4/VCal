@@ -1,5 +1,4 @@
 <resources>
-    <!-- App and UI Strings -->
     <string name="app_name">astudio</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="create_event">Create Event</string>
@@ -12,32 +11,9 @@
     <string name="submit">Submit</string>
     <string name="cancel">Cancel</string>
 
-    <!-- VCalendar Strings -->
     <string name="VCalendar">astudio</string>
     <string name="welcome_msg_txt">Welcome to VCalendar!</string>
     <string name="Org_Name">Organization Name:</string>
     <string name="No_Org_Displayed">Search for an Organization:</string>
 
-    <!-- List of Organizations -->
-    <string-array name="organization_names">
-        <item>Accidentals/Axies</item>
-        <item>African Students Union</item>
-        <item>Aikido</item>
-        <item>Aircapella</item>
-        <item>Amnesty International</item>
-        <item>Asian Students Alliance</item>
-        <item>Astronomy Club</item>
-        <item>Black Students Union</item>
-        <item>Chess Club</item>
-        <item>Christian Fellowship</item>
-        <item>Dance Team</item>
-        <item>Environmental Action Group</item>
-        <item>Film Club</item>
-        <item>Hip-Hop Dance Crew</item>
-        <item>International Students Association</item>
-        <item>Jazz Band</item>
-        <item>Literary Society</item>
-        <item>Mountain and Water</item>
-        <!-- Add more organizations as needed -->
-    </string-array>
 </resources>

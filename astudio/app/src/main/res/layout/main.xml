@@ -8,7 +8,6 @@
     tools:context=".controller.ControllerActivity">
 
 
-    <!-- Welcome Title TextView -->
     <TextView
         android:id="@+id/welcomeTitle"
         android:layout_width="wrap_content"
@@ -20,7 +19,6 @@
         app:layout_constraintTop_toTopOf="parent" />
 
 
-    <!-- FragmentContainerView where fragments will be loaded -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainerView"
         android:name="edu.vassar.cmpu203.astudio.view.WelcomeFragment"

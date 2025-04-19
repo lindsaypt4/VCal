@@ -38,6 +38,7 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     }
 
     private void handleSubmit() {
+        // Binding all of the fields the user inputs
         String orgName = binding.orgName.getText().toString();
         String eventTitle = binding.eventTitle.getText().toString();
         String description = binding.description.getText().toString();
@@ -45,6 +46,7 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         String date = binding.day.getText().toString();
         String time = binding.time.getText().toString();
 
+        // Listener takes in the details
         if (listener != null) {
             listener.onAddDetails(orgName, eventTitle, description, location, date, time);
             listener.onSubmitCreateEvent();
@@ -52,6 +54,7 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     }
 
     private void handleCancel() {
+        // When cancel event is clicked
         if (listener != null) {
             listener.onCancelCreateEvent();
         }

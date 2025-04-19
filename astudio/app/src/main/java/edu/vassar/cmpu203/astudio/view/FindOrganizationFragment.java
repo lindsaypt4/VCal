@@ -14,11 +14,9 @@ import java.util.List;
 
 import edu.vassar.cmpu203.astudio.databinding.FragmentFindOrganizationBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
+import edu.vassar.cmpu203.astudio.model.Organization;
 import edu.vassar.cmpu203.astudio.model.OrgDatabase;
 
-/**
- * Implements the FindOrganizationUI interface using an Android Fragment.
- */
 public class FindOrganizationFragment extends Fragment implements FindOrganizationUI {
 
     private FragmentFindOrganizationBinding binding;
@@ -42,32 +40,30 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        // Load sample organizations and events into the database
+        // Load sample data
         OrgDatabase.loadSampleOrganizations();
 
-        // Update the RecyclerViews
+        // Set up Organization RecyclerView
         this.binding.AllOrgsRecView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
         this.binding.AllOrgsRecView.setAdapter(this.organizationAdapter);
 
-        // Load events from the database and update the event adapter
-        List<Event> allEvents = OrgDatabase.getAllEvents();  // Get all events from the database
-        this.eventAdapter.updateEvents(allEvents);  // Pass events to the eventAdapter
+        List<Organization> allOrganizations = OrgDatabase.getAllOrganizations();
+        this.organizationAdapter.setOrganizations(allOrganizations);
+
+        // Set up Event RecyclerView
+        List<Event> allEvents = OrgDatabase.getAllEvents();
+        this.eventAdapter.updateEvents(allEvents);
 
         this.binding.subscribedEventsRecyclerView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
         this.binding.subscribedEventsRecyclerView.setAdapter(this.eventAdapter);
 
-        // Add an OnClickListener to the "Main Screen" button
+        // Click main screen to return to Welcome screen (main screen)
         this.binding.button.setOnClickListener(v -> handleReturnToMainScreen());
     }
 
-
-    // Implement the setListener method from FindOrganizationUI
-
-    // Handle returning to the main screen
     private void handleReturnToMainScreen() {
         if (listener != null) {
-            listener.onMainScreenSelected();  // Trigger onMainScreenSelected() to navigate
+            listener.onMainScreenSelected();
         }
     }
-
 }

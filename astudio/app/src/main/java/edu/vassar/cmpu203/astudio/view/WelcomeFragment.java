@@ -38,11 +38,11 @@ public class WelcomeFragment extends Fragment {
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_welcome, container, false);
 
-
+        // Display 2 buttons: Student and Event Planner
         studentButton = view.findViewById(R.id.button2);
         eventPlannerButton = view.findViewById(R.id.button3);
 
-
+        // Set listeners for buttons
         studentButton.setOnClickListener(v -> {
             if (listener != null) listener.onStudentSelected();
         });

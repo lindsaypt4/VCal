@@ -13,7 +13,6 @@
         android:padding="16dp"
         android:orientation="vertical">
 
-        <!-- TextView for displaying the organization name -->
         <TextView
             android:id="@+id/org_name"
             android:text="Organization Name"
