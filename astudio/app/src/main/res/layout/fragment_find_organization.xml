@@ -88,7 +88,6 @@
 
 
 
-        <!-- Subscribed Organizations Header -->
         <TextView
             android:id="@+id/orgSectionTitle"
             android:layout_width="wrap_content"
@@ -114,7 +113,6 @@
             app:layout_constraintBottom_toBottomOf="@id/orgSectionTitle" />
 
 
-        <!-- Subscribed Orgs RecyclerView (with CardView background) -->
         <androidx.cardview.widget.CardView
             android:id="@+id/subscribedOrgsCard"
             android:layout_width="0dp"
@@ -135,7 +133,6 @@
         </androidx.cardview.widget.CardView>
 
 
-        <!-- Events from Subscribed Orgs Title -->
         <TextView
             android:id="@+id/EventsFromOrgs"
             android:layout_width="wrap_content"
@@ -149,7 +146,6 @@
             android:layout_marginTop="16dp" />
 
 
-        <!-- Events RecyclerView (inside CardView) -->
         <androidx.cardview.widget.CardView
             android:id="@+id/subscribedEventsCard"
             android:layout_width="0dp"
