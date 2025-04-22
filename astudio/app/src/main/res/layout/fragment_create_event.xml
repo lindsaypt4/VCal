@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="25dp"
         android:layout_marginTop="16dp"
-        android:fontFamily="@font/libre_baskerville_bold"
+        android:fontFamily="@font/dmsans_semibold"
         android:text="@string/create_event"
         android:textColor="#7C200C"
         android:textSize="28sp"
