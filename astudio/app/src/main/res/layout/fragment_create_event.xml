@@ -4,8 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="30dp"
-    android:id="@+id/createEventContainer"
-   >
+    android:id="@+id/createEventContainer">
 
     <TextView
         android:id="@+id/createEventTitle"
@@ -88,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/dmsans_regular"
-                android:hint="Day (ex. March 5)"
+                android:hint="Day"
                 android:inputType="text"
                 android:textColor="#333333"
                 android:textSize="22sp" />
@@ -98,8 +97,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Time (ex. 8:30 PM)"
                 android:fontFamily="@font/dmsans_regular"
+                android:hint="Select time"
                 android:inputType="text"
                 android:textColor="#333333"
                 android:textSize="22sp" />
@@ -135,7 +134,6 @@
                 android:backgroundTint="@color/Vassar"
                 android:text="Cancel Event"
                 android:textSize="20dp" />
-
 
         </LinearLayout>
     </ScrollView>

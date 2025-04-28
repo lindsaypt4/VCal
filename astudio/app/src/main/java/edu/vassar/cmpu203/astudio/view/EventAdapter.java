@@ -12,6 +12,8 @@ import java.util.List;
 import edu.vassar.cmpu203.astudio.databinding.EventItemBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
 
+import java.time.format.DateTimeFormatter;
+
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
     private List<Event> eventList = new LinkedList<>();
@@ -39,11 +41,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         this.notifyDataSetChanged();
     }
 
-    public List<Event> getEventList() {
-        return this.eventList;
-    }
-
-
     static class EventViewHolder extends RecyclerView.ViewHolder {
 
         private final EventItemBinding binding;
@@ -54,12 +51,16 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         }
 
         public void bind(Event event) {
-            binding.eventOrgName.setText("Organization: " + event.getOrganization().getName());
+            binding.eventOrgName.setText(event.getOrganization().getName());
             binding.eventTitle.setText(event.getTitle());
-            binding.eventDescription.setText("Description: " + event.getDescription());
-            binding.eventLocation.setText("Location: " + event.getLocation());
-            binding.eventDate.setText("Date: " + event.getDate());
-            binding.eventTime.setText("Time: " + event.getTime());
+            binding.eventLocation.setText(event.getLocation());
+
+            // Format date and time
+            String formattedDate = event.getDate().format(DateTimeFormatter.ofPattern("MMMM d"));
+            String formattedTime = event.getTime().format(DateTimeFormatter.ofPattern("h:mm a"));
+
+            binding.eventDate.setText(formattedDate);
+            binding.eventTime.setText(formattedTime);
         }
     }
 }

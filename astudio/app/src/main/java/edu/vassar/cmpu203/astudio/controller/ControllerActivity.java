@@ -7,6 +7,9 @@ import edu.vassar.cmpu203.astudio.model.Organization;
 import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.view.*;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 public class ControllerActivity extends AppCompatActivity implements
         WelcomeFragment.Listener,
         EventPlannerFragment.Listener,
@@ -29,7 +32,7 @@ public class ControllerActivity extends AppCompatActivity implements
 
     @Override
     public void onStudentSelected() {
-        // When Student is clicked, it displays the FindOrganizaions (Student) Fragment
+        // When Student is clicked, it displays the FindOrganizations (Student) Fragment
         FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
         findOrgFragment.setListener(this);
         this.mainUI.displayFragment(findOrgFragment);
@@ -59,25 +62,31 @@ public class ControllerActivity extends AppCompatActivity implements
 
     @Override
     public void onSubmitCreateEvent() {
-        // When user submits a created event
+        // Submit event action, navigate back to the EventPlanner Fragment
+        onReturnToEventPlanner();
     }
 
     @Override
-    public void onAddDetails(String orgName, String eventTitle, String description, String location, String day, String time) {
-        // Adds event to the database based on the organizaion name. If the org is already in the database, add it to the org, otherwise
-        // make a new org and add the event
-        Organization org = OrgDatabase.getOrganization(orgName);
-        if (org == null) {
-            org = new Organization(orgName);
-            OrgDatabase.addOrganization(org);
+    public void onAddDetails(String orgName, String eventTitle, String description, String location, LocalDate date, LocalTime time) {
+        try {
+            // Check if organization already exists in the database
+            Organization org = OrgDatabase.getOrganization(orgName);
+            if (org == null) {
+                org = new Organization(orgName);
+                OrgDatabase.addOrganization(org);
+            }
+
+            // Create the Event object using the parsed LocalDate and LocalTime
+            Event event = new Event(org, eventTitle, description, location, date, time);
+            org.addEvent(event); // Add the event to the organization
+            OrgDatabase.addUserCreatedEvent(event); // Add event to the user-created event list
+
+            // Navigate back to the EventPlanner Fragment once event is created
+            onReturnToEventPlanner();
+        } catch (Exception e) {
+            // Handle errors such as invalid input
+            e.printStackTrace();  // Add your error handling or user feedback here
         }
-
-        Event event = new Event(org, eventTitle, description, location, day, time);
-        org.addEvent(event);
-        OrgDatabase.addUserCreatedEvent(event);
-
-        // Navigate back to the EventPlanner Fragment once submitted
-        onReturnToEventPlanner();
     }
 
     public void onReturnToEventPlanner() {

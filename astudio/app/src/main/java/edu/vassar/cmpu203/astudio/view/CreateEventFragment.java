@@ -1,21 +1,30 @@
 package edu.vassar.cmpu203.astudio.view;
 
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import edu.vassar.cmpu203.astudio.databinding.FragmentCreateEventBinding;
-import edu.vassar.cmpu203.astudio.model.Event;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
 
 public class CreateEventFragment extends Fragment implements CreateEventUI {
 
     private FragmentCreateEventBinding binding;
     private Listener listener;
+    private LocalDate selectedDate;
+    private LocalTime selectedTime;
 
     public void setListener(Listener listener) {
         this.listener = listener;
@@ -33,28 +42,78 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        binding.time.setOnClickListener(v -> openTimePickerDialog());
+        binding.day.setOnClickListener(v -> openDatePickerDialog());
         binding.submitButton.setOnClickListener(v -> handleSubmit());
         binding.cancelButton.setOnClickListener(v -> handleCancel());
     }
 
+    private void openTimePickerDialog() {
+        Calendar calendar = Calendar.getInstance();
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        int minute = calendar.get(Calendar.MINUTE);
+
+        TimePickerDialog timePickerDialog = new TimePickerDialog(
+                requireContext(),
+                (view, hourOfDay, minute1) -> {
+                    selectedTime = LocalTime.of(hourOfDay, minute1);
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("h:mm a");
+                    binding.time.setText(selectedTime.format(formatter));
+                },
+                hour, minute, false
+        );
+
+        timePickerDialog.show();
+    }
+
+    private void openDatePickerDialog() {
+        Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(requireContext(),
+                (view, year1, month1, dayOfMonth) -> {
+                    selectedDate = LocalDate.of(year1, month1 + 1, dayOfMonth);
+
+                    // Display only "April 23"
+                    binding.day.setText(selectedDate.format(DateTimeFormatter.ofPattern("MMMM d")));
+
+                    // Store full date as tag for safe parsing
+                    binding.day.setTag(selectedDate.format(DateTimeFormatter.ofPattern("MMMM d yyyy")));
+                },
+                year, month, day);
+
+        datePickerDialog.show();
+    }
+
     private void handleSubmit() {
-        // Binding all of the fields the user inputs
         String orgName = binding.orgName.getText().toString();
         String eventTitle = binding.eventTitle.getText().toString();
         String description = binding.description.getText().toString();
         String location = binding.location.getText().toString();
-        String date = binding.day.getText().toString();
-        String time = binding.time.getText().toString();
+        String dateStr = (String) binding.day.getTag(); // Use full date from tag
+        String timeStr = binding.time.getText().toString();
 
-        // Listener takes in the details
-        if (listener != null) {
-            listener.onAddDetails(orgName, eventTitle, description, location, date, time);
-            listener.onSubmitCreateEvent();
+        try {
+            if (dateStr == null || timeStr.isEmpty()) {
+                throw new IllegalArgumentException();
+            }
+
+            LocalDate date = LocalDate.parse(dateStr, DateTimeFormatter.ofPattern("MMMM d yyyy"));
+            LocalTime time = LocalTime.parse(timeStr, DateTimeFormatter.ofPattern("h:mm a"));
+
+            if (listener != null) {
+                listener.onAddDetails(orgName, eventTitle, description, location, date, time);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(getContext(), "Please enter a valid date and time.", Toast.LENGTH_SHORT).show();
         }
     }
 
     private void handleCancel() {
-        // When cancel event is clicked
         if (listener != null) {
             listener.onCancelCreateEvent();
         }
