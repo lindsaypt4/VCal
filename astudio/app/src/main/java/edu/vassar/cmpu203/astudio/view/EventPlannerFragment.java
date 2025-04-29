@@ -28,7 +28,7 @@ public class EventPlannerFragment extends Fragment {
     private Listener listener;
     private final EventAdapter eventAdapter = new EventAdapter();
 
-    private List<Event> userCreatedEvents = new ArrayList<>(); // Store original list
+    private List<Event> userCreatedEvents = new ArrayList<>();
 
     public interface Listener {
         void onCreateEventSelected();
@@ -50,65 +50,62 @@ public class EventPlannerFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // Display today's date
         LocalDate today = LocalDate.now();
         String dayOfWeek = today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault());
         String fullDate = today.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy", Locale.getDefault()));
 
-        this.binding.date.setText(dayOfWeek);
-        this.binding.fullDate.setText(fullDate);
+        binding.date.setText(dayOfWeek);
+        binding.fullDate.setText(fullDate);
 
-        // Load user-created events
-        this.userCreatedEvents = OrgDatabase.getUserCreatedEvents(); // Save original list
-        this.eventAdapter.updateEvents(new ArrayList<>(userCreatedEvents));
+        // Load user-created events and display them
+        userCreatedEvents = OrgDatabase.getUserCreatedEvents();
+        eventAdapter.setEvents(new ArrayList<>(userCreatedEvents));
 
-        // Setup RecyclerView
-        this.binding.UserCreatedOrgsRecView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
-        this.binding.UserCreatedOrgsRecView.setAdapter(this.eventAdapter);
+        binding.UserCreatedOrgsRecView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.UserCreatedOrgsRecView.setAdapter(eventAdapter);
 
-        // Setup SearchView listener
-        this.binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+        // Setup search filtering by event title
+        binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                filterUserCreatedEventsByOrganization(query);
+                filterUserCreatedEventsByTitle(query);
                 return true;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                filterUserCreatedEventsByOrganization(newText);
+                filterUserCreatedEventsByTitle(newText);
                 return true;
             }
         });
 
-        // Set up navigation buttons
-        this.binding.createButton.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onCreateEventSelected();
-            }
+        // Button actions
+        binding.createButton.setOnClickListener(v -> {
+            if (listener != null) listener.onCreateEventSelected();
         });
 
-        this.binding.mainScreenButton.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onMainScreenSelected();
-            }
+        binding.mainScreenButton.setOnClickListener(v -> {
+            if (listener != null) listener.onMainScreenSelected();
         });
     }
 
-    private void filterUserCreatedEventsByOrganization(String query) {
+    // Filters events by title only (case-insensitive)
+    private void filterUserCreatedEventsByTitle(String query) {
         List<Event> filtered = new ArrayList<>();
 
         if (query == null || query.trim().isEmpty()) {
-            filtered.addAll(userCreatedEvents); // Show all if query empty
+            filtered.addAll(userCreatedEvents);
         } else {
             String lowerQuery = query.toLowerCase();
             for (Event event : userCreatedEvents) {
-                if (event.getOrganization() != null &&
-                        event.getOrganization().getName().toLowerCase().contains(lowerQuery)) {
+                String title = event.getTitle();
+                if (title != null && title.toLowerCase().contains(lowerQuery)) {
                     filtered.add(event);
                 }
             }
         }
 
-        eventAdapter.updateEvents(filtered);
+        eventAdapter.setEvents(filtered);
     }
 }

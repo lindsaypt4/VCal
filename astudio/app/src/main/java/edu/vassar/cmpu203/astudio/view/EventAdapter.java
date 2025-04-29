@@ -36,11 +36,13 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         return eventList.size();
     }
 
-    public void updateEvents(@NonNull List<Event> eventList) {
-        this.eventList = eventList;
-        this.notifyDataSetChanged();
+    // New method to set/update events list
+    public void setEvents(@NonNull List<Event> events) {
+        this.eventList = events;
+        notifyDataSetChanged(); // Notify the adapter that the dataset has changed
     }
 
+    // ViewHolder for each event item
     static class EventViewHolder extends RecyclerView.ViewHolder {
 
         private final EventItemBinding binding;
@@ -50,17 +52,18 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             this.binding = binding;
         }
 
+        // Bind data to the views
         public void bind(Event event) {
-            binding.eventOrgName.setText(event.getOrganization().getName());
-            binding.eventTitle.setText(event.getTitle());
-            binding.eventLocation.setText(event.getLocation());
+            binding.eventOrgName.setText(event.getOrganization().getName());  // Organization name
+            binding.eventTitle.setText(event.getTitle());  // Event title
+            binding.eventLocation.setText(event.getLocation());  // Event location
 
             // Format date and time
-            String formattedDate = event.getDate().format(DateTimeFormatter.ofPattern("MMMM d"));
-            String formattedTime = event.getTime().format(DateTimeFormatter.ofPattern("h:mm a"));
+            String formattedDate = event.getDate().format(DateTimeFormatter.ofPattern("MMMM d"));  // Format date
+            String formattedTime = event.getTime().format(DateTimeFormatter.ofPattern("h:mm a"));  // Format time
 
-            binding.eventDate.setText(formattedDate);
-            binding.eventTime.setText(formattedTime);
+            binding.eventDate.setText(formattedDate);  // Set formatted date
+            binding.eventTime.setText(formattedTime);  // Set formatted time
         }
     }
 }

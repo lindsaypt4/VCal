@@ -92,7 +92,7 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         String eventTitle = binding.eventTitle.getText().toString();
         String description = binding.description.getText().toString();
         String location = binding.location.getText().toString();
-        String dateStr = (String) binding.day.getTag(); // Use full date from tag
+        String dateStr = (String) binding.day.getTag();
         String timeStr = binding.time.getText().toString();
 
         try {

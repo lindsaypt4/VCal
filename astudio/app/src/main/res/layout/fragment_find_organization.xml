@@ -44,21 +44,10 @@
             android:id="@+id/button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="44dp"
+            android:layout_marginTop="12dp"
             android:backgroundTint="@color/Vassar"
             android:fontFamily="@font/dmsans_regular"
             android:text="Main Screen"
-            android:textColor="@color/Beige"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <Button
-            android:id="@+id/button4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/Vassar"
-            android:fontFamily="@font/dmsans_regular"
-            android:text="Your Organizations"
             android:textColor="@color/Beige"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -78,7 +67,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:iconifiedByDefault="false"
-                android:queryHint="Search organization..." />
+                android:queryHint="Search event..." />
         </androidx.cardview.widget.CardView>
 
         <TextView
@@ -94,7 +83,7 @@
             android:layout_marginTop="16dp" />
 
         <CheckBox
-            android:id="@+id/checkbox_meat"
+            android:id="@+id/subscribedCheckBox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Subscribed"

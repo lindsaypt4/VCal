@@ -14,7 +14,8 @@ public class ControllerActivity extends AppCompatActivity implements
         WelcomeFragment.Listener,
         EventPlannerFragment.Listener,
         FindOrganizationFragment.Listener,
-        CreateEventFragment.Listener {
+        CreateEventFragment.Listener,
+        OrgDescription.Listener {  // Implement the OrgDescription.Listener here
 
     private MainUI mainUI;
 
@@ -102,5 +103,21 @@ public class ControllerActivity extends AppCompatActivity implements
         WelcomeFragment welcomeFragment = new WelcomeFragment();
         welcomeFragment.setListener(this);
         this.mainUI.displayFragment(welcomeFragment);
+    }
+
+    @Override
+    public void onOrganizationSelected(String organizationName, String organizationDescription) {
+        // Handle the organization selection and open the description
+        OrgDescription orgDescriptionFragment = OrgDescription.newInstance(organizationName, organizationDescription);
+        orgDescriptionFragment.setListener(this);  // Set the listener here
+        this.mainUI.displayFragment(orgDescriptionFragment);
+    }
+
+    @Override
+    public void onReturnToFindOrganization() {
+        // Navigate to FindOrganizationFragment
+        FindOrganizationFragment findOrganizationFragment = new FindOrganizationFragment();
+        findOrganizationFragment.setListener(this);
+        this.mainUI.displayFragment(findOrganizationFragment);
     }
 }
