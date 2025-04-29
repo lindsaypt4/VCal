@@ -54,6 +54,18 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         this.binding.AllOrgsRecView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
         this.binding.AllOrgsRecView.setAdapter(this.organizationAdapter);
 
+<<<<<<< HEAD
+=======
+
+
+        List<Organization> allOrganizations = OrgDatabase.getAllOrganizations();
+        this.organizationAdapter.setOrganizations(allOrganizations);
+
+        // Set up Event RecyclerView
+        List<Event> allEvents = OrgDatabase.getAllEvents();
+        this.eventAdapter.updateEvents(allEvents);
+
+>>>>>>> 6e4282aecf2279ede1be98979409701e12729b47
         this.binding.subscribedEventsRecyclerView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
         this.binding.subscribedEventsRecyclerView.setAdapter(this.eventAdapter);
 

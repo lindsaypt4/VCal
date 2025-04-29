@@ -33,8 +33,15 @@ public class ControllerActivity extends AppCompatActivity implements
 
     @Override
     public void onStudentSelected() {
+<<<<<<< HEAD
         // When Student is clicked, it displays the FindOrganizations (Student) Fragment
         FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
+=======
+        // When Student is clicked, it displays the FindOrganizaions (Student) Fragment
+        //create a field at top  to save instance (so that when u click on
+        // an event, it'll go back to your original spot)
+         FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
+>>>>>>> 6e4282aecf2279ede1be98979409701e12729b47
         findOrgFragment.setListener(this);
         this.mainUI.displayFragment(findOrgFragment);
     }

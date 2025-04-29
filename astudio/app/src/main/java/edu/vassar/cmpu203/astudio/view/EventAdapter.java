@@ -54,6 +54,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
         // Bind data to the views
         public void bind(Event event) {
+<<<<<<< HEAD
             binding.eventOrgName.setText(event.getOrganization().getName());  // Organization name
             binding.eventTitle.setText(event.getTitle());  // Event title
             binding.eventLocation.setText(event.getLocation());  // Event location
@@ -64,6 +65,13 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
             binding.eventDate.setText(formattedDate);  // Set formatted date
             binding.eventTime.setText(formattedTime);  // Set formatted time
+=======
+            binding.eventOrgName.setText(event.getOrganization().getName());
+            binding.eventTitle.setText(event.getTitle());
+            binding.eventLocation.setText(event.getLocation());
+            binding.eventDate.setText(event.getDate());
+            binding.eventTime.setText(event.getTime());
+>>>>>>> 6e4282aecf2279ede1be98979409701e12729b47
         }
     }
 }

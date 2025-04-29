@@ -2,11 +2,19 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+<<<<<<< HEAD
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="20dp"
     android:id="@+id/displayOrgDescription">
+=======
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="20dp"
+    android:id="@+id/displayOrgDescription"
+    >
+>>>>>>> 6e4282aecf2279ede1be98979409701e12729b47
 
     <TextView
         android:id="@+id/organizationName"
@@ -17,7 +25,11 @@
         android:fontFamily="@font/dmsans_semibold"
         android:text="@string/organization_name"
         android:textColor="#7C200C"
+<<<<<<< HEAD
         android:textSize="25sp"
+=======
+        android:textSize="25dp"
+>>>>>>> 6e4282aecf2279ede1be98979409701e12729b47
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -38,6 +50,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+<<<<<<< HEAD
     <Switch
         android:id="@+id/switch1"
         android:layout_width="wrap_content"
@@ -66,4 +79,21 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent" />
 
+=======
+
+    <Button
+        android:id="@+id/subscribeButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"
+        android:backgroundTint="@color/Vassar"
+        android:fontFamily="@font/dmsans_semibold"
+        android:text="Subscribe"
+        android:textColor="@color/Beige"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+
+>>>>>>> 6e4282aecf2279ede1be98979409701e12729b47
 </androidx.constraintlayout.widget.ConstraintLayout>
