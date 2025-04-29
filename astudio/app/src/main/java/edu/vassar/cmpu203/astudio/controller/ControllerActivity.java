@@ -95,5 +95,11 @@ public class ControllerActivity extends AppCompatActivity implements
         WelcomeFragment welcomeFragment = new WelcomeFragment();
         welcomeFragment.setListener(this);
         this.mainUI.displayFragment(welcomeFragment);
+        getAssets().open("VCallAllOrgs.csv");
+        // returns input stream -> stream of data that can be used as an input; can use any file reading code after
+        // reader classes, buffered reader
+        //create org libg
+
     }
+
 }

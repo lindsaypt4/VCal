@@ -1,5 +1,10 @@
 package edu.vassar.cmpu203.astudio.model;
 
+import android.content.res.AssetManager;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -44,6 +49,7 @@ public class OrgDatabase {
     }
 
     // Sample database with organizations and events to display in recycler view
+    // pass in assetsmanager to laod method ; need to get it from activity
     public static void loadSampleOrganizations() {
         if (!organizationMap.isEmpty()) return;
 
@@ -69,4 +75,32 @@ public class OrgDatabase {
         addOrganization(vice);
         addOrganization(hype);
     }
-}
+
+        public readTsv (AssetManager assetManager) {
+            String filename = "file.tsv";
+
+            InputStream inputStream = assetManager.open(filename);
+
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    // Skip empty lines
+                    if (line.trim().isEmpty()) continue;
+
+                    // Split on tab
+                    String[] parts = line.split("\t", -1); // -1 keeps trailing empty fields
+                    if (parts.length >= 2) {
+                        String name = parts[0].trim();
+                        String description = parts[1].trim();
+
+                        Org org = new Org(name, description);
+                        System.out.println(org);
+                    } else {
+                        System.err.println("Skipping invalid line: " + line);
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        }
