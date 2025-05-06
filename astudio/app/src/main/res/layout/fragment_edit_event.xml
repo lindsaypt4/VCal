@@ -84,9 +84,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/dmsans_regular"
-                android:inputType="text"
                 android:textColor="#333333"
-                android:textSize="22sp" />
+                android:textSize="22sp"
+                android:focusable="false"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:inputType="none" />
 
             <EditText
                 android:id="@+id/time"
@@ -94,9 +97,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/dmsans_regular"
-                android:inputType="text"
                 android:textColor="#333333"
-                android:textSize="22sp" />
+                android:textSize="22sp"
+                android:focusable="false"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:inputType="none" />
 
             <Button
                 android:id="@+id/submitButton"
@@ -117,6 +123,16 @@
                 android:fontFamily="@font/dmsans_regular"
                 android:backgroundTint="@color/Vassar"
                 android:text="@string/cancel_changes"
+                android:textSize="20dp" />
+
+            <Button
+                android:id="@+id/deleteEventButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="@color/Vassar"
+                android:fontFamily="@font/dmsans_regular"
+                android:text="Delete Event"
                 android:textSize="20dp" />
 
 
