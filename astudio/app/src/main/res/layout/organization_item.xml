@@ -4,7 +4,6 @@
     android:layout_height="wrap_content"
     android:id="@+id/organizationView"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:cardCornerRadius="12dp"
     app:cardElevation="4dp">
 
     <LinearLayout

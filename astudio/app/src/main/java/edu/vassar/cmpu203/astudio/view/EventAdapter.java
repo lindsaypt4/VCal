@@ -2,31 +2,37 @@ package edu.vassar.cmpu203.astudio.view;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
+import edu.vassar.cmpu203.astudio.databinding.EventItemBinding;
+import edu.vassar.cmpu203.astudio.model.Event;
+import java.time.format.DateTimeFormatter;
 import java.util.LinkedList;
 import java.util.List;
 
-import edu.vassar.cmpu203.astudio.databinding.EventItemBinding;
-import edu.vassar.cmpu203.astudio.model.Event;
-
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
-    private List<Event> eventList = new LinkedList<>();
+    public interface OnEventClickListener {
+        void onEventClick(Event event);
+    }
+
+    private final List<Event> eventList = new LinkedList<>();
+    private final OnEventClickListener clickListener;
+
+    public EventAdapter(OnEventClickListener listener) {
+        this.clickListener = listener;
+    }
 
     @NonNull
     @Override
     public EventViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        EventItemBinding binding = EventItemBinding.inflate(
-                LayoutInflater.from(parent.getContext()), parent, false);
+        EventItemBinding binding = EventItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
         return new EventViewHolder(binding);
     }
 
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
-        holder.bind(eventList.get(position));
+        holder.bind(eventList.get(position), clickListener);
     }
 
     @Override
@@ -34,32 +40,34 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         return eventList.size();
     }
 
-    public void updateEvents(@NonNull List<Event> eventList) {
-        this.eventList = eventList;
-        this.notifyDataSetChanged();
+    public void setEvents(@NonNull List<Event> events) {
+        if (!eventList.equals(events)) {  // Check if the events list has changed
+            this.eventList.clear();
+            this.eventList.addAll(events);
+            notifyDataSetChanged();
+        }
     }
-
-    public List<Event> getEventList() {
-        return this.eventList;
-    }
-
 
     static class EventViewHolder extends RecyclerView.ViewHolder {
-
         private final EventItemBinding binding;
 
-        public EventViewHolder(@NonNull final EventItemBinding binding) {
+        public EventViewHolder(@NonNull EventItemBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
         }
 
-        public void bind(Event event) {
-            binding.eventOrgName.setText("Organization: " + event.getOrganization().getName());
-            binding.eventTitle.setText(event.getTitle());
-            binding.eventDescription.setText("Description: " + event.getDescription());
-            binding.eventLocation.setText("Location: " + event.getLocation());
-            binding.eventDate.setText("Date: " + event.getDate());
-            binding.eventTime.setText("Time: " + event.getTime());
+        public void bind(Event event, OnEventClickListener listener) {
+            binding.eventOrgName.setText(event.getOrganization() != null ? event.getOrganization().getName() : "Unknown Organization");
+            binding.eventTitle.setText(event.getTitle() != null ? event.getTitle() : "Untitled Event");
+            binding.eventLocation.setText(event.getLocation() != null ? event.getLocation() : "No Location");
+
+            String formattedDate = event.getDate() != null ? event.getDate().format(DateTimeFormatter.ofPattern("MMMM d")) : "No Date";
+            String formattedTime = event.getTime() != null ? event.getTime().format(DateTimeFormatter.ofPattern("h:mm a")) : "No Time";
+
+            binding.eventDate.setText(formattedDate);
+            binding.eventTime.setText(formattedTime);
+
+            binding.getRoot().setOnClickListener(v -> listener.onEventClick(event));
         }
     }
 }

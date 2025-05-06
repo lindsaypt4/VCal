@@ -1,72 +1,157 @@
 package edu.vassar.cmpu203.astudio.model;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import android.content.Context;
+import android.util.Log;
+
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class OrgDatabase {
 
-    private static final Map<String, Organization> organizationMap = new HashMap<>();
-    private static final ArrayList<Event> userCreatedEvents = new ArrayList<>();
+    private static final Map<String, Organization> organizationMap = new ConcurrentHashMap<>();
+    private static final List<Event> userCreatedEvents = Collections.synchronizedList(new ArrayList<>());
+    private static final List<Organization> subscribedOrgs = new ArrayList<>();
 
-  // Method that adds event that the user craeted to the array list
     public static void addUserCreatedEvent(Event event) {
         userCreatedEvents.add(event);
     }
 
-    // Get all events that the user created
-    public static ArrayList<Event> getUserCreatedEvents() {
+    public static List<Event> getUserCreatedEvents() {
         return new ArrayList<>(userCreatedEvents);
     }
 
-    // Get all events including database and events the user created
-    public static ArrayList<Event> getAllEvents() {
-        ArrayList<Event> events = new ArrayList<>(userCreatedEvents); // Start with user-created
+    public static List<Event> getAllEvents() {
+        Set<Event> events = new HashSet<>(userCreatedEvents);
         for (Organization org : organizationMap.values()) {
-            events.addAll(org.getEvents()); // Add org events
+            events.addAll(org.getEvents());
         }
-        return events;
+
+        List<Event> eventList = new ArrayList<>(events);
+        eventList.sort(Comparator.comparing(Event::getDate).thenComparing(Event::getTime));
+
+        return eventList;
     }
 
-    // Getter method for an organization
+    public static List<Event> getSubscribedEvents() {
+        Set<Event> events = new HashSet<>();
+        for (Organization org : subscribedOrgs) {
+            events.addAll(org.getEvents());
+        }
+
+        List<Event> eventList = new ArrayList<>(events);
+        eventList.sort(Comparator.comparing(Event::getDate).thenComparing(Event::getTime));
+
+        return eventList;
+    }
+
     public static Organization getOrganization(String orgName) {
         return organizationMap.get(orgName);
     }
 
-    // Add organizaions to map
     public static void addOrganization(Organization organization) {
         organizationMap.put(organization.getName(), organization);
     }
-    // Getter method for all organizaions
+
     public static List<Organization> getAllOrganizations() {
-        return new ArrayList<>(organizationMap.values());
+        List<Organization> orgList = new ArrayList<>(organizationMap.values());
+        orgList.sort(Comparator.comparing(Organization::getName)); // Sort alphabetically by name
+        return Collections.unmodifiableList(orgList);
     }
 
-    // Sample database with organizations and events to display in recycler view
-    public static void loadSampleOrganizations() {
-        if (!organizationMap.isEmpty()) return;
+    // Updated method to prevent duplicates in subscribedOrgs
+    public static void addSubscribedOrg(Organization org) {
+        if (org != null && !subscribedOrgs.contains(org)) {
+            subscribedOrgs.add(org);
+        }
+    }
 
-        Organization vcPlusPlus = new Organization("VC++");
-        vcPlusPlus.addEvent(new Event(vcPlusPlus, "Hackathon", "Library", "Join us for 24 hours of coding!", "April 18", "6 PM"));
-        vcPlusPlus.addEvent(new Event(vcPlusPlus, "Coding Workshop", "Intro to Android", "Rocky 200", "April 20", "5 PM"));
+    public static void removeSubscribedOrg(Organization org) {
+        subscribedOrgs.remove(org);
+    }
 
-        Organization asa = new Organization("ASA");
-        asa.addEvent(new Event(asa, "Culture Night", "Celebrate with food & performances", "College Center", "April 21", "7 PM"));
+    public static List<Organization> getSubscribedOrgs() {
+        return new ArrayList<>(subscribedOrgs);
+    }
 
-        Organization greens = new Organization("Vassar Greens");
-        greens.addEvent(new Event(greens, "Compost Workshop", "Learn to compost your waste", "Ferguson Lawn", "April 22", "2 PM"));
+    public static void loadDatabase(Context context) {
+        // Clear the existing organizations to avoid duplicates
+        organizationMap.clear();
 
-        Organization vice = new Organization("ViCE");
-        vice.addEvent(new Event(vice, "Spring Concert", "Live music on Noyes Circle", "Noyes Circle", "April 23", "8 PM"));
+        try {
+            // Import the organizations and events from the CSV file
+            OrgCSVImporter.importFromCSV(context);
+            Log.d("OrgDatabase", "Database loaded successfully.");
+        } catch (Exception e) {
+            Log.e("OrgDatabase", "Failed to load database", e);
+        }
+    }
 
-        Organization hype = new Organization("HYPE");
-        hype.addEvent(new Event(hype, "Showcase", "Don’t miss our semester performance", "Kenyon Hall", "April 25", "9 PM"));
+    public static void updateUserCreatedEvent(Event oldEvent, Event updatedEvent) {
+        if (oldEvent == null || updatedEvent == null) return;
 
-        addOrganization(vcPlusPlus);
-        addOrganization(asa);
-        addOrganization(greens);
-        addOrganization(vice);
-        addOrganization(hype);
+        for (int i = 0; i < userCreatedEvents.size(); i++) {
+            Event existingEvent = userCreatedEvents.get(i);
+            if (existingEvent.equals(oldEvent)) {
+                userCreatedEvents.set(i, updatedEvent);
+                break;
+            }
+        }
+
+        Organization oldOrg = oldEvent.getOrganization();
+        if (oldOrg != null) {
+            oldOrg.getEvents().remove(oldEvent);
+        }
+
+        Organization newOrg = updatedEvent.getOrganization();
+        if (newOrg != null && !newOrg.getEvents().contains(updatedEvent)) {
+            newOrg.addEvent(updatedEvent);
+        }
+
+        for (Organization subscribedOrg : subscribedOrgs) {
+            subscribedOrg.getEvents().removeIf(e -> e.equals(oldEvent));
+            if (subscribedOrg.getName().equals(newOrg.getName())
+                    && !subscribedOrg.getEvents().contains(updatedEvent)) {
+                subscribedOrg.addEvent(updatedEvent);
+            }
+        }
+    }
+
+    public static void deleteEvent(Event event) {
+        if (event == null) return;
+
+        userCreatedEvents.removeIf(e -> e.getTitle().equals(event.getTitle()));
+
+        Organization org = event.getOrganization();
+        if (org != null) {
+            org.removeEvent(event);
+        }
+
+        for (Organization subscribedOrg : subscribedOrgs) {
+            if (subscribedOrg.getName().equals(event.getOrganization().getName())) {
+                subscribedOrg.removeEvent(event);
+            }
+        }
+    }
+
+    public static Event getEventByTitle(String title) {
+        if (title == null) return null;
+
+        String searchTitle = title.trim().toLowerCase();
+
+        for (Event e : userCreatedEvents) {
+            if (e.getTitle() != null && e.getTitle().trim().toLowerCase().equals(searchTitle)) {
+                return e;
+            }
+        }
+
+        for (Organization org : organizationMap.values()) {
+            for (Event e : org.getEvents()) {
+                if (e.getTitle() != null && e.getTitle().trim().toLowerCase().equals(searchTitle)) {
+                    return e;
+                }
+            }
+        }
+
+        return null;
     }
 }

@@ -17,6 +17,16 @@ import edu.vassar.cmpu203.astudio.model.Organization;
 public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapter.OrganizationViewHolder> {
 
     private List<Organization> organizationList = new LinkedList<>();
+    private final Listener listener;
+
+    // Define Listener interface for interaction with the Fragment/Activity
+    public interface Listener {
+        void onOrganizationClicked(Organization organization);
+    }
+
+    public OrganizationAdapter(Listener listener) {
+        this.listener = listener;
+    }
 
     @NonNull
     @Override
@@ -30,6 +40,12 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
     public void onBindViewHolder(@NonNull OrganizationViewHolder holder, int position) {
         final Organization org = organizationList.get(position);
         holder.orgName.setText(org.getName());
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onOrganizationClicked(org);
+            }
+        });
     }
 
     @Override
@@ -47,7 +63,7 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
 
         public OrganizationViewHolder(@NonNull View itemView) {
             super(itemView);
-            orgName = itemView.findViewById(R.id.org_name);
+            orgName = itemView.findViewById(R.id.org_name);  // Assuming org_name is in organization_item.xml
         }
     }
 }

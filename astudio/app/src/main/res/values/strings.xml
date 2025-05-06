@@ -12,9 +12,9 @@
     <string name="time">Time</string>
     <string name="submit">Submit</string>
     <string name="cancel">Cancel</string>
-    <string name ="edit_event">Edit Event</string>
-    <string name ="confirm_changes">Confirm Changes</string>
-    <string name ="cancel_changes">Cancel Changes</string>
+    <string name="edit_event">Edit Event</string>
+    <string name="confirm_changes">Confirm Changes</string>
+    <string name="cancel_changes">Cancel Changes</string>
     <string name="welcome_msg_txt">Welcome to VCalendar!</string>
     <string name="Org_Name">Organization Name:</string>
     <string name="No_Org_Displayed">Search for an Organization:</string>
