@@ -18,10 +18,12 @@ public class EventDescriptionFragment extends Fragment {
     private Listener listener;
     private Event event;
 
+    // Interface for communication with ControllerActivity
     public interface Listener {
-        void onReturnToFindOrganization();
+        void onReturnToFindOrganization();  // Method to handle back action
     }
 
+    // Static factory method to create a new instance of EventDescriptionFragment
     public static EventDescriptionFragment newInstance(Event event) {
         EventDescriptionFragment eventDescriptionFragment = new EventDescriptionFragment();
         Bundle args = new Bundle();
@@ -45,6 +47,7 @@ public class EventDescriptionFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // Retrieve the event passed via arguments
         if (getArguments() != null) {
             event = (Event) getArguments().getSerializable("event");
         }
@@ -59,6 +62,7 @@ public class EventDescriptionFragment extends Fragment {
             binding.description.setText(event.getDescription());
         }
 
+        // Set up the back button listener
         binding.backButton.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onReturnToFindOrganization(); // Notify the listener to handle the back action

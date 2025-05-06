@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.SearchView;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Locale;
 
 import androidx.annotation.NonNull;
@@ -16,6 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import edu.vassar.cmpu203.astudio.databinding.FragmentFindOrganizationBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
@@ -43,9 +45,8 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
     private final EventAdapter eventAdapter = new EventAdapter(new EventAdapter.OnEventClickListener() {
         @Override
         public void onEventClick(Event event) {
-            // Use the onEventSelected method to notify about the selected event
             if (listener != null) {
-                listener.onEventSelected(event.getTitle()); // Call this method in the listener (should be defined in your activity/controller)
+                listener.onEventSelected(event.getTitle());
             }
         }
     });
@@ -56,22 +57,21 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         return this.binding.getRoot();
     }
 
-
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         // Set current date in local format
-        SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE", Locale.getDefault());  // For day of the week
-        SimpleDateFormat fullDateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());  // For full date
+        SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE", Locale.getDefault());
+        SimpleDateFormat fullDateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
 
         String currentDate = dateFormat.format(new Date());
         String currentFullDate = fullDateFormat.format(new Date());
 
-        binding.date.setText(currentDate);  // Update the TextView for day
-        binding.fullDate.setText(currentFullDate);  // Update the TextView for full date
+        binding.date.setText(currentDate);
+        binding.fullDate.setText(currentFullDate);
 
-        OrgDatabase.loadDatabase(getContext()); // Updated to use getContext()
+        OrgDatabase.loadDatabase(getContext()); // Load the database
 
         this.binding.AllOrgsRecView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
         this.binding.AllOrgsRecView.setAdapter(this.organizationAdapter);
@@ -85,7 +85,7 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         binding.subscribedCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
             updateOrganizationList(isChecked);
             updateEventsList(isChecked);
-            binding.searchView.setQuery("", false);
+            binding.searchView.setQuery("", false);  // Reset search query
         });
 
         binding.mainScreenButton.setOnClickListener(v -> {
@@ -107,7 +107,6 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         });
     }
 
-
     private void updateOrganizationList(boolean showSubscribedOnly) {
         List<Organization> organizations = showSubscribedOnly
                 ? OrgDatabase.getSubscribedOrgs()
@@ -117,18 +116,38 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
     }
 
     private void updateEventsList(boolean showSubscribedOnly) {
-        List<Event> events = showSubscribedOnly
-                ? OrgDatabase.getSubscribedEvents()
-                : OrgDatabase.getAllEvents();
+        List<Event> events;
+        if (showSubscribedOnly) {
+            events = getEventsForSubscribedOrgs(); // Get events only for subscribed organizations
+        } else {
+            events = OrgDatabase.getAllEvents(); // Get all events (created and subscribed)
+        }
 
-        eventAdapter.setEvents(events);  // Refresh the event list
+        eventAdapter.setEvents(events);
+    }
+
+    private List<Event> getEventsForSubscribedOrgs() {
+        List<Event> filteredEvents = new ArrayList<>();
+
+        // Loop through each subscribed organization and add its events
+        for (Organization org : OrgDatabase.getSubscribedOrgs()) {
+            filteredEvents.addAll(org.getEvents());
+        }
+
+        // Remove duplicate events, if any, by using a HashSet
+        Set<Event> uniqueEvents = new HashSet<>(filteredEvents);
+        return new ArrayList<>(uniqueEvents);
     }
 
     private void filterEvents(String query) {
         boolean showSubscribedOnly = binding.subscribedCheckBox.isChecked();
-        List<Event> allEvents = showSubscribedOnly
-                ? OrgDatabase.getSubscribedEvents()
-                : OrgDatabase.getAllEvents();
+        List<Event> allEvents;
+
+        if (showSubscribedOnly) {
+            allEvents = getEventsForSubscribedOrgs(); // Filter events by subscribed organizations
+        } else {
+            allEvents = OrgDatabase.getAllEvents(); // Get all events
+        }
 
         if (query == null || query.trim().isEmpty()) {
             eventAdapter.setEvents(allEvents);

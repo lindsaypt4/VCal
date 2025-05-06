@@ -24,6 +24,7 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
         void onOrganizationClicked(Organization organization);
     }
 
+    // Constructor to initialize listener
     public OrganizationAdapter(Listener listener) {
         this.listener = listener;
     }
@@ -31,6 +32,7 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
     @NonNull
     @Override
     public OrganizationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // Inflate the individual item layout (organization_item.xml)
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.organization_item, parent, false);
         return new OrganizationViewHolder(view);
@@ -41,7 +43,9 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
         final Organization org = organizationList.get(position);
         holder.orgName.setText(org.getName());
 
+        // Set up click listener for each organization item
         holder.itemView.setOnClickListener(v -> {
+            // Call listener when an organization item is clicked
             if (listener != null) {
                 listener.onOrganizationClicked(org);
             }
@@ -53,11 +57,13 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
         return organizationList != null ? organizationList.size() : 0;
     }
 
+    // Update the list of organizations and notify adapter of the change
     public void setOrganizations(List<Organization> organizations) {
         this.organizationList = organizations;
         notifyDataSetChanged();
     }
 
+    // ViewHolder class to bind data to views
     static class OrganizationViewHolder extends RecyclerView.ViewHolder {
         final TextView orgName;
 

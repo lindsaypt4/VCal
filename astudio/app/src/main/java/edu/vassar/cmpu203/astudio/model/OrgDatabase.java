@@ -9,27 +9,15 @@ import java.util.concurrent.ConcurrentHashMap;
 public class OrgDatabase {
 
     private static final Map<String, Organization> organizationMap = new ConcurrentHashMap<>();
-    private static final List<Event> userCreatedEvents = Collections.synchronizedList(new ArrayList<>());
+    private static final List<Event> createdEvents = Collections.synchronizedList(new ArrayList<>());
     private static final List<Organization> subscribedOrgs = new ArrayList<>();
 
-    public static void addUserCreatedEvent(Event event) {
-        userCreatedEvents.add(event);
+    public static void addCreatedEvent(Event event) {
+        createdEvents.add(event);
     }
 
-    public static List<Event> getUserCreatedEvents() {
-        return new ArrayList<>(userCreatedEvents);
-    }
-
-    public static List<Event> getAllEvents() {
-        Set<Event> events = new HashSet<>(userCreatedEvents);
-        for (Organization org : organizationMap.values()) {
-            events.addAll(org.getEvents());
-        }
-
-        List<Event> eventList = new ArrayList<>(events);
-        eventList.sort(Comparator.comparing(Event::getDate).thenComparing(Event::getTime));
-
-        return eventList;
+    public static List<Event> getCreatedEvents() {
+        return new ArrayList<>(createdEvents);
     }
 
     public static List<Event> getSubscribedEvents() {
@@ -43,6 +31,7 @@ public class OrgDatabase {
 
         return eventList;
     }
+
 
     public static Organization getOrganization(String orgName) {
         return organizationMap.get(orgName);
@@ -86,13 +75,13 @@ public class OrgDatabase {
         }
     }
 
-    public static void updateUserCreatedEvent(Event oldEvent, Event updatedEvent) {
+    public static void updateCreatedEvent(Event oldEvent, Event updatedEvent) {
         if (oldEvent == null || updatedEvent == null) return;
 
-        for (int i = 0; i < userCreatedEvents.size(); i++) {
-            Event existingEvent = userCreatedEvents.get(i);
+        for (int i = 0; i < createdEvents.size(); i++) {
+            Event existingEvent = createdEvents.get(i);
             if (existingEvent.equals(oldEvent)) {
-                userCreatedEvents.set(i, updatedEvent);
+                createdEvents.set(i, updatedEvent);
                 break;
             }
         }
@@ -119,7 +108,7 @@ public class OrgDatabase {
     public static void deleteEvent(Event event) {
         if (event == null) return;
 
-        userCreatedEvents.removeIf(e -> e.getTitle().equals(event.getTitle()));
+        createdEvents.removeIf(e -> e.getTitle().equals(event.getTitle()));
 
         Organization org = event.getOrganization();
         if (org != null) {
@@ -138,7 +127,7 @@ public class OrgDatabase {
 
         String searchTitle = title.trim().toLowerCase();
 
-        for (Event e : userCreatedEvents) {
+        for (Event e : createdEvents) {
             if (e.getTitle() != null && e.getTitle().trim().toLowerCase().equals(searchTitle)) {
                 return e;
             }
@@ -154,4 +143,22 @@ public class OrgDatabase {
 
         return null;
     }
+
+    // New method to get all events (both created and subscribed)
+    public static List<Event> getAllEvents() {
+        Set<Event> events = new HashSet<>(createdEvents);
+        for (Organization org : subscribedOrgs) {
+            events.addAll(org.getEvents());
+        }
+
+        List<Event> eventList = new ArrayList<>(events);
+        eventList.sort(Comparator.comparing(Event::getDate).thenComparing(Event::getTime));
+
+        return eventList;
+    }
+
+
+
+
+
 }

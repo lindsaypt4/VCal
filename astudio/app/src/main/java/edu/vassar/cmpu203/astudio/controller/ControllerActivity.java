@@ -10,7 +10,6 @@ import edu.vassar.cmpu203.astudio.model.Organization;
 import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.view.*;
 
-
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
@@ -113,7 +112,7 @@ public class ControllerActivity extends AppCompatActivity implements
 
         Event event = new Event(org, eventTitle, description, location, date, time);
         org.addEvent(event);
-        OrgDatabase.addUserCreatedEvent(event);
+        OrgDatabase.addCreatedEvent(event);
 
         this.lastUsedOrgName = orgName;
         onReturnToEventPlanner();
@@ -134,8 +133,6 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(welcomeFragment);
     }
 
-    // Add this field at the top of the class
-
     @Override
     public void onOrganizationSelected(String organizationName, String organizationDescription) {
         OrganizationDescriptionFragment fragment = orgDescriptionFragments.get(organizationName);
@@ -153,7 +150,7 @@ public class ControllerActivity extends AppCompatActivity implements
 
     @Override
     public void onConfirmEdit(Event originalEvent, Event updatedEvent) {
-        OrgDatabase.updateUserCreatedEvent(originalEvent, updatedEvent);
+        OrgDatabase.updateCreatedEvent(originalEvent, updatedEvent);
         onReturnToEventPlanner();
     }
 
@@ -187,11 +184,9 @@ public class ControllerActivity extends AppCompatActivity implements
 
     @Override
     public void onEventSelected(String eventTitle) {
-        // Fetch event from database using the event title
         Event event = OrgDatabase.getEventByTitle(eventTitle);
 
         if (event != null) {
-            // Show event details in EventDescriptionFragment
             EventDescriptionFragment eventDescriptionFragment = EventDescriptionFragment.newInstance(event);
             eventDescriptionFragment.setListener(this);
             this.mainUI.displayFragment(eventDescriptionFragment);
@@ -199,5 +194,4 @@ public class ControllerActivity extends AppCompatActivity implements
             Toast.makeText(this, "Event not found.", Toast.LENGTH_SHORT).show();
         }
     }
-
 }
