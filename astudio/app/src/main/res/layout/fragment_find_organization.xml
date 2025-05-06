@@ -108,7 +108,8 @@
                 android:id="@+id/AllOrgsRecView"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
-                android:padding="8dp" />
+                android:padding="8dp"
+                android:scrollbars="vertical" />
         </androidx.cardview.widget.CardView>
 
         <TextView
