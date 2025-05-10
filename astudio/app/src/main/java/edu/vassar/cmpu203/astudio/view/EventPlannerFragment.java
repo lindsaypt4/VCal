@@ -22,62 +22,91 @@ import edu.vassar.cmpu203.astudio.databinding.FragmentEventPlannerBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
 import edu.vassar.cmpu203.astudio.model.OrgDatabase;
 
+/**
+ * Fragment for event planners to view, search, and manage events they created.
+ * Includes date display, search functionality, and navigation to create/edit events.
+ */
 public class EventPlannerFragment extends Fragment {
 
     private FragmentEventPlannerBinding binding;
     private EventPlannerUI eventPlannerUI;
     private EventAdapter eventAdapter;
     private List<Event> createdEvents = new ArrayList<>();
-    private String orgName;
-    private int orgPin;
+    private String orgName; // The name of the organization managing the events
 
+    /**
+     * Sets the UI callback interface for user interaction.
+     *
+     * @param eventPlannerUI The UI interface to notify.
+     */
     public void setEventPlannerUI(EventPlannerUI eventPlannerUI) {
         this.eventPlannerUI = eventPlannerUI;
     }
 
-    public static EventPlannerFragment newInstance(String orgName, int orgPin) {
+    /**
+     * Creates a new instance of EventPlannerFragment with the given organization name.
+     *
+     * @param orgName The name of the organization.
+     * @return A new instance of EventPlannerFragment.
+     */
+    public static EventPlannerFragment newInstance(String orgName) {
         EventPlannerFragment fragment = new EventPlannerFragment();
         Bundle args = new Bundle();
         args.putString("org_name", orgName);
-        args.putInt("org_pin", orgPin);
         fragment.setArguments(args);
         return fragment;
     }
 
+    /**
+     * Inflates the layout for the fragment.
+     *
+     * @param inflater           The layout inflater.
+     * @param container          The parent view to attach the UI to.
+     * @param savedInstanceState A previously saved state, if any.
+     * @return The root view for this fragment.
+     */
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        binding = FragmentEventPlannerBinding.inflate(inflater, container, false);
-        return binding.getRoot();
+        this.binding = FragmentEventPlannerBinding.inflate(inflater, container, false);
+        return this.binding.getRoot();
     }
 
+    /**
+     * Called after the view is created. Sets up UI elements, event list, and listeners.
+     *
+     * @param view               The root view.
+     * @param savedInstanceState Previously saved state.
+     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         if (getArguments() != null) {
             orgName = getArguments().getString("org_name");
-            orgPin = getArguments().getInt("org_pin");
         }
 
-        binding.OrgNameText.setText(orgName);
-
+        // Set up RecyclerView adapter with click handler
         eventAdapter = new EventAdapter(event -> {
             if (eventPlannerUI != null) {
                 eventPlannerUI.onEditEventSelected(event);
             }
         });
 
+        // Display today's date
         LocalDate today = LocalDate.now();
-        binding.date.setText(today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()));
-        binding.fullDate.setText(today.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy", Locale.getDefault())));
+        String dayOfWeek = today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault());
+        String fullDate = today.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy", Locale.getDefault()));
+        binding.date.setText(dayOfWeek);
+        binding.fullDate.setText(fullDate);
 
-        createdEvents = OrgDatabase.getCreatedEventsForOrg(orgName);
+        // Load and display events
+        createdEvents = OrgDatabase.getCreatedEvents();
         eventAdapter.setEvents(new ArrayList<>(createdEvents));
-
         binding.UserCreatedOrgsRecView.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.UserCreatedOrgsRecView.setAdapter(eventAdapter);
 
+        // Set up search functionality
         binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
@@ -92,19 +121,25 @@ public class EventPlannerFragment extends Fragment {
             }
         });
 
+        // Set up button listeners
         binding.createButton.setOnClickListener(v -> {
             if (eventPlannerUI != null) {
-                eventPlannerUI.onCreateEventSelected(orgName, orgPin);
+                eventPlannerUI.onCreateEventSelected(orgName);
             }
         });
 
         binding.mainScreenButton.setOnClickListener(v -> {
             if (eventPlannerUI != null) {
-                eventPlannerUI.onReturnToWelcomeFragment();
+                eventPlannerUI.onMainScreenSelected();
             }
         });
     }
 
+    /**
+     * Filters the list of created events by the given title query and updates the view.
+     *
+     * @param query The query to filter event titles by.
+     */
     private void filterCreatedEventsByTitle(String query) {
         List<Event> filtered = new ArrayList<>();
         if (query == null || query.trim().isEmpty()) {

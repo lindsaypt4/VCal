@@ -9,8 +9,20 @@ import java.io.InputStreamReader;
 
 import com.opencsv.CSVReader;
 
+/**
+ * A utility class for importing organizations from a CSV file
+ * into the {@link OrgDatabase}.
+ */
 public class OrgCSVImporter {
 
+    /**
+     * Imports organization data from a CSV file located in the app's raw resources.
+     * Each row in the CSV is expected to contain three columns:
+     * organization name, description, and pin (as an integer).
+     * The first line is treated as a header and skipped.
+     *
+     * @param context The application context used to access resources.
+     */
     public static void importFromCSV(Context context) {
         InputStream is = context.getResources().openRawResource(R.raw.orgs);
         BufferedReader reader = new BufferedReader(new InputStreamReader(is));
@@ -34,22 +46,20 @@ public class OrgCSVImporter {
 
             if (line.length < 3) continue;
 
-            String orgName = line[0].trim();  // Organization name
-            String orgDescription = line[1].trim();  // Organization description
-            String pinString = line[2].trim();  // Pin, as a String first
+            String orgName = line[0].trim();
+            String orgDescription = line[1].trim();
+            String pinString = line[2].trim();
 
-            // Convert the pin to an integer (assuming it's a valid number)
             int pin;
             try {
                 pin = Integer.parseInt(pinString);
             } catch (NumberFormatException e) {
-                pin = -1;  // Handle the case where the pin is invalid, set a default or error value
+                pin = -1;  // Invalid or missing pin
             }
 
-            // Create the organization and add it to the database
             Organization org = new Organization(orgName);
             org.setOrgDescription(orgDescription);
-            org.setPin(pin);  // Pass the pin as an integer
+            org.setPin(pin);
             OrgDatabase.addOrganization(org);
         }
     }

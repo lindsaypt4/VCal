@@ -16,15 +16,16 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Top Row: Org Name + Date/Time -->
+        <!-- Top Row: Org Name + Date/Time + Edit Icon -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="start">
+            android:gravity="center_vertical">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
@@ -37,7 +38,6 @@
                     android:layout_marginEnd="16dp"
                     android:textColor="@color/Beige"
                     android:textSize="14sp" />
-
 
                 <TextView
                     android:id="@+id/eventDate"
@@ -68,19 +68,31 @@
                     android:textColor="@color/Beige"
                     android:textSize="14sp" />
             </LinearLayout>
+
+            <ImageView
+                android:id="@+id/editIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/pencil"
+            android:contentDescription="Edit Icon"
+            android:layout_marginStart="8dp" />
         </LinearLayout>
 
         <!-- Event Title (Large) -->
         <TextView
             android:id="@+id/eventTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:fontFamily="@font/dmsans_semibold"
             android:text="Java Workshop"
             android:textColor="@color/Beige"
             android:textSize="24sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:scrollHorizontally="false"
+            android:breakStrategy="simple" />
 
         <!--Event Location under the Title -->
         <TextView

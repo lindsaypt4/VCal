@@ -94,20 +94,6 @@
         android:layout_marginTop="24dp" />
 
     <!-- Subscribed Orgs Card -->
-
-    <TextView
-        android:id="@+id/OrgNameText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="128dp"
-        android:layout_marginTop="24dp"
-        android:fontFamily="@font/dmsans_semibold"
-        android:text="Org Name"
-        android:textColor="@color/Vassar"
-        android:textSize="20sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/searchCard" />
-
     <androidx.cardview.widget.CardView
         android:id="@+id/subscribedOrgsCard"
         android:layout_width="0dp"
