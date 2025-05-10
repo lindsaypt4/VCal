@@ -24,7 +24,6 @@ import java.util.Calendar;
  * selecting a title, description, location, date, and time.
  */
 public class CreateEventFragment extends Fragment implements CreateEventUI {
-
     private FragmentCreateEventBinding binding;
     private Listener listener;
     private LocalDate selectedDate;
