@@ -20,7 +20,16 @@ import java.util.Calendar;
 import edu.vassar.cmpu203.astudio.databinding.FragmentEditEventBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
 
+<<<<<<< HEAD
 public class EditEventFragment extends Fragment {
+=======
+/**
+ * A Fragment that allows users to edit or delete an existing event.
+ * Provides functionality for modifying event fields such as title,
+ * description, location, date, and time.
+ */
+public class EditEventFragment extends Fragment implements EditEventUI {
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
 
     private FragmentEditEventBinding binding;
     private EditEventUI.Listener listener;
@@ -28,6 +37,24 @@ public class EditEventFragment extends Fragment {
     private LocalDate selectedDate;
     private LocalTime selectedTime;
 
+<<<<<<< HEAD
+=======
+    /**
+     * Sets the listener that handles actions triggered by this fragment.
+     *
+     * @param listener The EditEventUI.Listener to notify.
+     */
+    public void setListener(Listener listener) {
+        this.listener = listener;
+    }
+
+    /**
+     * Creates a new instance of EditEventFragment with the given event.
+     *
+     * @param event The event to edit.
+     * @return A new instance of EditEventFragment.
+     */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     public static EditEventFragment newInstance(Event event) {
         EditEventFragment fragment = new EditEventFragment();
         Bundle args = new Bundle();
@@ -36,11 +63,22 @@ public class EditEventFragment extends Fragment {
         return fragment;
     }
 
+<<<<<<< HEAD
     public void setListener(EditEventUI.Listener listener) {
         this.listener = listener;
     }
 
     @Nullable
+=======
+    /**
+     * Called to inflate the fragment's UI.
+     *
+     * @param inflater           The LayoutInflater object to inflate views.
+     * @param container          The parent view the fragment UI should attach to.
+     * @param savedInstanceState If non-null, fragment is being re-created.
+     * @return The root view of the fragment.
+     */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
@@ -48,13 +86,36 @@ public class EditEventFragment extends Fragment {
         return binding.getRoot();
     }
 
+    /**
+     * Called once the view has been created. Initializes the form fields
+     * and sets up listeners for buttons and input fields.
+     *
+     * @param view               The root view of the fragment.
+     * @param savedInstanceState If non-null, fragment is being re-created.
+     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         if (getArguments() != null) {
             originalEvent = (Event) getArguments().getSerializable("event");
+<<<<<<< HEAD
             populateFields();
+=======
+
+            binding.orgName.setText(originalEvent.getOrganization().getName());
+            binding.orgName.setEnabled(false);
+            binding.eventTitle.setText(originalEvent.getTitle());
+            binding.description.setText(originalEvent.getDescription());
+            binding.location.setText(originalEvent.getLocation());
+
+            selectedDate = originalEvent.getDate();
+            selectedTime = originalEvent.getTime();
+
+            binding.day.setText(selectedDate.format(DateTimeFormatter.ofPattern("EEEE, MMMM d")));
+            binding.day.setTag(selectedDate.format(DateTimeFormatter.ofPattern("MMMM d yyyy")));
+            binding.time.setText(selectedTime.format(DateTimeFormatter.ofPattern("h:mm a")));
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         }
 
         setListeners();
@@ -83,6 +144,9 @@ public class EditEventFragment extends Fragment {
         binding.deleteEventButton.setOnClickListener(v -> handleDelete());
     }
 
+    /**
+     * Opens a date picker dialog for editing the event date.
+     */
     private void openDatePickerDialog() {
         Calendar calendar = Calendar.getInstance();
         int year = selectedDate != null ? selectedDate.getYear() : calendar.get(Calendar.YEAR);
@@ -102,6 +166,9 @@ public class EditEventFragment extends Fragment {
         datePickerDialog.show();
     }
 
+    /**
+     * Opens a time picker dialog for editing the event time.
+     */
     private void openTimePickerDialog() {
         Calendar calendar = Calendar.getInstance();
         int hour = selectedTime != null ? selectedTime.getHour() : calendar.get(Calendar.HOUR_OF_DAY);
@@ -119,6 +186,10 @@ public class EditEventFragment extends Fragment {
         timePickerDialog.show();
     }
 
+    /**
+     * Handles the form submission for editing an event.
+     * Updates the original event and notifies the listener.
+     */
     private void handleSubmitEdit() {
         String title = binding.eventTitle.getText().toString();
         String desc = binding.description.getText().toString();
@@ -143,12 +214,18 @@ public class EditEventFragment extends Fragment {
         }
     }
 
+    /**
+     * Handles canceling the edit operation and notifies the listener.
+     */
     private void handleCancelEdit() {
         if (listener != null) {
             listener.onCancelEditEvent();
         }
     }
 
+    /**
+     * Handles deletion of the event and notifies the listener.
+     */
     private void handleDelete() {
         if (listener != null) {
             listener.onDeleteEvent(originalEvent);
