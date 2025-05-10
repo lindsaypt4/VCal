@@ -58,7 +58,7 @@ public class MainUI {
     /**
      * Retrieve the graphical widget (android view) at the root of the screen hierarchy.
      *
-     * @return the screen's root android view (widget)
+     * @return the screAen's root android view (widget)
      */
     @NonNull
     public View getRootView() { return this.binding.getRoot(); }

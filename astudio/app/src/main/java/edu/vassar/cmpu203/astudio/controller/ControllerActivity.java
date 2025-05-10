@@ -2,32 +2,30 @@ package edu.vassar.cmpu203.astudio.controller;
 
 import android.os.Bundle;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
-
-import edu.vassar.cmpu203.astudio.model.OrgDatabase;
-import edu.vassar.cmpu203.astudio.model.Organization;
-import edu.vassar.cmpu203.astudio.model.Event;
-import edu.vassar.cmpu203.astudio.view.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.Map;
 
+import edu.vassar.cmpu203.astudio.model.OrgDatabase;
+import edu.vassar.cmpu203.astudio.model.Organization;
+import edu.vassar.cmpu203.astudio.model.Event;
+import edu.vassar.cmpu203.astudio.view.*;
+
 public class ControllerActivity extends AppCompatActivity implements
-        WelcomeFragment.Listener,
-        FindOrganizationFragment.Listener,
-        CreateEventFragment.Listener,
-        OrganizationDescriptionFragment.Listener,
-        EditEventFragment.Listener,
+        WelcomeUI,
+        FindOrganizationUI.Listener,
+        CreateEventUI.Listener,
+        OrganizationDescriptionUI,
+        EditEventUI.Listener,
         EventPlannerUI,
-        EventDescriptionFragment.Listener,
-        PasscodeFragment.Listener {
+        EventDescriptionUI,
+        PasscodeUI {
 
     private MainUI mainUI;
-    private String lastUsedOrgName; // Track the current org name
-
+    private String lastUsedOrgName;
     private final Map<String, OrganizationDescriptionFragment> orgDescriptionFragments = new HashMap<>();
 
     @Override
@@ -41,19 +39,48 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(welcomeFragment);
     }
 
+    /* Navigation Events */
+
     @Override
     public void onStudentSelected() {
-        FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
-        findOrgFragment.setListener(this);
-        this.mainUI.displayFragment(findOrgFragment);
+        FindOrganizationFragment fragment = new FindOrganizationFragment();
+        fragment.setListener(this);
+        this.mainUI.displayFragment(fragment);
     }
 
     @Override
     public void onEventPlannerSelected() {
-        PasscodeFragment passcodeFragment = new PasscodeFragment();
-        passcodeFragment.setListener(this);
-        this.mainUI.displayFragment(passcodeFragment);
+        PasscodeFragment fragment = new PasscodeFragment();
+        fragment.setListener(this);
+        this.mainUI.displayFragment(fragment);
     }
+
+    @Override
+    public void onReturnToWelcomeFragment() {
+        WelcomeFragment fragment = new WelcomeFragment();
+        fragment.setListener(this);
+        this.mainUI.displayFragment(fragment);
+    }
+
+    @Override
+    public void onReturnToFindOrganization() {
+        FindOrganizationFragment fragment = new FindOrganizationFragment();
+        fragment.setListener(this);
+        this.mainUI.displayFragment(fragment);
+    }
+
+    public void onReturnToEventPlanner() {
+        if (this.lastUsedOrgName != null) {
+            Organization org = OrgDatabase.getOrganization(lastUsedOrgName);
+            int orgPin = (org != null) ? org.getPin() : 0;
+
+            EventPlannerFragment fragment = EventPlannerFragment.newInstance(lastUsedOrgName, orgPin);
+            fragment.setEventPlannerUI(this);
+            this.mainUI.displayFragment(fragment);
+        }
+    }
+
+    /* Passcode */
 
     @Override
     public void onPasscodeSubmitted(String passcode) {
@@ -69,19 +96,63 @@ public class ControllerActivity extends AppCompatActivity implements
 
         if (matchedOrg != null) {
             this.lastUsedOrgName = matchedOrg.getName();
-            EventPlannerFragment plannerFragment = EventPlannerFragment.newInstance(lastUsedOrgName);
-            plannerFragment.setEventPlannerUI(this);
-            this.mainUI.displayFragment(plannerFragment);
+            int matchedPin = matchedOrg.getPin();
+
+            EventPlannerFragment fragment = EventPlannerFragment.newInstance(lastUsedOrgName, matchedPin);
+            fragment.setEventPlannerUI(this);
+            this.mainUI.displayFragment(fragment);
         } else {
             Toast.makeText(this, "Invalid passcode. Please try again.", Toast.LENGTH_SHORT).show();
         }
     }
 
+    /* Organization Description */
+
     @Override
-    public void onBackSelected() {
-        WelcomeFragment welcomeFragment = new WelcomeFragment();
-        welcomeFragment.setListener(this);
-        this.mainUI.displayFragment(welcomeFragment);
+    public void onOrganizationSelected(String orgName, String orgDescription) {
+        OrganizationDescriptionFragment fragment = orgDescriptionFragments.get(orgName);
+
+        if (fragment == null) {
+            fragment = OrganizationDescriptionFragment.newInstance(orgName, orgDescription);
+            fragment.setListener(this);
+            orgDescriptionFragments.put(orgName, fragment);
+        }
+
+        this.mainUI.displayFragment(fragment);
+    }
+
+    public void onToggleSubscription(Organization org, boolean isSubscribed) {
+        if (isSubscribed) {
+            OrgDatabase.addSubscribedOrg(org);
+        } else {
+            OrgDatabase.removeSubscribedOrg(org);
+        }
+    }
+
+    /* Create Event */
+
+    @Override
+    public void onCreateEventSelected(String orgName, int orgPin) {
+        CreateEventFragment fragment = CreateEventFragment.newInstance(orgName, orgPin);
+        fragment.setListener(this);
+        this.mainUI.displayFragment(fragment);
+    }
+
+    @Override
+    public void onAddDetails(String orgName, int orgPin, String title, String desc, String location, LocalDate date, LocalTime time) {
+        Organization org = OrgDatabase.getOrganization(orgName);
+        if (org == null) {
+            org = new Organization(orgName);
+            org.setPin(orgPin);
+            OrgDatabase.addOrganization(org);
+        }
+
+        Event event = new Event(org, title, desc, location, date, time);
+        org.addEvent(event);
+        OrgDatabase.addCreatedEvent(event);
+
+        this.lastUsedOrgName = orgName;
+        onReturnToEventPlanner();
     }
 
     @Override
@@ -94,104 +165,47 @@ public class ControllerActivity extends AppCompatActivity implements
         onReturnToEventPlanner();
     }
 
-    @Override
-    public void onReturnToFindOrganization() {
-        FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
-        findOrgFragment.setListener(this);
-        this.mainUI.displayFragment(findOrgFragment);
-    }
+    /* Edit Event */
 
     @Override
-    public void onAddDetails(String orgName, int orgPin, String eventTitle, String description, String location, LocalDate date, LocalTime time) {
-        Organization org = OrgDatabase.getOrganization(orgName);
-        if (org == null) {
-            org = new Organization(orgName);
-            org.setPin(orgPin);
-            OrgDatabase.addOrganization(org);
-        }
-
-        Event event = new Event(org, eventTitle, description, location, date, time);
-        org.addEvent(event);
-        OrgDatabase.addCreatedEvent(event);
-
-        this.lastUsedOrgName = orgName;
-        onReturnToEventPlanner();
-    }
-
-    public void onReturnToEventPlanner() {
-        if (this.lastUsedOrgName != null) {
-            EventPlannerFragment plannerFragment = EventPlannerFragment.newInstance(this.lastUsedOrgName);
-            plannerFragment.setEventPlannerUI(this);
-            this.mainUI.displayFragment(plannerFragment);
-        }
-    }
-
-    @Override
-    public void onMainScreenSelected() {
-        WelcomeFragment welcomeFragment = new WelcomeFragment();
-        welcomeFragment.setListener(this);
-        this.mainUI.displayFragment(welcomeFragment);
-    }
-
-    @Override
-    public void onOrganizationSelected(String organizationName, String organizationDescription) {
-        OrganizationDescriptionFragment fragment = orgDescriptionFragments.get(organizationName);
-
-        // Only create a new instance if it's not already cached
-        if (fragment == null) {
-            fragment = OrganizationDescriptionFragment.newInstance(organizationName, organizationDescription);
-            fragment.setListener(this);
-            orgDescriptionFragments.put(organizationName, fragment);
-        }
-
-        // Now display the existing or cached fragment
+    public void onEditEventSelected(Event event) {
+        EditEventFragment fragment = EditEventFragment.newInstance(event);
+        fragment.setListener(this);
         this.mainUI.displayFragment(fragment);
     }
 
     @Override
-    public void onConfirmEdit(Event originalEvent, Event updatedEvent) {
-        OrgDatabase.updateCreatedEvent(originalEvent, updatedEvent);
+    public void onUpdateEventDetails(Event event, String title, String desc, String location, LocalDate date, LocalTime time) {
+        event.setTitle(title);
+        event.setDescription(desc);
+        event.setLocation(location);
+        event.setDate(date);
+        event.setTime(time);
+    }
+
+    @Override
+    public void onSubmitEditEvent() {
+        Toast.makeText(this, "Event details updated successfully!", Toast.LENGTH_SHORT).show();
         onReturnToEventPlanner();
     }
 
     @Override
-    public void onCancelEdit() {
+    public void onCancelEditEvent() {
         onReturnToEventPlanner();
     }
 
     @Override
-    public void onEditEventSelected(Event event) {
-        EditEventFragment editEventFragment = EditEventFragment.newInstance(event);
-        editEventFragment.setListener(this);
-        this.mainUI.displayFragment(editEventFragment);
-    }
-
-    @Override
-    public void onCreateEventSelected(String orgName) {
-        Organization org = OrgDatabase.getOrganization(orgName);
-        int orgPin = (org != null) ? org.getPin() : 0; // Default to 0 or handle null case appropriately
-
-        CreateEventFragment createEventFragment = CreateEventFragment.newInstance(orgName, orgPin);
-        createEventFragment.setListener(this);
-        this.mainUI.displayFragment(createEventFragment);
-    }
-
-    @Override
-    public void onDeleteEvent(Event eventToDelete) {
-        OrgDatabase.deleteEvent(eventToDelete);
+    public void onDeleteEvent(Event event) {
+        OrgDatabase.deleteEvent(event);
         onReturnToEventPlanner();
     }
+
 
     @Override
     public void onEventSelected(String eventTitle) {
         Event event = OrgDatabase.getEventByTitle(eventTitle);
-
-        if (event != null) {
-            EventDescriptionFragment eventDescriptionFragment = EventDescriptionFragment.newInstance(event);
-            eventDescriptionFragment.setListener(this);
-            this.mainUI.displayFragment(eventDescriptionFragment);
-        } else {
-            Toast.makeText(this, "Event not found.", Toast.LENGTH_SHORT).show();
-        }
+        EventDescriptionFragment fragment = EventDescriptionFragment.newInstance(event);
+        fragment.setListener(this);
+        this.mainUI.displayFragment(fragment);
     }
 }

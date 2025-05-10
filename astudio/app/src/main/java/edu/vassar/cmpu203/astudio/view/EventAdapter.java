@@ -42,16 +42,11 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     }
 
     public void setEvents(@NonNull List<Event> events) {
-        if (!eventList.equals(events)) {  // Check if the events list has changed
+        if (!eventList.equals(events)) {
             this.eventList.clear();
             this.eventList.addAll(events);
             notifyDataSetChanged();
         }
-    }
-
-    // This method can be called to update the list from OrgDatabase
-    public void updateEventsList() {
-        setEvents(OrgDatabase.getAllEvents());  // Update the event list from OrgDatabase
     }
 
     static class EventViewHolder extends RecyclerView.ViewHolder {
@@ -63,7 +58,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         }
 
         public void bind(Event event, OnEventClickListener listener) {
-            // Safeguard against null values
             binding.eventOrgName.setText(event.getOrganization() != null ? event.getOrganization().getName() : "Unknown Organization");
             binding.eventTitle.setText(event.getTitle() != null ? event.getTitle() : "Untitled Event");
             binding.eventLocation.setText(event.getLocation() != null ? event.getLocation() : "No Location");
