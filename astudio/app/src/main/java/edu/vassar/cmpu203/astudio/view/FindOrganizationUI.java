@@ -10,6 +10,9 @@ public interface FindOrganizationUI {
      * Listener for handling user actions in the FindOrganizationFragment.
      */
     interface Listener {
+<<<<<<< HEAD
+        void onReturnToWelcomeFragment();
+=======
 
         /**
          * Called when the user chooses to return to the main welcome screen.
@@ -22,6 +25,7 @@ public interface FindOrganizationUI {
          * @param organizationName        The name of the selected organization.
          * @param organizationDescription The description of the selected organization.
          */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         void onOrganizationSelected(String organizationName, String organizationDescription);
 
         /**

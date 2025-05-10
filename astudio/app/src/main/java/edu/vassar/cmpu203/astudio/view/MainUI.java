@@ -55,7 +55,11 @@ public class MainUI {
     /**
      * Returns the root view of this UI for use in setContentView().
      *
+<<<<<<< HEAD
+     * @return the screAen's root android view (widget)
+=======
      * @return The root android view representing this UI.
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
      */
     @NonNull
     public View getRootView() {

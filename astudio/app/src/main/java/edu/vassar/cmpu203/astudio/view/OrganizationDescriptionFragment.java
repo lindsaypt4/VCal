@@ -20,9 +20,11 @@ import edu.vassar.cmpu203.astudio.model.Organization;
 public class OrganizationDescriptionFragment extends Fragment {
 
     private FragmentOrgDescriptionBinding binding;
-    private Listener listener;
+    private OrganizationDescriptionUI listener;
     private Organization organization;
 
+<<<<<<< HEAD
+=======
     /**
      * Listener interface for communicating back to the controller activity.
      */
@@ -40,6 +42,7 @@ public class OrganizationDescriptionFragment extends Fragment {
      * @param organizationDescription The description of the organization.
      * @return A configured instance of OrganizationDescriptionFragment.
      */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     public static OrganizationDescriptionFragment newInstance(String organizationName, String organizationDescription) {
         OrganizationDescriptionFragment fragment = new OrganizationDescriptionFragment();
         Bundle args = new Bundle();
@@ -49,12 +52,16 @@ public class OrganizationDescriptionFragment extends Fragment {
         return fragment;
     }
 
+<<<<<<< HEAD
+    public void setListener(OrganizationDescriptionUI listener) {
+=======
     /**
      * Sets the listener to handle interactions from this fragment.
      *
      * @param listener The listener to be notified of events.
      */
     public void setListener(Listener listener) {
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         this.listener = listener;
     }
 
@@ -67,8 +74,7 @@ public class OrganizationDescriptionFragment extends Fragment {
      * @return The root view of the inflated layout.
      */
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentOrgDescriptionBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -91,6 +97,14 @@ public class OrganizationDescriptionFragment extends Fragment {
             binding.organizationName.setText(organizationName);
             binding.organizationDescription.setText(organizationDescription);
 
+<<<<<<< HEAD
+            binding.switch1.setChecked(organization.isSubscribed());
+
+            binding.switch1.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                organization.setSubscribed(isChecked);
+                if (listener != null) {
+                    listener.onToggleSubscription(organization, isChecked);
+=======
             // Reflect the current subscription state in the UI
             binding.switch1.setChecked(organization.isSubscribed());
 
@@ -101,6 +115,7 @@ public class OrganizationDescriptionFragment extends Fragment {
                     OrgDatabase.addSubscribedOrg(organization);
                 } else {
                     OrgDatabase.removeSubscribedOrg(organization);
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
                 }
             });
         }

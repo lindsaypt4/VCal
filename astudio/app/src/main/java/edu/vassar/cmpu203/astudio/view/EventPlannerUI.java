@@ -7,6 +7,11 @@ import edu.vassar.cmpu203.astudio.model.Event;
  * Implemented by the controller to respond to UI interactions.
  */
 public interface EventPlannerUI {
+<<<<<<< HEAD
+    void onCreateEventSelected(String orgName, int orgPin);
+    void onReturnToWelcomeFragment();
+    void onEditEventSelected(Event event); // Navigate to edit screen
+=======
 
     /**
      * Called when the user selects the option to create a new event.
@@ -26,4 +31,5 @@ public interface EventPlannerUI {
      * @param event The event the user wants to edit.
      */
     void onEditEventSelected(Event event);
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
 }

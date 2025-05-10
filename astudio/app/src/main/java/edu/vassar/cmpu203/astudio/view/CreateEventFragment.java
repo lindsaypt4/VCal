@@ -12,17 +12,20 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import edu.vassar.cmpu203.astudio.databinding.FragmentCreateEventBinding;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 
+<<<<<<< HEAD
+import edu.vassar.cmpu203.astudio.databinding.FragmentCreateEventBinding;
+
+=======
 /**
  * A Fragment that allows an event planner to create a new event by
  * selecting a title, description, location, date, and time.
  */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
 public class CreateEventFragment extends Fragment implements CreateEventUI {
     private FragmentCreateEventBinding binding;
     private Listener listener;
@@ -137,10 +140,13 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         datePickerDialog.show();
     }
 
+<<<<<<< HEAD
+=======
     /**
      * Handles the logic when the user submits the event creation form.
      * Validates date and time, then notifies the listener with the event data.
      */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     private void handleSubmit() {
         String eventTitle = binding.eventTitle.getText().toString();
         String description = binding.description.getText().toString();

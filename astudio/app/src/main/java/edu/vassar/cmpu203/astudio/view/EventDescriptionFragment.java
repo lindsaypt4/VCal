@@ -9,6 +9,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import java.time.format.DateTimeFormatter;
+
 import edu.vassar.cmpu203.astudio.databinding.FragmentEventDescriptionBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
 
@@ -19,9 +21,11 @@ import edu.vassar.cmpu203.astudio.model.Event;
 public class EventDescriptionFragment extends Fragment {
 
     private FragmentEventDescriptionBinding binding;
-    private Listener listener;
+    private EventDescriptionUI listener;
     private Event event;
 
+<<<<<<< HEAD
+=======
     /**
      * Interface for communication with the hosting controller (e.g., ControllerActivity).
      */
@@ -38,6 +42,7 @@ public class EventDescriptionFragment extends Fragment {
      * @param event The event to display.
      * @return A new instance of EventDescriptionFragment.
      */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     public static EventDescriptionFragment newInstance(Event event) {
         EventDescriptionFragment eventDescriptionFragment = new EventDescriptionFragment();
         Bundle args = new Bundle();
@@ -46,12 +51,16 @@ public class EventDescriptionFragment extends Fragment {
         return eventDescriptionFragment;
     }
 
+<<<<<<< HEAD
+    public void setListener(EventDescriptionUI listener) {
+=======
     /**
      * Sets the listener that handles user actions from this fragment.
      *
      * @param listener The listener to notify.
      */
     public void setListener(Listener listener) {
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         this.listener = listener;
     }
 
@@ -88,8 +97,8 @@ public class EventDescriptionFragment extends Fragment {
             binding.eventTitle.setText(event.getTitle());
             binding.organizationName.setText(event.getOrganization().getName());
             binding.location.setText(event.getLocation());
-            binding.date.setText(event.getDate().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d")));
-            binding.time.setText(event.getTime().format(java.time.format.DateTimeFormatter.ofPattern("h:mm a")));
+            binding.date.setText(event.getDate().format(DateTimeFormatter.ofPattern("EEEE, MMMM d")));
+            binding.time.setText(event.getTime().format(DateTimeFormatter.ofPattern("h:mm a")));
             binding.description.setText(event.getDescription());
         }
 

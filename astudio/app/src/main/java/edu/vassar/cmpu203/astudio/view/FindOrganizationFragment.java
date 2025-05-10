@@ -5,20 +5,26 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.SearchView;
+<<<<<<< HEAD
+import android.widget.Toast;
+=======
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Locale;
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
-import java.util.Set;
+import java.util.Locale;
 
 import edu.vassar.cmpu203.astudio.databinding.FragmentFindOrganizationBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
@@ -34,15 +40,28 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
     private FragmentFindOrganizationBinding binding;
     private FindOrganizationUI.Listener listener;
 
+<<<<<<< HEAD
+    private final OrganizationAdapter organizationAdapter = new OrganizationAdapter(org -> {
+        if (listener != null) listener.onOrganizationSelected(org.getName(), org.getOrgDescription());
+    });
+
+    private final EventAdapter eventAdapter = new EventAdapter(event -> {
+        if (listener != null) listener.onEventSelected(event.getTitle());
+    });
+
+=======
     /**
      * Sets the listener for this fragment to communicate with the controller.
      *
      * @param listener The listener to be notified of user actions.
      */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     public void setListener(FindOrganizationUI.Listener listener) {
         this.listener = listener;
     }
 
+<<<<<<< HEAD
+=======
     // Adapter for displaying organizations
     private final OrganizationAdapter organizationAdapter = new OrganizationAdapter(new OrganizationAdapter.Listener() {
         @Override
@@ -68,10 +87,11 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
      * @param savedInstanceState Saved state from a previous instance.
      * @return The root view for this fragment.
      */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        this.binding = FragmentFindOrganizationBinding.inflate(inflater, container, false);
-        return this.binding.getRoot();
+        binding = FragmentFindOrganizationBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     /**
@@ -83,7 +103,31 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        setupDateLabels();
+        OrgDatabase.loadDatabase(getContext());
+        setupRecyclerViews();
+        setupListeners();
+        updateViews();
+    }
 
+<<<<<<< HEAD
+    private void setupDateLabels() {
+        binding.date.setText(new SimpleDateFormat("EEEE", Locale.getDefault()).format(new Date()));
+        binding.fullDate.setText(new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault()).format(new Date()));
+    }
+
+    private void setupRecyclerViews() {
+        binding.AllOrgsRecView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.AllOrgsRecView.setAdapter(organizationAdapter);
+        binding.subscribedEventsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.subscribedEventsRecyclerView.setAdapter(eventAdapter);
+    }
+
+    private void setupListeners() {
+        binding.subscribedCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            updateViews();
+            binding.searchView.setQuery("", false);
+=======
         // Display current date in formatted style
         SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE", Locale.getDefault());
         SimpleDateFormat fullDateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
@@ -109,29 +153,66 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
             updateOrganizationList(isChecked);
             updateEventsList(isChecked);
             binding.searchView.setQuery("", false);  // Reset search
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         });
 
         // Return to main screen
         binding.mainScreenButton.setOnClickListener(v -> {
-            if (listener != null) listener.onMainScreenSelected();
+            if (listener != null) listener.onReturnToWelcomeFragment();
         });
 
+<<<<<<< HEAD
+        binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+=======
         // Search for events by title
         this.binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
             @Override
             public boolean onQueryTextSubmit(String query) {
-                filterEvents(query);
+                filterEventsAndOrgs(query);
                 return true;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                filterEvents(newText);
-                return true;
+                if (newText.trim().isEmpty()) updateViews();
+                return false;
             }
         });
     }
 
+<<<<<<< HEAD
+    private void updateViews() {
+        boolean subscribedOnly = binding.subscribedCheckBox.isChecked();
+        List<Organization> organizations = subscribedOnly ? OrgDatabase.getSubscribedOrgs() : OrgDatabase.getAllOrganizations();
+        List<Event> events = subscribedOnly ? OrgDatabase.getSubscribedEvents() : OrgDatabase.getAllEvents();
+        organizationAdapter.setOrganizations(organizations);
+        eventAdapter.setEvents(events);
+    }
+
+    private void filterEventsAndOrgs(String query) {
+        String normalizedQuery = (query != null) ? query.toLowerCase().trim().replaceAll("\\s+", " ") : "";
+
+        List<Event> baseEvents = binding.subscribedCheckBox.isChecked()
+                ? OrgDatabase.getSubscribedEvents()
+                : OrgDatabase.getAllEvents();
+
+        List<Organization> baseOrgs = binding.subscribedCheckBox.isChecked()
+                ? OrgDatabase.getSubscribedOrgs()
+                : OrgDatabase.getAllOrganizations();
+
+        List<Event> filteredEvents = new ArrayList<>();
+        for (Event event : baseEvents) {
+            String title = event.getTitle() != null ? event.getTitle().toLowerCase().trim().replaceAll("\\s+", " ") : "";
+            if (title.contains(normalizedQuery)) filteredEvents.add(event);
+        }
+
+        List<Organization> filteredOrgs = new ArrayList<>();
+        for (Organization org : baseOrgs) {
+            String name = org.getName() != null ? org.getName().toLowerCase().trim().replaceAll("\\s+", " ") : "";
+            if (name.contains(normalizedQuery)) filteredOrgs.add(org);
+        }
+=======
     /**
      * Updates the list of organizations displayed based on subscription filter.
      *
@@ -179,20 +260,13 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         List<Event> allEvents = showSubscribedOnly
                 ? getEventsForSubscribedOrgs()
                 : OrgDatabase.getAllEvents();
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
 
-        if (query == null || query.trim().isEmpty()) {
-            eventAdapter.setEvents(allEvents);
-            return;
+        eventAdapter.setEvents(filteredEvents);
+        organizationAdapter.setOrganizations(filteredOrgs);
+
+        if (normalizedQuery.length() > 0 && filteredEvents.isEmpty() && filteredOrgs.isEmpty()) {
+            Toast.makeText(getContext(), "No events or organizations found.", Toast.LENGTH_SHORT).show();
         }
-
-        String lowerQuery = query.toLowerCase();
-        List<Event> filtered = new ArrayList<>();
-        for (Event event : allEvents) {
-            if (event.getTitle() != null && event.getTitle().toLowerCase().contains(lowerQuery)) {
-                filtered.add(event);
-            }
-        }
-
-        eventAdapter.setEvents(filtered);
     }
 }

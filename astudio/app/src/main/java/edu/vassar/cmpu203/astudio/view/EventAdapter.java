@@ -89,6 +89,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         }
     }
 
+<<<<<<< HEAD
+=======
     /**
      * Updates the list of events from the OrgDatabase.
      */
@@ -99,6 +101,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     /**
      * ViewHolder class that binds event data to item views.
      */
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     static class EventViewHolder extends RecyclerView.ViewHolder {
         private final EventItemBinding binding;
 

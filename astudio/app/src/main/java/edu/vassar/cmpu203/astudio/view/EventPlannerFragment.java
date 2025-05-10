@@ -32,7 +32,12 @@ public class EventPlannerFragment extends Fragment {
     private EventPlannerUI eventPlannerUI;
     private EventAdapter eventAdapter;
     private List<Event> createdEvents = new ArrayList<>();
+<<<<<<< HEAD
+    private String orgName;
+    private int orgPin;
+=======
     private String orgName; // The name of the organization managing the events
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
 
     /**
      * Sets the UI callback interface for user interaction.
@@ -43,6 +48,13 @@ public class EventPlannerFragment extends Fragment {
         this.eventPlannerUI = eventPlannerUI;
     }
 
+<<<<<<< HEAD
+    public static EventPlannerFragment newInstance(String orgName, int orgPin) {
+        EventPlannerFragment fragment = new EventPlannerFragment();
+        Bundle args = new Bundle();
+        args.putString("org_name", orgName);
+        args.putInt("org_pin", orgPin);
+=======
     /**
      * Creates a new instance of EventPlannerFragment with the given organization name.
      *
@@ -53,6 +65,7 @@ public class EventPlannerFragment extends Fragment {
         EventPlannerFragment fragment = new EventPlannerFragment();
         Bundle args = new Bundle();
         args.putString("org_name", orgName);
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         fragment.setArguments(args);
         return fragment;
     }
@@ -68,8 +81,8 @@ public class EventPlannerFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        this.binding = FragmentEventPlannerBinding.inflate(inflater, container, false);
-        return this.binding.getRoot();
+        binding = FragmentEventPlannerBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     /**
@@ -84,15 +97,28 @@ public class EventPlannerFragment extends Fragment {
 
         if (getArguments() != null) {
             orgName = getArguments().getString("org_name");
+            orgPin = getArguments().getInt("org_pin");
         }
 
+<<<<<<< HEAD
+        binding.OrgNameText.setText(orgName);
+
+=======
         // Set up RecyclerView adapter with click handler
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         eventAdapter = new EventAdapter(event -> {
             if (eventPlannerUI != null) {
                 eventPlannerUI.onEditEventSelected(event);
             }
         });
 
+<<<<<<< HEAD
+        LocalDate today = LocalDate.now();
+        binding.date.setText(today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault()));
+        binding.fullDate.setText(today.format(DateTimeFormatter.ofPattern("MMMM dd, yyyy", Locale.getDefault())));
+
+        createdEvents = OrgDatabase.getCreatedEventsForOrg(orgName);
+=======
         // Display today's date
         LocalDate today = LocalDate.now();
         String dayOfWeek = today.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.getDefault());
@@ -102,11 +128,15 @@ public class EventPlannerFragment extends Fragment {
 
         // Load and display events
         createdEvents = OrgDatabase.getCreatedEvents();
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         eventAdapter.setEvents(new ArrayList<>(createdEvents));
         binding.UserCreatedOrgsRecView.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.UserCreatedOrgsRecView.setAdapter(eventAdapter);
 
+<<<<<<< HEAD
+=======
         // Set up search functionality
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
         binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
@@ -121,16 +151,26 @@ public class EventPlannerFragment extends Fragment {
             }
         });
 
+<<<<<<< HEAD
+        binding.createButton.setOnClickListener(v -> {
+            if (eventPlannerUI != null) {
+                eventPlannerUI.onCreateEventSelected(orgName, orgPin);
+=======
         // Set up button listeners
         binding.createButton.setOnClickListener(v -> {
             if (eventPlannerUI != null) {
                 eventPlannerUI.onCreateEventSelected(orgName);
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
             }
         });
 
         binding.mainScreenButton.setOnClickListener(v -> {
             if (eventPlannerUI != null) {
+<<<<<<< HEAD
+                eventPlannerUI.onReturnToWelcomeFragment();
+=======
                 eventPlannerUI.onMainScreenSelected();
+>>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
             }
         });
     }
