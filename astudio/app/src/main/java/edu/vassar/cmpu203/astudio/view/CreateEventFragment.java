@@ -17,15 +17,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 
-<<<<<<< HEAD
 import edu.vassar.cmpu203.astudio.databinding.FragmentCreateEventBinding;
 
-=======
-/**
- * A Fragment that allows an event planner to create a new event by
- * selecting a title, description, location, date, and time.
- */
->>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
 public class CreateEventFragment extends Fragment implements CreateEventUI {
     private FragmentCreateEventBinding binding;
     private Listener listener;
@@ -34,13 +27,6 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     private String orgName;
     private int orgPin;
 
-    /**
-     * Creates a new instance of CreateEventFragment with the given organization name and PIN.
-     *
-     * @param orgName The name of the organization.
-     * @param orgPin  The PIN associated with the organization.
-     * @return A new instance of CreateEventFragment with bundled arguments.
-     */
     public static CreateEventFragment newInstance(String orgName, int orgPin) {
         CreateEventFragment fragment = new CreateEventFragment();
         Bundle args = new Bundle();
@@ -50,23 +36,10 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         return fragment;
     }
 
-    /**
-     * Sets the listener for this fragment.
-     *
-     * @param listener The listener to be notified of user actions.
-     */
     public void setListener(Listener listener) {
         this.listener = listener;
     }
 
-    /**
-     * Called when it's time to create the view for this fragment.
-     *
-     * @param inflater           The LayoutInflater object that can be used to inflate views.
-     * @param container          If non-null, this is the parent view the fragment’s UI should attach to.
-     * @param savedInstanceState If non-null, this fragment is being re-constructed.
-     * @return The root view of the fragment.
-     */
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -75,12 +48,6 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         return binding.getRoot();
     }
 
-    /**
-     * Called immediately after onCreateView has returned.
-     *
-     * @param view               The fragment's root view.
-     * @param savedInstanceState If non-null, this fragment is being re-constructed.
-     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -99,9 +66,6 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         binding.cancelButton.setOnClickListener(v -> handleCancel());
     }
 
-    /**
-     * Opens a time picker dialog for the user to select a time.
-     */
     private void openTimePickerDialog() {
         Calendar calendar = Calendar.getInstance();
         int hour = calendar.get(Calendar.HOUR_OF_DAY);
@@ -120,9 +84,6 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         timePickerDialog.show();
     }
 
-    /**
-     * Opens a date picker dialog for the user to select a date.
-     */
     private void openDatePickerDialog() {
         Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);
@@ -140,13 +101,6 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         datePickerDialog.show();
     }
 
-<<<<<<< HEAD
-=======
-    /**
-     * Handles the logic when the user submits the event creation form.
-     * Validates date and time, then notifies the listener with the event data.
-     */
->>>>>>> 7abe1f176e50bcc46b532304bfd219c1edaed5f3
     private void handleSubmit() {
         String eventTitle = binding.eventTitle.getText().toString();
         String description = binding.description.getText().toString();
@@ -173,10 +127,6 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
         }
     }
 
-    /**
-     * Handles the logic when the user cancels event creation.
-     * Notifies the listener to revert to the previous screen.
-     */
     private void handleCancel() {
         if (listener != null) {
             listener.onCancelCreateEvent();
