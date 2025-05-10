@@ -14,7 +14,10 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
 import java.util.Map;
-
+/**
+ * Main controller for the app, responsible for handling navigation between fragments,
+ * interfacing with the OrgDatabase, and responding to user interactions.
+ */
 public class ControllerActivity extends AppCompatActivity implements
         WelcomeFragment.Listener,
         FindOrganizationFragment.Listener,
@@ -30,6 +33,12 @@ public class ControllerActivity extends AppCompatActivity implements
 
     private final Map<String, OrganizationDescriptionFragment> orgDescriptionFragments = new HashMap<>();
 
+    /**
+     * Called when the activity is starting.
+     *
+     * @param savedInstanceState If non-null, this activity is being re-initialized
+     * from a previous saved state as given here.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -41,6 +50,10 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(welcomeFragment);
     }
 
+    /**
+     * Called when the student user selects their role.
+     * Navigates to the organization search screen.
+     */
     @Override
     public void onStudentSelected() {
         FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
@@ -48,6 +61,10 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(findOrgFragment);
     }
 
+    /**
+     * Called when the event planner role is selected.
+     * Navigates to the passcode entry screen.
+     */
     @Override
     public void onEventPlannerSelected() {
         PasscodeFragment passcodeFragment = new PasscodeFragment();
@@ -55,6 +72,11 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(passcodeFragment);
     }
 
+    /**
+     * Called after a passcode is submitted to verify access.
+     *
+     * @param passcode The submitted passcode string.
+     */
     @Override
     public void onPasscodeSubmitted(String passcode) {
         passcode = passcode.trim();
@@ -77,6 +99,9 @@ public class ControllerActivity extends AppCompatActivity implements
         }
     }
 
+    /**
+     * Called when the user opts to return to the main screen.
+     */
     @Override
     public void onBackSelected() {
         WelcomeFragment welcomeFragment = new WelcomeFragment();
@@ -84,16 +109,25 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(welcomeFragment);
     }
 
+    /**
+     * Called when the user cancels event creation.
+     */
     @Override
     public void onCancelCreateEvent() {
         onReturnToEventPlanner();
     }
 
+    /**
+     * Called when the user submits a new event.
+     */
     @Override
     public void onSubmitCreateEvent() {
         onReturnToEventPlanner();
     }
 
+    /**
+     * Returns to the organization search screen.
+     */
     @Override
     public void onReturnToFindOrganization() {
         FindOrganizationFragment findOrgFragment = new FindOrganizationFragment();
@@ -101,6 +135,17 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(findOrgFragment);
     }
 
+    /**
+     * Called when event details are submitted in the Create Event screen.
+     *
+     * @param orgName     The name of the organization.
+     * @param orgPin      The PIN of the organization.
+     * @param eventTitle  The title of the event.
+     * @param description The event description.
+     * @param location    The location of the event.
+     * @param date        The date of the event.
+     * @param time        The time of the event.
+     */
     @Override
     public void onAddDetails(String orgName, int orgPin, String eventTitle, String description, String location, LocalDate date, LocalTime time) {
         Organization org = OrgDatabase.getOrganization(orgName);
@@ -118,6 +163,9 @@ public class ControllerActivity extends AppCompatActivity implements
         onReturnToEventPlanner();
     }
 
+    /**
+     * Returns to the Event Planner screen using the last accessed organization.
+     */
     public void onReturnToEventPlanner() {
         if (this.lastUsedOrgName != null) {
             EventPlannerFragment plannerFragment = EventPlannerFragment.newInstance(this.lastUsedOrgName);
@@ -126,6 +174,9 @@ public class ControllerActivity extends AppCompatActivity implements
         }
     }
 
+    /**
+     * Navigates back to the main welcome screen.
+     */
     @Override
     public void onMainScreenSelected() {
         WelcomeFragment welcomeFragment = new WelcomeFragment();
@@ -133,6 +184,12 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(welcomeFragment);
     }
 
+    /**
+     * Displays the organization description screen for the selected organization.
+     *
+     * @param organizationName        The name of the organization.
+     * @param organizationDescription The description of the organization.
+     */
     @Override
     public void onOrganizationSelected(String organizationName, String organizationDescription) {
         OrganizationDescriptionFragment fragment = orgDescriptionFragments.get(organizationName);
@@ -148,17 +205,31 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(fragment);
     }
 
+    /**
+     * Called when an edited event is confirmed and should be saved.
+     *
+     * @param originalEvent The original event before editing.
+     * @param updatedEvent  The updated event with new data.
+     */
     @Override
     public void onConfirmEdit(Event originalEvent, Event updatedEvent) {
         OrgDatabase.updateCreatedEvent(originalEvent, updatedEvent);
         onReturnToEventPlanner();
     }
 
+    /**
+     * Called when the user cancels editing an event.
+     */
     @Override
     public void onCancelEdit() {
         onReturnToEventPlanner();
     }
 
+    /**
+     * Called when the user selects an event to edit.
+     *
+     * @param event The selected event to be edited.
+     */
     @Override
     public void onEditEventSelected(Event event) {
         EditEventFragment editEventFragment = EditEventFragment.newInstance(event);
@@ -166,6 +237,11 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(editEventFragment);
     }
 
+    /**
+     * Called when the user initiates creation of a new event.
+     *
+     * @param orgName The name of the organization hosting the event.
+     */
     @Override
     public void onCreateEventSelected(String orgName) {
         Organization org = OrgDatabase.getOrganization(orgName);
@@ -176,12 +252,22 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(createEventFragment);
     }
 
+    /**
+     * Called when an event is deleted.
+     *
+     * @param eventToDelete The event to be deleted.
+     */
     @Override
     public void onDeleteEvent(Event eventToDelete) {
         OrgDatabase.deleteEvent(eventToDelete);
         onReturnToEventPlanner();
     }
 
+    /**
+     * Called when a specific event is selected to view its details.
+     *
+     * @param eventTitle The title of the selected event.
+     */
     @Override
     public void onEventSelected(String eventTitle) {
         Event event = OrgDatabase.getEventByTitle(eventTitle);
