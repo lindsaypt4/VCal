@@ -5,139 +5,79 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Represents a student organization with a name, description, PIN,
- * list of events, and subscription status.
- */
 public class Organization implements Serializable {
 
     private String name;
     private String orgDescription;
     private Integer pin;
     private Map<String, Event> events = new HashMap<>();
-    private boolean isSubscribed;
+    private boolean isSubscribed; // Add this field to track subscription
 
-    /**
-     * Constructs an Organization with a given name.
-     *
-     * @param name The name of the organization.
-     */
+    // Constructor with just name
     public Organization(String name) {
         this.name = name;
-        this.isSubscribed = false;
+        this.isSubscribed = false; // Default subscription status is false
     }
 
-    /**
-     * Gets the name of the organization.
-     *
-     * @return The organization name.
-     */
+    // Getter for name
     public String getName() {
         return name;
     }
 
-    /**
-     * Gets the description of the organization.
-     *
-     * @return The organization description.
-     */
+    // Getter for description
     public String getOrgDescription() {
         return orgDescription;
     }
 
-    /**
-     * Sets the description of the organization.
-     *
-     * @param orgDescription The new description.
-     */
+    // Setter for description
     public void setOrgDescription(String orgDescription) {
         this.orgDescription = orgDescription;
     }
 
-    /**
-     * Gets the PIN associated with the organization.
-     *
-     * @return The PIN number.
-     */
     public Integer getPin() {
         return pin;
     }
 
-    /**
-     * Sets the PIN for the organization.
-     *
-     * @param pin The new PIN.
-     */
     public void setPin(Integer pin) {
         this.pin = pin;
     }
 
-    /**
-     * Returns the subscription status of the organization.
-     *
-     * @return true if subscribed, false otherwise.
-     */
+    // Getter for subscription status
     public boolean isSubscribed() {
         return isSubscribed;
     }
 
-    /**
-     * Sets the subscription status of the organization.
-     *
-     * @param isSubscribed true to subscribe, false to unsubscribe.
-     */
+    // Setter for subscription status
     public void setSubscribed(boolean isSubscribed) {
         this.isSubscribed = isSubscribed;
     }
 
-    /**
-     * Adds an event to the organization.
-     *
-     * @param event The event to add.
-     */
+    // Add an event
     public void addEvent(Event event) {
-        events.put(event.getTitle(), event);
+        events.put(event.getTitle(), event); // Use event title as the key
     }
 
-    /**
-     * Retrieves all events for the organization.
-     *
-     * @return A list of all events.
-     */
+    // Get all events
     public ArrayList<Event> getEvents() {
         return new ArrayList<>(events.values());
     }
 
-    /**
-     * Removes an event from the organization.
-     *
-     * @param event The event to remove.
-     */
     public void removeEvent(Event event) {
         events.remove(event.getTitle(), event);
     }
 
-    /**
-     * Checks equality between two organizations based on their name.
-     *
-     * @param obj The object to compare.
-     * @return true if the organizations have the same name, false otherwise.
-     */
+    // Override equals to check if two organizations are the same based on their name
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Organization that = (Organization) obj;
-        return name.equals(that.name);
+        return name.equals(that.name); // Compare based on name or any other identifying field
     }
 
-    /**
-     * Generates a hash code for the organization based on its name.
-     *
-     * @return The hash code.
-     */
+    // Override hashCode to ensure consistency with equals
     @Override
     public int hashCode() {
-        return name != null ? name.hashCode() : 0;
+        return name != null ? name.hashCode() : 0; // Use name (or the same field as equals)
     }
 }
