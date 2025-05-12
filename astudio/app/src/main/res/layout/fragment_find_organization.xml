@@ -2,7 +2,6 @@
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
@@ -11,7 +10,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/welcomeContainer"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:padding="30dp">
 
         <TextView
@@ -19,9 +18,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
+            android:fontFamily="@font/libre_baskerville_bold"
             android:text="Thursday"
             android:textColor="@color/Vassar"
-            android:fontFamily="@font/libre_baskerville_bold"
             android:textSize="25sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
@@ -31,14 +30,14 @@
             android:id="@+id/full_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/dmsans_semibold"
             android:text="April 11, 2025"
             android:textColor="@color/DarkGrey"
-            android:fontFamily="@font/dmsans_semibold"
             android:textSize="12sp"
             android:textStyle="bold"
-            android:layout_marginTop="4dp"
-            app:layout_constraintTop_toBottomOf="@id/date"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/date" />
 
         <Button
             android:id="@+id/mainScreenButton"
@@ -58,40 +57,40 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="50dp"
             app:cardCornerRadius="20dp"
-            app:layout_constraintTop_toBottomOf="@id/full_date"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintTop_toBottomOf="@id/full_date">
 
             <SearchView
                 android:id="@+id/searchView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:iconifiedByDefault="false"
-                android:queryHint="Search event..." />
+                android:queryHint="Search event or organization..." />
         </androidx.cardview.widget.CardView>
 
         <TextView
             android:id="@+id/orgSectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:fontFamily="@font/dmsans_semibold"
             android:text="Organizations:"
-            android:textSize="20sp"
             android:textColor="@color/DarkGrey"
-            app:layout_constraintTop_toBottomOf="@id/searchCard"
+            android:textSize="20sp"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="16dp" />
+            app:layout_constraintTop_toBottomOf="@id/searchCard" />
 
         <CheckBox
             android:id="@+id/subscribedCheckBox"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Subscribed"
-            android:fontFamily="@font/dmsans_regular"
             android:layout_marginStart="8dp"
+            android:fontFamily="@font/dmsans_regular"
+            android:text="Subscribed"
+            app:layout_constraintBottom_toBottomOf="@id/orgSectionTitle"
             app:layout_constraintStart_toEndOf="@id/orgSectionTitle"
-            app:layout_constraintTop_toTopOf="@id/orgSectionTitle"
-            app:layout_constraintBottom_toBottomOf="@id/orgSectionTitle" />
+            app:layout_constraintTop_toTopOf="@id/orgSectionTitle" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/subscribedOrgsCard"
@@ -99,34 +98,38 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             app:cardCornerRadius="16dp"
-            app:layout_constraintTop_toBottomOf="@id/orgSectionTitle"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            app:layout_constraintTop_toBottomOf="@id/orgSectionTitle">
 
-            <!-- RecyclerView to display orgs with fixed height to show 5 items at once -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/AllOrgsRecView"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
-                android:padding="8dp" />
+                android:padding="8dp"
+                android:scrollbars="vertical"
+                android:scrollbarSize="10dp"
+                android:scrollbarThumbVertical="@drawable/custom_scrollbar_thumb"
+                android:scrollbarStyle="outsideOverlay"
+                android:fadeScrollbars="false" />
         </androidx.cardview.widget.CardView>
 
         <TextView
             android:id="@+id/EventsFromOrgs"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/DarkGrey"
-            android:text="Events this Week:"
+            android:layout_marginTop="16dp"
             android:fontFamily="@font/dmsans_semibold"
+            android:text="Events this Week:"
+            android:textColor="@color/DarkGrey"
             android:textSize="20sp"
-            app:layout_constraintTop_toBottomOf="@id/subscribedOrgsCard"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginTop="16dp" />
+            app:layout_constraintTop_toBottomOf="@id/subscribedOrgsCard" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/subscribedEventsCard"
             android:layout_width="0dp"
-            android:layout_height="200dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="16dp"
             app:cardCornerRadius="16dp"
@@ -137,8 +140,13 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/subscribedEventsRecyclerView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="8dp" />
+                android:layout_height="400dp"
+                android:fadeScrollbars="false"
+                android:padding="8dp"
+                android:scrollbarSize="10dp"
+                android:scrollbarStyle="outsideOverlay"
+                android:scrollbarThumbVertical="@drawable/custom_scrollbar_thumb"
+                android:scrollbars="vertical" />
         </androidx.cardview.widget.CardView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>

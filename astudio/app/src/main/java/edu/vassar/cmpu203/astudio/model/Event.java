@@ -3,10 +3,12 @@ package edu.vassar.cmpu203.astudio.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Represents an event for an organization, including title, description,
- * location, date, and time.
+ * Represents an event associated with an organization.
+ * Contains details such as title, description, location, date, and time.
  */
 public class Event implements Serializable {
 
@@ -36,102 +38,88 @@ public class Event implements Serializable {
         this.time = time;
     }
 
-    /**
-     * Gets the organization associated with this event.
-     *
-     * @return The organization.
-     */
+    // Getters and setters...
     public Organization getOrganization() {
         return organization;
     }
 
-    /**
-     * Gets the title of the event.
-     *
-     * @return The event title.
-     */
     public String getTitle() {
         return title;
     }
 
-    /**
-     * Gets the description of the event.
-     *
-     * @return The event description.
-     */
     public String getDescription() {
         return description;
     }
 
-    /**
-     * Gets the location of the event.
-     *
-     * @return The event location.
-     */
     public String getLocation() {
         return location;
     }
 
-    /**
-     * Gets the date of the event.
-     *
-     * @return The event date.
-     */
     public LocalDate getDate() {
         return date;
     }
 
-    /**
-     * Gets the time of the event.
-     *
-     * @return The event time.
-     */
     public LocalTime getTime() {
         return time;
     }
 
-    /**
-     * Sets the title of the event.
-     *
-     * @param title The new title.
-     */
     public void setTitle(String title) {
         this.title = title;
     }
 
-    /**
-     * Sets the description of the event.
-     *
-     * @param description The new description.
-     */
     public void setDescription(String description) {
         this.description = description;
     }
 
-    /**
-     * Sets the location of the event.
-     *
-     * @param location The new location.
-     */
     public void setLocation(String location) {
         this.location = location;
     }
 
-    /**
-     * Sets the date of the event.
-     *
-     * @param date The new date.
-     */
     public void setDate(LocalDate date) {
         this.date = date;
     }
 
-    /**
-     * Sets the time of the event.
-     *
-     * @param time The new time.
-     */
     public void setTime(LocalTime time) {
         this.time = time;
+    }
+
+    public String getId() {
+        return title + "_" + date.toString() + "_" + time.toString();
+    }
+
+    /**
+     * Converts the Event to a Map for Firestore.
+     *
+     * @return a map representation of the Event.
+     */
+    public Map<String, Object> toMap() {
+        Map<String, Object> data = new HashMap<>();
+        data.put("organizationName", organization.getName());  // Storing only the name of the organization
+        data.put("title", title);
+        data.put("description", description);
+        data.put("location", location);
+        data.put("date", date.toString());  // Store date as a string
+        data.put("time", time.toString());  // Store time as a string
+        return data;
+    }
+
+    /**
+     * Converts a Map into an Event object.
+     *
+     * @param map a map representation of the Event.
+     * @return the Event object.
+     */
+    public static Event fromMap(Map<String, Object> map) {
+        String orgName = (String) map.get("organizationName");  // Only the organization name is stored
+        Organization org = new Organization(orgName);  // You can modify this to fetch the full organization details
+
+        String title = (String) map.get("title");
+        String description = (String) map.get("description");
+        String location = (String) map.get("location");
+
+        LocalDate date = LocalDate.parse((String) map.get("date"));
+        LocalTime time = LocalTime.parse((String) map.get("time"));
+
+        return new Event(org, title, description, location, date, time);
     }
 }

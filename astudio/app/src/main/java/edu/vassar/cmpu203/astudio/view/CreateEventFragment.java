@@ -58,13 +58,15 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     }
 
     /**
-     * Called when it's time to create the view for this fragment.
+     * onCreateView() overrides method of the same name from superclass. It's purpose is to
+     * inflate the xml layout associated with the fragment.
      *
-     * @param inflater           The LayoutInflater object that can be used to inflate views.
-     * @param container          If non-null, this is the parent view the fragment’s UI should attach to.
-     * @param savedInstanceState If non-null, this fragment is being re-constructed.
-     * @return The root view of the fragment.
+     * @param inflater object to use to inflate the xml layout (create actual graphical widgets out of the xml declarations)
+     * @param container where the graphical widgets will be placed
+     * @param savedInstanceState any saved state information to be restored (null if none exists)
+     * @return the root of the layout that has just been inflated
      */
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -74,11 +76,14 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     }
 
     /**
-     * Called immediately after onCreateView has returned.
+     * onViewCreated() overrides method of the same name from superclass. It is called by the
+     * android platform after the layout has been inflated, and before the view transitions to the
+     * created state.
      *
-     * @param view               The fragment's root view.
-     * @param savedInstanceState If non-null, this fragment is being re-constructed.
+     * @param view the layout's root view
+     * @param savedInstanceState any saved state information to be restored (null if none exists)
      */
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -139,7 +144,7 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     }
 
     /**
-     * Handles the logic when the user submits the event creation form.
+     * Handles the information that the user submits for creating an event
      * Validates date and time, then notifies the listener with the event data.
      */
     private void handleSubmit() {
@@ -169,8 +174,8 @@ public class CreateEventFragment extends Fragment implements CreateEventUI {
     }
 
     /**
-     * Handles the logic when the user cancels event creation.
-     * Notifies the listener to revert to the previous screen.
+     * Handles when the user cancels event creation.
+     * Notifies the listener to revert to the previous screen (EventPlannerFragment)
      */
     private void handleCancel() {
         if (listener != null) {

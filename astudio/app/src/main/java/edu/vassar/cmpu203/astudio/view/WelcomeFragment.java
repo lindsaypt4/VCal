@@ -11,53 +11,44 @@ import androidx.fragment.app.Fragment;
 import edu.vassar.cmpu203.astudio.R;
 
 /**
- * Fragment representing the welcome screen with options to continue as a student
- * or as an event planner. This is the entry point of the app's user flow.
+ * Fragment for the welcome screen (first screen) of the app.
+ * User can select as a student or as an event planner.
  */
 public class WelcomeFragment extends Fragment {
 
+    /** Button for students. */
     private Button studentButton;
+
+    /** Button for event planners to proceed to passcode fragment. */
     private Button eventPlannerButton;
-    private Listener listener;
+
+    /** Listener interface for handling UI events from this fragment. */
+    private WelcomeUI listener;
 
     /**
-     * Interface for handling user interactions on the welcome screen.
-     */
-    public interface Listener {
-        /**
-         * Called when the "Student" button is selected.
-         */
-        void onStudentSelected();
-
-        /**
-         * Called when the "Event Planner" button is selected.
-         */
-        void onEventPlannerSelected();
-    }
-
-    /**
-     * Assigns a listener to receive interaction callbacks.
+     * Sets the listener that will respond to user interactions on this fragment.
      *
-     * @param listener The listener that will respond to user input.
+     * @param listener An implementation of WelcomeUI.
      */
-    public void setListener(Listener listener) {
+    public void setListener(WelcomeUI listener) {
         this.listener = listener;
     }
 
     /**
-     * Inflates the welcome screen and sets up button interactions.
+     * onCreateView() overrides method of the same name from superclass. It's purpose is to
+     * inflate the xml layout associated with the fragment.
      *
-     * @param inflater           LayoutInflater used to inflate the view.
-     * @param container          The parent view to attach to.
-     * @param savedInstanceState Previous state of the fragment, if any.
-     * @return The root view of the fragment layout.
+     * @param inflater object to use to inflate the xml layout.
+     * @param container where the graphical widgets will be placed.
+     * @param savedInstanceState any saved state information to be restored (null if none exists).
+     * @return the root of the layout that has just been inflated.
      */
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_welcome, container, false);
 
-        // Initialize buttons
         studentButton = view.findViewById(R.id.button2);
         eventPlannerButton = view.findViewById(R.id.button3);
 

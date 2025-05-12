@@ -1,76 +1,83 @@
 package edu.vassar.cmpu203.astudio.view;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 
 import edu.vassar.cmpu203.astudio.R;
 
 /**
- * Fragment that prompts the user to enter a passcode for accessing organization-specific tools.
- * Includes logic for submitting or navigating back from the screen.
+ * Fragment for entering a passcode. It includes a text input field,
+ * a submit button to submit the passcode, and a back button to return to the welcome screen.
  */
 public class PasscodeFragment extends Fragment {
 
-    private Listener listener;
+    /** Input field for the user to enter the passcode. */
+    private EditText passcodeEditText;
+
+    /** Button to submit the entered passcode. */
+    private Button submitButton;
+
+    /** Button to navigate back to the welcome screen. */
+    private Button backButton;
+
+    /** Listener interface for handling UI events from this fragment. */
+    private PasscodeUI listener;
 
     /**
-     * Listener interface for handling user actions in the PasscodeFragment.
-     */
-    public interface Listener {
-        /**
-         * Called when the user taps the back button.
-         */
-        void onBackSelected();
-
-        /**
-         * Called when the user submits a passcode.
-         *
-         * @param passcode The passcode entered by the user.
-         */
-        void onPasscodeSubmitted(String passcode);
-    }
-
-    /**
-     * Sets the listener that responds to user interactions.
+     * Sets the listener to handle events from this fragment.
      *
-     * @param listener The listener to be notified of actions.
+     * @param listener An implementation of {@link PasscodeUI}.
      */
-    public void setListener(Listener listener) {
+    public void setListener(PasscodeUI listener) {
         this.listener = listener;
     }
 
+
     /**
-     * Inflates the view and sets up button click behavior.
+     * onCreateView() overrides method of the same name from superclass. It's purpose is to
+     * inflate the xml layout associated with the fragment.
      *
-     * @param inflater           The LayoutInflater used to inflate the view.
-     * @param container          The parent view to attach to.
-     * @param savedInstanceState The previous state, if available.
-     * @return The root view of the inflated layout.
+     * @param inflater object to use to inflate the xml layout
+     * @param container where the graphical widgets will be placed
+     * @param savedInstanceState any saved state information to be restored (null if none exists)
+     * @return the root of the layout that has just been inflated
      */
+
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_passcode, container, false);
 
-        Button backButton = view.findViewById(R.id.backButton);
-        Button submitButton = view.findViewById(R.id.submitButton);
-        EditText passcodeInput = view.findViewById(R.id.passcodeInput);
+        passcodeEditText = view.findViewById(R.id.passcodeInput);
+        submitButton = view.findViewById(R.id.submitButton);
+        backButton = view.findViewById(R.id.backButton);
 
-        // Navigate back when the back button is pressed
-        backButton.setOnClickListener(v -> {
-            if (listener != null) listener.onBackSelected();
+        // Handle submit button click
+        submitButton.setOnClickListener(v -> {
+            String passcode = passcodeEditText.getText().toString().trim();
+
+            if (TextUtils.isEmpty(passcode)) {
+                Toast.makeText(getContext(), "Please enter a passcode.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (listener != null) {
+                listener.onPasscodeSubmitted(passcode);
+            }
         });
 
-        // Submit passcode when the submit button is pressed
-        submitButton.setOnClickListener(v -> {
-            String passcode = passcodeInput.getText().toString();
-            if (listener != null) listener.onPasscodeSubmitted(passcode);
+        // Handle back button click
+        backButton.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onReturnToWelcomeFragment();
+            }
         });
 
         return view;

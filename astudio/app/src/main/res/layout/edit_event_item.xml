@@ -16,7 +16,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Top Row: Org Name + Date/Time + Edit Icon -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,7 +33,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/dmsans_semibold"
-                    android:text="VC++"
+                    android:text="Organization"
                     android:layout_marginEnd="16dp"
                     android:textColor="@color/Beige"
                     android:textSize="14sp" />
@@ -44,7 +43,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/dmsans_regular"
-                    android:text="May 1"
+                    android:text="Date"
                     android:textColor="@color/Beige"
                     android:textSize="14sp" />
 
@@ -64,7 +63,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/dmsans_regular"
-                    android:text="9:30 PM"
+                    android:text="Time"
                     android:textColor="@color/Beige"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -74,18 +73,17 @@
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/pencil"
-            android:contentDescription="Edit Icon"
-            android:layout_marginStart="8dp" />
+                android:contentDescription="Edit Icon"
+                android:layout_marginStart="8dp" />
         </LinearLayout>
 
-        <!-- Event Title (Large) -->
         <TextView
             android:id="@+id/eventTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:fontFamily="@font/dmsans_semibold"
-            android:text="Java Workshop"
+            android:text="Event Title"
             android:textColor="@color/Beige"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -94,14 +92,13 @@
             android:scrollHorizontally="false"
             android:breakStrategy="simple" />
 
-        <!--Event Location under the Title -->
         <TextView
             android:id="@+id/eventLocation"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:fontFamily="@font/dmsans_regular"
-            android:text="Sanders Physics"
+            android:text="Location"
             android:textColor="@color/Beige"
             android:textSize="16sp" />
 
