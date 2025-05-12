@@ -21,23 +21,31 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="start">
+            android:gravity="center_vertical"
+            android:weightSum="1">
 
-            <LinearLayout
-                android:layout_width="wrap_content"
+            <!-- Org Name -->
+            <TextView
+                android:id="@+id/eventOrgName"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_weight="0.6"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:fontFamily="@font/dmsans_semibold"
+                android:text="VC++"
+                android:textColor="@color/Beige"
+                android:textSize="14sp"
+                android:layout_marginEnd="8dp" />
 
-                <TextView
-                    android:id="@+id/eventOrgName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/dmsans_semibold"
-                    android:text="VC++"
-                    android:layout_marginEnd="16dp"
-                    android:textColor="@color/Beige"
-                    android:textSize="14sp" />
-
+            <!-- Date and Time -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.4"
+                android:orientation="horizontal"
+                android:gravity="end"
+                android:layout_gravity="center_vertical">
 
                 <TextView
                     android:id="@+id/eventDate"
@@ -82,7 +90,7 @@
             android:textSize="24sp"
             android:textStyle="bold" />
 
-        <!--Event Location under the Title -->
+        <!-- Event Location -->
         <TextView
             android:id="@+id/eventLocation"
             android:layout_width="wrap_content"
