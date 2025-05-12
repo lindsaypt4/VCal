@@ -17,21 +17,12 @@ import edu.vassar.cmpu203.astudio.model.Organization;
  * Fragment that displays the name, description, and subscription status of a selected organization.
  * Allows users to subscribe or unsubscribe and return to the organization list.
  */
+
 public class OrganizationDescriptionFragment extends Fragment {
 
     private FragmentOrgDescriptionBinding binding;
-    private Listener listener;
+    private OrganizationDescriptionUI listener;
     private Organization organization;
-
-    /**
-     * Listener interface for communicating back to the controller activity.
-     */
-    public interface Listener {
-        /**
-         * Called when the user navigates back to the FindOrganizationFragment.
-         */
-        void onReturnToFindOrganization();
-    }
 
     /**
      * Creates a new instance of this fragment with organization details as arguments.
@@ -40,6 +31,7 @@ public class OrganizationDescriptionFragment extends Fragment {
      * @param organizationDescription The description of the organization.
      * @return A configured instance of OrganizationDescriptionFragment.
      */
+
     public static OrganizationDescriptionFragment newInstance(String organizationName, String organizationDescription) {
         OrganizationDescriptionFragment fragment = new OrganizationDescriptionFragment();
         Bundle args = new Bundle();
@@ -54,7 +46,8 @@ public class OrganizationDescriptionFragment extends Fragment {
      *
      * @param listener The listener to be notified of events.
      */
-    public void setListener(Listener listener) {
+
+    public void setListener(OrganizationDescriptionUI listener) {
         this.listener = listener;
     }
 
@@ -66,9 +59,9 @@ public class OrganizationDescriptionFragment extends Fragment {
      * @param savedInstanceState Previously saved state.
      * @return The root view of the inflated layout.
      */
+
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentOrgDescriptionBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -79,6 +72,7 @@ public class OrganizationDescriptionFragment extends Fragment {
      * @param view               The root view.
      * @param savedInstanceState Previously saved state.
      */
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -97,25 +91,22 @@ public class OrganizationDescriptionFragment extends Fragment {
             // Update subscription state when user toggles the switch
             binding.switch1.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 organization.setSubscribed(isChecked);
-                if (isChecked) {
-                    OrgDatabase.addSubscribedOrg(organization);
-                } else {
-                    OrgDatabase.removeSubscribedOrg(organization);
+                if (listener != null) {
+                    listener.onToggleSubscription(organization, isChecked);
                 }
             });
         }
 
-        // Back button to return to the organization list
         binding.backButton.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onReturnToFindOrganization();
             }
         });
     }
-
     /**
-     * Cleans up binding to avoid memory leaks.
+     * Cleans up binding
      */
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();

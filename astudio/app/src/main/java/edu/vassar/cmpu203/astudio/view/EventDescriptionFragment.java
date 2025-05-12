@@ -9,31 +9,28 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import java.time.format.DateTimeFormatter;
+
 import edu.vassar.cmpu203.astudio.databinding.FragmentEventDescriptionBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
 
 /**
- * A Fragment that displays detailed information about a selected event,
- * including title, date, time, location, description, and organization name.
+ * Fragment for displaying the description of an event.
+ * Shows event details: title, organization, location, date, time, and description.
  */
 public class EventDescriptionFragment extends Fragment {
 
+    /** View binding for the fragment layout. */
     private FragmentEventDescriptionBinding binding;
-    private Listener listener;
+
+    /** Listener interface for handling UI actions from this fragment. */
+    private EventDescriptionUI listener;
+
+    /** The event whose details are displayed. */
     private Event event;
 
     /**
-     * Interface for communication with the hosting controller (e.g., ControllerActivity).
-     */
-    public interface Listener {
-        /**
-         * Called when the user taps the back button to return to the organization list.
-         */
-        void onReturnToFindOrganization();
-    }
-
-    /**
-     * Factory method to create a new instance of EventDescriptionFragment with the given event.
+     * Creates a new instance of the fragment with the given event passed as an argument.
      *
      * @param event The event to display.
      * @return A new instance of EventDescriptionFragment.
@@ -47,22 +44,24 @@ public class EventDescriptionFragment extends Fragment {
     }
 
     /**
-     * Sets the listener that handles user actions from this fragment.
+     * Sets the listener for UI interaction callbacks.
      *
-     * @param listener The listener to notify.
+     * @param listener The listener that implements EventDescriptionUI.
      */
-    public void setListener(Listener listener) {
+    public void setListener(EventDescriptionUI listener) {
         this.listener = listener;
     }
 
     /**
-     * Inflates the layout for this fragment.
+     * onCreateView() overrides method of the same name from superclass. It's purpose is to
+     * inflate the xml layout associated with the fragment.
      *
-     * @param inflater           The LayoutInflater object to inflate views.
-     * @param container          The parent view that this fragment's UI should attach to.
-     * @param savedInstanceState If non-null, fragment is being re-constructed.
-     * @return The root view for the fragment's UI.
+     * @param inflater object to use to inflate the xml layout (create actual graphical widgets out of the xml declarations)
+     * @param container where the graphical widgets will be placed
+     * @param savedInstanceState any saved state information to be restored (null if none exists)
+     * @return the root of the layout that has just been inflated
      */
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -70,12 +69,16 @@ public class EventDescriptionFragment extends Fragment {
         return binding.getRoot();
     }
 
+
     /**
-     * Called after the view has been created. Initializes UI components with event data.
+     * onViewCreated() overrides method of the same name from superclass. It is called by the
+     * android platform after the layout has been inflated, and before the view transitions to the
+     * created state.
      *
-     * @param view               The root view.
-     * @param savedInstanceState The saved state, if any.
+     * @param view the layout's root view
+     * @param savedInstanceState any saved state information to be restored (null if none exists)
      */
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -88,8 +91,8 @@ public class EventDescriptionFragment extends Fragment {
             binding.eventTitle.setText(event.getTitle());
             binding.organizationName.setText(event.getOrganization().getName());
             binding.location.setText(event.getLocation());
-            binding.date.setText(event.getDate().format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMMM d")));
-            binding.time.setText(event.getTime().format(java.time.format.DateTimeFormatter.ofPattern("h:mm a")));
+            binding.date.setText(event.getDate().format(DateTimeFormatter.ofPattern("EEEE, MMMM d")));
+            binding.time.setText(event.getTime().format(DateTimeFormatter.ofPattern("h:mm a")));
             binding.description.setText(event.getDescription());
         }
 
@@ -101,7 +104,7 @@ public class EventDescriptionFragment extends Fragment {
     }
 
     /**
-     * Called when the view is destroyed. Cleans up the binding to prevent memory leaks.
+     * Cleans up the binding when the view is destroyed.
      */
     @Override
     public void onDestroyView() {

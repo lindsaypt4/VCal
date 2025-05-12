@@ -5,20 +5,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.SearchView;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Locale;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
-import java.util.Set;
+import java.util.Locale;
 
 import edu.vassar.cmpu203.astudio.databinding.FragmentFindOrganizationBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
@@ -26,173 +24,132 @@ import edu.vassar.cmpu203.astudio.model.OrgDatabase;
 import edu.vassar.cmpu203.astudio.model.Organization;
 
 /**
- * A fragment that allows users to browse organizations and events.
- * Users can filter by subscriptions, search for events, and navigate to details.
+ * Fragment for browsing and searching organizations and events.
+ * Allows filtering between subscribed and non subscribed organizations,
+ * and supports searching by event title or organization name.
  */
 public class FindOrganizationFragment extends Fragment implements FindOrganizationUI {
 
     private FragmentFindOrganizationBinding binding;
     private FindOrganizationUI.Listener listener;
 
+    /** Adapter for displaying organizations in the RecyclerView. */
+    private final OrganizationAdapter organizationAdapter = new OrganizationAdapter(org -> {
+        if (listener != null) listener.onOrganizationSelected(org.getName(), org.getOrgDescription());
+    });
+
+    /** Adapter for displaying events in the RecyclerView. */
+    private final EventAdapter eventAdapter = new EventAdapter(event -> {
+        if (listener != null) listener.onEventSelected(event.getTitle());
+    });
+
     /**
-     * Sets the listener for this fragment to communicate with the controller.
+     * Sets the listener to handle UI interactions.
      *
-     * @param listener The listener to be notified of user actions.
+     * @param listener The listener to handle callbacks.
      */
     public void setListener(FindOrganizationUI.Listener listener) {
         this.listener = listener;
     }
 
-    // Adapter for displaying organizations
-    private final OrganizationAdapter organizationAdapter = new OrganizationAdapter(new OrganizationAdapter.Listener() {
-        @Override
-        public void onOrganizationClicked(Organization organization) {
-            if (listener != null) {
-                listener.onOrganizationSelected(organization.getName(), organization.getOrgDescription());
-            }
-        }
-    });
-
-    // Adapter for displaying events
-    private final EventAdapter eventAdapter = new EventAdapter(event -> {
-        if (listener != null) {
-            listener.onEventSelected(event.getTitle());
-        }
-    });
-
-    /**
-     * Inflates the layout for the fragment.
-     *
-     * @param inflater           The layout inflater.
-     * @param container          The container for the fragment's UI.
-     * @param savedInstanceState Saved state from a previous instance.
-     * @return The root view for this fragment.
-     */
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        this.binding = FragmentFindOrganizationBinding.inflate(inflater, container, false);
-        return this.binding.getRoot();
+        binding = FragmentFindOrganizationBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
-    /**
-     * Called after the view is created. Initializes UI components and data.
-     *
-     * @param view               The root view.
-     * @param savedInstanceState The saved state.
-     */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        setupDateLabels();
+        OrgDatabase.loadDatabase(getContext());
+        setupRecyclerViews();
+        setupListeners();
+        updateViews();
+    }
 
-        // Display current date in formatted style
-        SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE", Locale.getDefault());
-        SimpleDateFormat fullDateFormat = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault());
-        binding.date.setText(dateFormat.format(new Date()));
-        binding.fullDate.setText(fullDateFormat.format(new Date()));
+    /** Displays the current day and full date in the UI. */
+    private void setupDateLabels() {
+        binding.date.setText(new SimpleDateFormat("EEEE", Locale.getDefault()).format(new Date()));
+        binding.fullDate.setText(new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault()).format(new Date()));
+    }
 
-        OrgDatabase.loadDatabase(getContext()); // Load orgs from CSV or cache
+    /** Initializes the RecyclerViews for organizations and events. */
+    private void setupRecyclerViews() {
+        binding.AllOrgsRecView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.AllOrgsRecView.setAdapter(organizationAdapter);
+        binding.subscribedEventsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.subscribedEventsRecyclerView.setAdapter(eventAdapter);
+    }
 
-        // Set up organization RecyclerView
-        this.binding.AllOrgsRecView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
-        this.binding.AllOrgsRecView.setAdapter(this.organizationAdapter);
-
-        // Set up event RecyclerView
-        this.binding.subscribedEventsRecyclerView.setLayoutManager(new LinearLayoutManager(this.requireContext()));
-        this.binding.subscribedEventsRecyclerView.setAdapter(this.eventAdapter);
-
-        // Load all orgs and events by default
-        updateOrganizationList(false);
-        updateEventsList(false);
-
-        // Handle checkbox toggling between all orgs and subscribed only
+    /** Sets up UI listeners for interactions like checkbox toggling and search. */
+    private void setupListeners() {
         binding.subscribedCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            updateOrganizationList(isChecked);
-            updateEventsList(isChecked);
-            binding.searchView.setQuery("", false);  // Reset search
+            updateViews();
+            binding.searchView.setQuery("", false);
         });
 
-        // Return to main screen
         binding.mainScreenButton.setOnClickListener(v -> {
-            if (listener != null) listener.onMainScreenSelected();
+            if (listener != null) listener.onReturnToWelcomeFragment();
         });
 
-        // Search for events by title
-        this.binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+        binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                filterEvents(query);
+                filterEventsAndOrgs(query);
                 return true;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                filterEvents(newText);
-                return true;
+                if (newText.trim().isEmpty()) updateViews();
+                return false;
             }
         });
     }
 
-    /**
-     * Updates the list of organizations displayed based on subscription filter.
-     *
-     * @param showSubscribedOnly True to show only subscribed orgs, false to show all.
-     */
-    private void updateOrganizationList(boolean showSubscribedOnly) {
-        List<Organization> organizations = showSubscribedOnly
-                ? OrgDatabase.getSubscribedOrgs()
-                : OrgDatabase.getAllOrganizations();
+    /** Updates the RecyclerViews with either all or subscribed organizations and events, depending on the checkbox state. */
+    private void updateViews() {
+        boolean subscribedOnly = binding.subscribedCheckBox.isChecked();
+        List<Organization> organizations = subscribedOnly ? OrgDatabase.getSubscribedOrgs() : OrgDatabase.getAllOrganizations();
+        List<Event> events = subscribedOnly ? OrgDatabase.getSubscribedEvents() : OrgDatabase.getAllEvents();
         organizationAdapter.setOrganizations(organizations);
-    }
-
-    /**
-     * Updates the list of events displayed based on subscription filter.
-     *
-     * @param showSubscribedOnly True to show only events from subscribed orgs.
-     */
-    private void updateEventsList(boolean showSubscribedOnly) {
-        List<Event> events = showSubscribedOnly
-                ? getEventsForSubscribedOrgs()
-                : OrgDatabase.getAllEvents();
         eventAdapter.setEvents(events);
     }
 
     /**
-     * Retrieves all events from subscribed organizations.
+     * Filters the list of events and organizations by the given search query.
      *
-     * @return A deduplicated list of events for subscribed orgs.
+     * @param query The search text entered by the user.
      */
-    private List<Event> getEventsForSubscribedOrgs() {
-        List<Event> filteredEvents = new ArrayList<>();
-        for (Organization org : OrgDatabase.getSubscribedOrgs()) {
-            filteredEvents.addAll(org.getEvents());
-        }
-        return new ArrayList<>(new HashSet<>(filteredEvents)); // Deduplicate
-    }
+    private void filterEventsAndOrgs(String query) {
+        String normalizedQuery = (query != null) ? query.toLowerCase().trim().replaceAll("\\s+", " ") : "";
 
-    /**
-     * Filters displayed events by matching the query with event titles.
-     *
-     * @param query The text input to filter event titles.
-     */
-    private void filterEvents(String query) {
-        boolean showSubscribedOnly = binding.subscribedCheckBox.isChecked();
-        List<Event> allEvents = showSubscribedOnly
-                ? getEventsForSubscribedOrgs()
+        List<Event> baseEvents = binding.subscribedCheckBox.isChecked()
+                ? OrgDatabase.getSubscribedEvents()
                 : OrgDatabase.getAllEvents();
 
-        if (query == null || query.trim().isEmpty()) {
-            eventAdapter.setEvents(allEvents);
-            return;
+        List<Organization> baseOrgs = binding.subscribedCheckBox.isChecked()
+                ? OrgDatabase.getSubscribedOrgs()
+                : OrgDatabase.getAllOrganizations();
+
+        List<Event> filteredEvents = new ArrayList<>();
+        for (Event event : baseEvents) {
+            String title = event.getTitle() != null ? event.getTitle().toLowerCase().trim().replaceAll("\\s+", " ") : "";
+            if (title.contains(normalizedQuery)) filteredEvents.add(event);
         }
 
-        String lowerQuery = query.toLowerCase();
-        List<Event> filtered = new ArrayList<>();
-        for (Event event : allEvents) {
-            if (event.getTitle() != null && event.getTitle().toLowerCase().contains(lowerQuery)) {
-                filtered.add(event);
-            }
+        List<Organization> filteredOrgs = new ArrayList<>();
+        for (Organization org : baseOrgs) {
+            String name = org.getName() != null ? org.getName().toLowerCase().trim().replaceAll("\\s+", " ") : "";
+            if (name.contains(normalizedQuery)) filteredOrgs.add(org);
         }
 
-        eventAdapter.setEvents(filtered);
+        eventAdapter.setEvents(filteredEvents);
+        organizationAdapter.setOrganizations(filteredOrgs);
+
+        if (normalizedQuery.length() > 0 && filteredEvents.isEmpty() && filteredOrgs.isEmpty()) {
+            Toast.makeText(getContext(), "No events or organizations found.", Toast.LENGTH_SHORT).show();
+        }
     }
 }

@@ -3,27 +3,28 @@ package edu.vassar.cmpu203.astudio.view;
 import edu.vassar.cmpu203.astudio.model.Event;
 
 /**
- * Interface for handling user actions from the EventPlannerFragment.
- * Implemented by the controller to respond to UI interactions.
+ * Interface for handling user interactions from the EventPlannerFragment.
  */
+
 public interface EventPlannerUI {
 
     /**
-     * Called when the user selects the option to create a new event.
+     * Implemented when user selects the option to create a new event.
      *
      * @param orgName The name of the organization creating the event.
+     * @param orgPin  A unique identifier (e.g., pin) associated with the organization.
      */
-    void onCreateEventSelected(String orgName);
+    void onCreateEventSelected(String orgName, int orgPin);
 
     /**
-     * Called when the user chooses to return to the main welcome screen.
+     * Implemented when the user chooses to return to the WelcomeFragment.
      */
-    void onMainScreenSelected();
+    void onReturnToWelcomeFragment();
 
     /**
-     * Called when the user selects an event to edit.
+     * Implemented when the user clicks on an event to edit.
      *
-     * @param event The event the user wants to edit.
+     * @param event The event selected by the user for editing.
      */
     void onEditEventSelected(Event event);
 }

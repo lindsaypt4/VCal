@@ -9,6 +9,7 @@ import java.util.Map;
  * Represents a student organization with a name, description, PIN,
  * list of events, and subscription status.
  */
+
 public class Organization implements Serializable {
 
     private String name;
@@ -22,6 +23,7 @@ public class Organization implements Serializable {
      *
      * @param name The name of the organization.
      */
+
     public Organization(String name) {
         this.name = name;
         this.isSubscribed = false;
@@ -50,6 +52,7 @@ public class Organization implements Serializable {
      *
      * @param orgDescription The new description.
      */
+
     public void setOrgDescription(String orgDescription) {
         this.orgDescription = orgDescription;
     }
@@ -59,6 +62,7 @@ public class Organization implements Serializable {
      *
      * @return The PIN number.
      */
+
     public Integer getPin() {
         return pin;
     }
@@ -68,6 +72,7 @@ public class Organization implements Serializable {
      *
      * @param pin The new PIN.
      */
+
     public void setPin(Integer pin) {
         this.pin = pin;
     }
@@ -86,12 +91,13 @@ public class Organization implements Serializable {
      *
      * @param isSubscribed true to subscribe, false to unsubscribe.
      */
+
     public void setSubscribed(boolean isSubscribed) {
         this.isSubscribed = isSubscribed;
     }
 
     /**
-     * Adds an event to the organization.
+     * Adds an event to the organization based on event title
      *
      * @param event The event to add.
      */
@@ -113,6 +119,7 @@ public class Organization implements Serializable {
      *
      * @param event The event to remove.
      */
+
     public void removeEvent(Event event) {
         events.remove(event.getTitle(), event);
     }
@@ -123,6 +130,7 @@ public class Organization implements Serializable {
      * @param obj The object to compare.
      * @return true if the organizations have the same name, false otherwise.
      */
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

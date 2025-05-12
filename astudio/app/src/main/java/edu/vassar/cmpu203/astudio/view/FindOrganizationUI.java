@@ -1,33 +1,31 @@
 package edu.vassar.cmpu203.astudio.view;
 
 /**
- * Interface defining the contract between the FindOrganizationFragment and the controller (e.g., ControllerActivity).
- * Allows the fragment to notify the controller when the user interacts with organizations or events.
+ * UI interface for the interactions on FindOrganizationFragment.
  */
 public interface FindOrganizationUI {
 
     /**
-     * Listener for handling user actions in the FindOrganizationFragment.
+     * Listener interface for handling UI events triggered from FindOrganizationFragment.
      */
     interface Listener {
-
         /**
-         * Called when the user chooses to return to the main welcome screen.
+         * Called when the user chooses to return to the welcome screen.
          */
-        void onMainScreenSelected();
+        void onReturnToWelcomeFragment();
 
         /**
-         * Called when the user selects an organization to view more details.
+         * Called when the user selects an organization from the list.
          *
-         * @param organizationName        The name of the selected organization.
-         * @param organizationDescription The description of the selected organization.
+         * @param organizationName        the name of the selected organization
+         * @param organizationDescription the description of the selected organization
          */
         void onOrganizationSelected(String organizationName, String organizationDescription);
 
         /**
-         * Called when the user selects an event to view more information about.
+         * Called when the user selects an event from the list.
          *
-         * @param eventTitle The title of the selected event.
+         * @param eventTitle the title of the selected event
          */
         void onEventSelected(String eventTitle);
     }

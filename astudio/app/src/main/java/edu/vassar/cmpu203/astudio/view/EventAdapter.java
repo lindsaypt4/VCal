@@ -6,19 +6,18 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import edu.vassar.cmpu203.astudio.databinding.EventItemBinding;
 import edu.vassar.cmpu203.astudio.model.Event;
-import edu.vassar.cmpu203.astudio.model.OrgDatabase;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedList;
 import java.util.List;
 
 /**
  * RecyclerView Adapter for displaying a list of events.
- * Supports dynamic updates and click interaction.
+ * Supports updates and click interaction.
  */
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
 
     /**
-     * Interface for handling click events on an event item.
+     * Interface for handling events that are clicked on by user
      */
     public interface OnEventClickListener {
         /**
@@ -87,13 +86,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             this.eventList.addAll(events);
             notifyDataSetChanged();
         }
-    }
-
-    /**
-     * Updates the list of events from the OrgDatabase.
-     */
-    public void updateEventsList() {
-        setEvents(OrgDatabase.getAllEvents());
     }
 
     /**

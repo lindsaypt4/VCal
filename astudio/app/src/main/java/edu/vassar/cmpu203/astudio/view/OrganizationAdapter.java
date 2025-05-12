@@ -14,6 +14,7 @@ import java.util.List;
 import edu.vassar.cmpu203.astudio.R;
 import edu.vassar.cmpu203.astudio.model.Organization;
 
+
 /**
  * RecyclerView Adapter for displaying a list of organizations.
  * Handles binding organization data to view items and user interactions.
@@ -23,10 +24,13 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
     private List<Organization> organizationList = new LinkedList<>();
     private final Listener listener;
 
+
     /**
      * Listener interface for handling click events on organization items.
      */
+
     public interface Listener {
+
         /**
          * Called when an organization item is clicked.
          *
@@ -44,6 +48,7 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
         this.listener = listener;
     }
 
+
     /**
      * Inflates the item layout and creates a new ViewHolder for an organization.
      *
@@ -51,6 +56,7 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
      * @param viewType The type of the new view.
      * @return A new OrganizationViewHolder.
      */
+
     @NonNull
     @Override
     public OrganizationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -59,12 +65,14 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
         return new OrganizationViewHolder(view);
     }
 
+
     /**
      * Binds data from the organization at the given position to the ViewHolder.
      *
      * @param holder   The ViewHolder to bind data to.
      * @param position The position of the item in the dataset.
      */
+
     @Override
     public void onBindViewHolder(@NonNull OrganizationViewHolder holder, int position) {
         final Organization org = organizationList.get(position);
@@ -76,12 +84,12 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
             }
         });
     }
-
     /**
      * Returns the total number of items in the data set.
      *
      * @return The number of organizations in the list.
      */
+
     @Override
     public int getItemCount() {
         return organizationList != null ? organizationList.size() : 0;
@@ -96,7 +104,6 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
         this.organizationList = organizations;
         notifyDataSetChanged();
     }
-
     /**
      * ViewHolder class that holds the TextView for the organization name.
      */
@@ -110,7 +117,7 @@ public class OrganizationAdapter extends RecyclerView.Adapter<OrganizationAdapte
          */
         public OrganizationViewHolder(@NonNull View itemView) {
             super(itemView);
-            orgName = itemView.findViewById(R.id.org_name); // org_name should be defined in organization_item.xml
+            orgName = itemView.findViewById(R.id.org_name);  // Assuming org_name is in organization_item.xml
         }
     }
 }

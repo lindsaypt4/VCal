@@ -10,15 +10,15 @@ import java.io.InputStreamReader;
 import com.opencsv.CSVReader;
 
 /**
- * A utility class for importing organizations from a CSV file
- * into the {@link OrgDatabase}.
+ * Class for importing organizations from a CSV file
+ * into the OrgDatabase
  */
 public class OrgCSVImporter {
 
     /**
      * Imports organization data from a CSV file located in the app's raw resources.
      * Each row in the CSV is expected to contain three columns:
-     * organization name, description, and pin (as an integer).
+     * organization name, description, and pin (integer).
      * The first line is treated as a header and skipped.
      *
      * @param context The application context used to access resources.
@@ -40,7 +40,7 @@ public class OrgCSVImporter {
             }
 
             if (isFirstLine) {
-                isFirstLine = false; // Skip the header line
+                isFirstLine = false;
                 continue;
             }
 

@@ -4,8 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
- * Interface representing the UI component responsible for creating a new event.
- * It defines a nested listener interface for handling user actions from the event creation screen.
+ * A listener interface for handling user actions (add details, submit, or cancel event) from the CreateEventFragment
  */
 public interface CreateEventUI {
 
@@ -15,7 +14,7 @@ public interface CreateEventUI {
     interface Listener {
 
         /**
-         * Called when the user submits the event creation form with all required details.
+         * Called when the user inputs the event details for creating an event
          *
          * @param orgName     The name of the organization creating the event.
          * @param orgPin      The PIN associated with the organization.
