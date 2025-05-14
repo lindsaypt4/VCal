@@ -26,27 +26,34 @@ __Student__: Want to view the event with the latest updates made by the organiza
 
 ```plantuml
 @startuml
-
 skin rose
+title Edit Event (Casual Level)
 
-title Edit event (casual level)
+|#lightblue|Event Planner|
+|#palegreen|App|
 
+|Event Planner|
 start
+:Click on event;
 
-#pink: click on chosen event;
-
-#palegreen: open event details;
+:Open event details;
 
 split
-#pink: make edits;
-#palegreen: update event in system;
+|Event Planner|
+:Edit event information;
+
+|App|
+:Update event in system;
 split again
-#pink: click delete;
-#palegreen: remove event from database;
+|Event Planner|
+:Click delete;
+
+|App|
+:Remove event from database;
 endsplit
-#palegreen: close event;
 
-
+|App|
+:Close event;
 
 stop
 @enduml
