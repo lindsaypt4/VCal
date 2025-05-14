@@ -1,27 +1,26 @@
 # Find Organizations
 
-## 1. Primary actor and goals
+## 1. Primary Actor and Goals
 
-__Student__: wants to filter events displayed on calendar based on their interests; wants calendar view to be organized and clear
+**Student**:  
+Wants to explore and discover relevant student organizations, subscribe to organizations of interest, and view associated events in a clean, filtered interface.
 
-## 2. Other stakeholders and their goals
+## 2. Other Stakeholders and Their Goals
 
-* __Event Planner__: wants to ensure events are easily discoverable
-* __VSA__: wants to ensure all events are appropriate & well organized
+- **Event Planner**: Wants to ensure their organization's events are discoverable through the organization's profile.
+- **VSA (Vassar Student Association)**: Wants to ensure the interface promotes equitable access to campus organizations and events.
 
+## 3. Preconditions
 
-## 2. Preconditions
-
-* Must be logged in with a valid VCal account
-* Events have been added and categorized by event planners
+- The user has entered the app in student mode.
+- The organization and event data has been uploaded by event planners or pre-populated from the database.
 
 ## 4. Postconditions
 
-* Filtered calendar will be displayed
-* Student may choose to RSVP or save an event
+- A list of filtered organizations is displayed.
+- Students may view an organization’s description, subscribe to the organization, and filter events related to their subscriptions.
 
-## 4. Workflow
-Casual level workflow for finding an organization's event calendar
+## 5. Workflow (Casual Level)
 
 ```plantuml
 @startuml
@@ -30,38 +29,40 @@ skin rose
 
 title Find Organizations (Casual Level)
 
-'define the lanes
-|#application|Student|
-|#technology|App|
+|#lightblue|Student|
+|#palegreen|App|
 
-|App|
 start
-:Display list of organizations;
-
-|Student|
-while (viewing calendar?) is (yes)
-
-
-:Search organization;
 |App|
-:Display filtered list of organizations;
-
-
+:Display full list of organizations;
 
 |Student|
+:Enter search query (e.g., name, keyword);
+|App|
+:Display filtered organization list;
 
-: selects organization;
+|Student|
+:Click on organization;
 
 |App|
-: view organization details;
-
+:Display organization profile and description;
 
 |Student|
-endwhile (no)
+:Click "Subscribe";
+
+|App|
+:Add organization to subscribed list;
+
+|Student|
+:Toggle "Subscribed Only" view;
+
+|App|
+:Display only subscribed organizations and related events;
 
 stop
 
 @enduml
+
 ```
 
 ## 6. Sequence Diagram
@@ -76,20 +77,39 @@ participant "UI" as ui
 participant ": Controller" as controller
 participant ": Org Database" as org_db
 
-
+== Initial Load ==
 
 controller -> org_db: getAllOrganizations()
 org_db --> controller: List<Organization>
 controller -> ui: displayOrganizations(List<Organization>)
-ui --> student: show list of all organizations
+ui --> student: Show list of all organizations
 
-' Searching for an organization
+== Search ==
+
 student -> ui: enter organization name
 ui -> controller: onSearchOrganization(String name)
 controller -> org_db: searchOrganization(String name)
 org_db --> controller: List<Organization>
 controller -> ui: displayOrganizations(List<Organization>)
-ui --> student: show filtered organization list
+ui --> student: Show filtered list
+
+== Subscription ==
+
+student -> ui: Click "Subscribe"
+ui -> controller: subscribeToOrganization(org)
+controller -> org_db: addToStudentSubscriptions(org)
+controller --> ui: updateUIWithSubscription(org)
+ui --> student: Display confirmation
+
+== Toggle Subscribed ==
+
+student -> ui: Toggle "Subscribed Only"
+ui -> controller: getSubscribedOrganizations()
+controller -> org_db: fetchSubscribedOrgsForUser()
+org_db --> controller: List<Organization>
+controller -> ui: displayOrganizations(List<Organization>)
+ui --> student: Show subscribed orgs and events
 
 @enduml
+
 ```

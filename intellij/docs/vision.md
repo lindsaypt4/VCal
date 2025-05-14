@@ -58,6 +58,7 @@ eventPlanner --> startEventPlannerSession
 startStudentSession -|> findEvents: <<extends>>
 startStudentSession -|> rsvpEvent : <<extends>>
 startStudentSession -|> viewEventDetails : <<extends>>
+findEvents -|> startEventPlannerSession : <<extends>>
 
 trackEventEngagement --> viewEventDetails : <<extends>>
 editEvent --> viewEventDetails : <<extends>>

@@ -24,7 +24,7 @@ Casual level workflow for viewing an event's details
 
 skin rose
 
-title Interact with Event (Casual Level)
+title View Event Details (Casual Level)
 
 'define the lanes
 '|#application|Student|
@@ -36,7 +36,6 @@ title Interact with Event (Casual Level)
 #pink:display event details;
 
 ''|Student|
-#palegreen:RSVP to event;
 endwhile(no)
 
 stop

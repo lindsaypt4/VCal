@@ -83,8 +83,8 @@ package "model" {
       - title : String
       - location : String
       - description : String
-      - date : String
-      - time : String
+      - date : LocalDate
+      - time : LocalTime 
       --
       + Event()
       + getOrganization()
@@ -93,26 +93,65 @@ package "model" {
       + getDescription()
       + getDate()
       + getTime()
+      + setTitle(String title)
+      + setDescription(String description)
+      +setLocation(String location)
+      +setDate(LocalDate date)
+      +setTime(LocalTime time) 
+      +getId()
+      - toMap()
+      - fromMap()
     }
 
     class Organization {
       - name : String
       - events : HashMap<String, Event>
+      - orgDescription : String 
+      - pin : Integer
+      - isSubscribed : bool 
       --
       + Organization()
+      + getOrgDescription()
+      +setOrgDescription(String orgDescription)
+      +setPin(Integer, pin)
+      +isSubscribed()
+      +setSubscribed(boolean isSubscribed)
+      +addEvent(Event event)
+      +removeEvent(Event event)
+      +equals(Object obj) 
+      +hashCode()
       + getName()
       + addEvent()
       + getEvents()
     }
+    
+    class OrgCSVImporter {
+      --
+      + importFromCSV
+    }
 
     class OrgDatabase {
-      - organizationMap : HashMap<String, Organization>
+      - organizationMap : ConcurrentHashMap<String, Organization>
+      - createdEvents : ArrayList<>()
+      - subscribedOrgs : ArrayList<>()
+      - isSampleDataLoaded : bool 
       --
       + addEventToOrganization()
       + getAllEvents()
-      + getOrganization()
-      + addOrganization()
-      + loadSampleOrganization()
+      +getAllOrganizations()
+      +addSubscribedOrg(Organization org)
+      +removeSubscribedOrg(Organization org)
+      +getSubscribedOrgs()
+      +addCreateEvent(Event event) 
+      +getCreatedEventForOrg(String orgName)
+      +getSubscribedEvents()
+      +getAllEvents()
+      +getEventByTitle(String title) 
+      +deleteEvent(Event event) 
+      +loadDatabase(Context context) 
+      + getOrganization(String orgName)
+      + addOrganization(Organization organization)
+      + loadSampleData()
     }
   }
 
@@ -204,8 +243,112 @@ package "model" {
       + displayFragment(Fragment)
       + getRootView() : View
     }
+    
+    class OrganizationDescriptionFragment{
+    - binding : FragmentOrgDescriptionBinding
+    - listener : OrganizationDescriptionUI
+    - organization : Organization 
+    --
+    +newInstance(String organizationName, Sting organizationDescription)
+    +setListener(OrganizationDescriptionUI listener) 
+    +onCreateView(LayoutInflater inflater, ViewGroup container, Bundlde savedInstanceState
+    +onViewCreated(View view, Bundle savedInstanceState)
+    +onDestroyView()
+    
+    }
+    
+    interface IOrganizationDescriptionUI{
+    --
+    +onReturnToFindOrganization()
+    +onToggleSubscription(Organization organization, boolean isSubscribed)
+    
+    
+    }
+    
+    class PasscodeFragment{
+    - passcodeEditText : EditText
+    - submitButton : Button
+    - backButton : Button
+    - listener : PasscodeUI
+    --
+    +setListener(PasscodeUI listener) 
+    +onCreateView(LayoutInflater inflater, ViewGroup container, Bundlde savedInstanceState 
+    }
+    
+    interface IPasscodeUI{
+    --
+    +onPasscodeSubmitted(String passcode)
+    +onReturnToWelcomeFragment()
+    }
 
-    ControllerActivity ..|> WelcomeFragmentListener
+    
+ 
+  }
+  
+  package "persistence"{
+    class "FirestoreFacade"{
+    - EVENTS_COLLECTION : String
+    - eventsCRef : CollectionReference
+    --
+    +getEventDocId(Event event) 
+    +makeDocID(String title, String date, String time)
+    +saveEvent(Event event)
+    +loadAllEvents(DataListener listener)
+    +getEventByTitleDateTime(String title, String date, String time, Datalistener listener)
+    + deleteEvent(String title, String date, String time, BinaryResultListener listener) 
+    }
+    
+    class "LocalStorageFacade"{
+    - EVENTS_FNAME : String
+    - file : File
+    --
+    +LocalStorageFacacde(Context context)
+    +saveEvent(Event event)
+    + loadAllEvents(DataListener listener)
+    +getEventByTitletDateTime(String title, String date, String time, DataListener listener)
+    +deleteEvent(String title, String date, String time, DataListener listener)
+    }
+    
+    interface "IPersistenceFacade"{
+    --
+    +saveEvent(Event event)
+    +loadAllEvents(Datalistener listener)
+    +getEventByTitleDateTime(String title, String date, String time, Datalistener listener)
+    +deleteEvent(String title, String date, String time, BinaryResultListener listener) 
+    
+    }
+  }
+  
+  package "controller"{
+    class ControllerActivity{
+    - mainUI MainUI
+    - lastUsedOrgName String
+    - orgDescriptionFragments Hashmap<>()
+    -- 
+    +onCreate(savedInstanceState Bundle)
+    +onStudentSelected()
+    +onEventPlannerSelected()
+    +onCreateEventSelected(String orgName, int orgPin)
+    +onCancelCreateEvent()
+    +onSubmitCreateEvent()
+    +onAddDetails()
+    +onOrgReturnToEventPlanner()
+    +onMainScreenSelected()
+    +onReturnToWelcomeFragment()
+    +onReturnToFindOrganization()
+    +onReturnToEventPlanner(
+    +onPasscodeSubmitted(String passcode)
+    +onOrganizationSelected(String orgName, String orgDescription)
+    +onToggleSubscription(Organization org, boolean isSubscribed)
+    +onEditEventSelected(Event event)
+    +onUpdateEventDetails(Event event, String title,String descr, String location, LocalDate date, LocalTime time)
+    +onSubmitEditEvent()
+    +onCancelEditEvent()
+    +onDeleteEvent(Event event)
+    +onEventSelected(String eventTitle)   
+  }
+  
+     ControllerActivity ..|> WelcomeFragmentListener
     ControllerActivity ..|> EventPlannerFragmentListener
     ControllerActivity ..|> FindOrganizationUIListener
     ControllerActivity ..|> CreateEventUIListener
@@ -213,53 +356,24 @@ package "model" {
     CreateEventAdapter --> EventViewHolder
     FindOrganizationFragment ..|> FindOrganizationUIListener
     OrganizationAdapter --> OrganizationViewHolder
- 
-  }
-  
-  package "controller"{
-    class ControllerActivity{
-    +onCreate(savedInstanceState Bundle)
-    +onStudentSelected()
-    +onEventPlannerSelected()
-    +onCreateEventSelected()
-    +onCancelCreateEvent()
-    +onSubmitCreateEvent()
-    +onAddDetails()
-    +onOrgReturnToEventPlanner
-    +onMainScreenSelcted()
-    {
-  }
-  
-     
-ControllerActivity --> MainUI : uses
-ControllerActivity --> EventPlannerFragment : displays
-ControllerActivity --> WelcomeFragment : displays
-ControllerActivity --> FindOrganizationFragment : displays
-ControllerActivity --> OrgDatabase : uses
-ControllerActivity --> Organization : creates
-ControllerActivity --> Event : creates
-MainUI --> Fragment : manages
+    
+ControllerActivity --> MainUI : manages UI
+    ControllerActivity --> OrgDatabase : uses
+    ControllerActivity --> Event : creates/modifies
+    ControllerActivity --> Organization : selects
+
+    ControllerActivity ..|> WelcomeFragmentListener
+    ControllerActivity ..|> EventPlannerFragmentListener
+    ControllerActivity ..|> FindOrganizationUIListener
+    ControllerActivity ..|> CreateEventUIListener
+    ControllerActivity ..|> IPasscodeUI
+    ControllerActivity ..|> IOrganizationDescriptionUI
+Organization "1" *-- "*" Event : events
+OrgDatabase "1" *-- "*" Organization : organizationMap
+
 
 }
 @enduml
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 @enduml
 ```
