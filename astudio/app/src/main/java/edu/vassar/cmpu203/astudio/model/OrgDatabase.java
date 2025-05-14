@@ -13,20 +13,29 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class OrgDatabase {
 
-    /** Map storing organizations by their name. */
+    /**
+     * Map storing organizations by their name.
+     */
     private static final Map<String, Organization> organizationMap = new ConcurrentHashMap<>();
 
-    /** List of events created by the user. */
+    /**
+     * List of events created by the user.
+     */
     private static final List<Event> createdEvents = Collections.synchronizedList(new ArrayList<>());
 
-    /** List of organizations the user is subscribed to. */
+    /**
+     * List of organizations the user is subscribed to.
+     */
     private static final List<Organization> subscribedOrgs = new ArrayList<>();
 
-    /** Flag to prevent reloading sample data more than once. */
+    /**
+     * Flag to prevent reloading sample data more than once.
+     */
     private static boolean isSampleDataLoaded = false;
 
     /**
      * Adds an organization to the database.
+     *
      * @param organization The organization to add.
      */
     public static void addOrganization(Organization organization) {
@@ -35,6 +44,7 @@ public class OrgDatabase {
 
     /**
      * Retrieves an organization by its name.
+     *
      * @param orgName The name of the organization.
      * @return The corresponding Organization object, or null if not found.
      */
@@ -53,6 +63,7 @@ public class OrgDatabase {
 
     /**
      * Adds an organization to the user's list of subscribed organizations.
+     *
      * @param org The organization to subscribe to.
      */
     public static void addSubscribedOrg(Organization org) {
@@ -63,6 +74,7 @@ public class OrgDatabase {
 
     /**
      * Removes an organization from the user's subscribed list.
+     *
      * @param org The organization to unsubscribe from.
      */
     public static void removeSubscribedOrg(Organization org) {
@@ -72,13 +84,13 @@ public class OrgDatabase {
     /**
      * @return A list of organizations the user is currently subscribed to.
      */
-
     public static List<Organization> getSubscribedOrgs() {
         return new ArrayList<>(subscribedOrgs);
     }
 
     /**
      * Adds an event to the list of created events.
+     *
      * @param event The event to add.
      */
     public static void addCreatedEvent(Event event) {
@@ -87,6 +99,7 @@ public class OrgDatabase {
 
     /**
      * Gets all created events associated with a specific organization.
+     *
      * @param orgName The organization's name.
      * @return A list of matching events.
      */
@@ -134,7 +147,8 @@ public class OrgDatabase {
     }
 
     /**
-     * Searches for an event by its title
+     * Searches for an event by its title.
+     *
      * @param title The event title to search for.
      * @return The matching Event, or null if none found.
      */
@@ -160,7 +174,8 @@ public class OrgDatabase {
     }
 
     /**
-     * Deletes an event from the created list and from the associated organization
+     * Deletes an event from the created list and from the associated organization.
+     *
      * @param event The event to delete.
      */
     public static void deleteEvent(Event event) {
@@ -181,11 +196,14 @@ public class OrgDatabase {
 
     /**
      * Loads sample and CSV-imported organization data into the database.
+     *
      * @param context Android context for file access.
      */
     public static void loadDatabase(Context context) {
         organizationMap.clear();
 
+        // Uncomment to load the sample database
+        // Comment again to prevent app from retrieving data
         if (!isSampleDataLoaded) {
             loadSampleData();
             isSampleDataLoaded = true;
@@ -194,52 +212,25 @@ public class OrgDatabase {
         OrgCSVImporter.importFromCSV(context);
     }
 
+
     /**
      * Populates the database with a set of sample organizations and events.
      */
     private static void loadSampleData() {
-        Organization asianStudentsAlliance = new Organization("ASA");
-        Organization barefootFireflies = new Organization("Barefoot Fireflies");
-        Organization bigKidz = new Organization("Big K!dz");
-        Organization camerata = new Organization("Camerata");
-        Organization ceramicsClub = new Organization("Ceramics Club");
-        Organization challahForHunger = new Organization("Challah For Hunger");
-        Organization chineseStudentCommunity = new Organization("CSC");
-        Organization choice = new Organization("CHOICE");
-        Organization climbingTeam = new Organization("Climbing Team");
-        Organization coalesceDanceEnsemble = new Organization("Coalesce");
+        Organization aircapella = new Organization("Aircapella");
+        Organization bsu = new Organization("BSU");
+        Organization contrast = new Organization("Contrast");
         Organization hype = new Organization("HYPE");
-        Organization portrait = new Organization("Portrait");
-        Organization icedBrew = new Organization("Iced Brew");
 
-        OrgDatabase.addOrganization(asianStudentsAlliance);
-        OrgDatabase.addOrganization(barefootFireflies);
-        OrgDatabase.addOrganization(bigKidz);
-        OrgDatabase.addOrganization(camerata);
-        OrgDatabase.addOrganization(ceramicsClub);
-        OrgDatabase.addOrganization(challahForHunger);
-        OrgDatabase.addOrganization(chineseStudentCommunity);
-        OrgDatabase.addOrganization(choice);
-        OrgDatabase.addOrganization(climbingTeam);
-        OrgDatabase.addOrganization(coalesceDanceEnsemble);
+        OrgDatabase.addOrganization(aircapella);
+        OrgDatabase.addOrganization(bsu);
+        OrgDatabase.addOrganization(contrast);
         OrgDatabase.addOrganization(hype);
-        OrgDatabase.addOrganization(portrait);
-        OrgDatabase.addOrganization(icedBrew);
 
-        OrgDatabase.addCreatedEvent(new Event(asianStudentsAlliance, "ASA Cultural Night", "A celebration of Asian culture with performances and food", "Vassar Auditorium", LocalDate.of(2025, 5, 18), LocalTime.of(18, 0)));
-        OrgDatabase.addCreatedEvent(new Event(barefootFireflies, "Barefoot Fireflies Performance", "A circus performance featuring juggling, fire spinning, and acro-balancing", "Quad Stage", LocalDate.of(2025, 5, 15), LocalTime.of(20, 0)));
-        OrgDatabase.addCreatedEvent(new Event(bigKidz, "Big K!dz Comedy Show", "A night of sketch comedy featuring Vassar's oldest sketch group", "Campus Theater", LocalDate.of(2025, 5, 11), LocalTime.of(21, 0)));
-        OrgDatabase.addCreatedEvent(new Event(camerata, "Early Music Concert", "A performance by the Camerata early music ensemble", "Music Hall", LocalDate.of(2025, 5, 17), LocalTime.of(20, 0)));
-        OrgDatabase.addCreatedEvent(new Event(ceramicsClub, "Pottery Workshop", "A hands-on pottery workshop to learn new techniques", "Ceramics Studio", LocalDate.of(2025, 5, 8), LocalTime.of(14, 0)));
-        OrgDatabase.addCreatedEvent(new Event(chineseStudentCommunity, "Chinese New Year Celebration", "A celebration of the Lunar New Year with performances and food", "Campus Center", LocalDate.of(2025, 5, 21), LocalTime.of(18, 0)));
-        OrgDatabase.addCreatedEvent(new Event(choice, "Safer Sex Education Workshop", "A workshop providing information on safer sex practices", "Health Center", LocalDate.of(2025, 5, 10), LocalTime.of(15, 0)));
-        OrgDatabase.addCreatedEvent(new Event(climbingTeam, "Climbing Gym Social", "A fun evening of climbing and socializing", "Vassar Climbing Gym", LocalDate.of(2025, 5, 12), LocalTime.of(19, 0)));
-        OrgDatabase.addCreatedEvent(new Event(hype, "Intro to Hip-Hop Workshop", "Beginner-friendly hip-hop class led by HYPE dancers", "Main Gym", LocalDate.of(2025, 5, 13), LocalTime.of(17, 0)));
-        OrgDatabase.addCreatedEvent(new Event(hype, "Hip-Hop on the Quad", "Outdoor dance performance showcasing student choreography", "Residential Quad", LocalDate.of(2025, 5, 15), LocalTime.of(16, 0)));
-        OrgDatabase.addCreatedEvent(new Event(hype, "POC Dance Collaboration", "A collaboration between HYPE and ALANA orgs to celebrate hip-hop’s roots", "Villard Room", LocalDate.of(2025, 5, 17), LocalTime.of(18, 0)));
-        OrgDatabase.addCreatedEvent(new Event(portrait, "Portrait Writing Workshop", "Collaborative writing session exploring Asian American identity", "Library Collaboration Room", LocalDate.of(2025, 5, 12), LocalTime.of(16, 0)));
-        OrgDatabase.addCreatedEvent(new Event(icedBrew, "Learn to Skate Night", "Free lessons and open skate for all skill levels", "Poughkeepsie Ice Arena", LocalDate.of(2025, 5, 12), LocalTime.of(20, 0)));
-        OrgDatabase.addCreatedEvent(new Event(icedBrew, "Figure Skating Showcase", "Performance by students and local skaters", "Poughkeepsie Ice Arena", LocalDate.of(2025, 5, 16), LocalTime.of(18, 30)));
-        OrgDatabase.addCreatedEvent(new Event(coalesceDanceEnsemble, "Dance Showcase", "A performance by the Coalesce Dance Ensemble", "Dance Theater", LocalDate.of(2025, 5, 16), LocalTime.of(20, 0)));
+        OrgDatabase.addCreatedEvent(Event.createNew(aircapella, "AirCappella Concert", "Join us for a night of whistling music!", "Chicago 231", LocalDate.of(2025, 5, 20), LocalTime.of(19, 0)));
+        OrgDatabase.addCreatedEvent(Event.createNew(bsu, "Black History Month Celebration", "A night of performances and speakers celebrating Black culture and history.", "CCMPR", LocalDate.of(2025, 5, 12), LocalTime.of(18, 0)));
+        OrgDatabase.addCreatedEvent(Event.createNew(contrast, "Annual Fashion Show", "Come see the latest trends in Vassar's fashion!", "The Loeb", LocalDate.of(2025, 5, 14), LocalTime.of(21, 0)));
+        OrgDatabase.addCreatedEvent(Event.createNew(hype, "Hip-Hop on the Quad", "Outdoor dance performance showcasing original choreography of hip-hop.", "Residential Quad", LocalDate.of(2025, 5, 15), LocalTime.of(16, 0)));
+        OrgDatabase.addCreatedEvent(Event.createNew(hype, "Intro to Hip-Hop Workshop", "A beginner-friendly hip-hop class for anyone interested in learning the basics of dance.", "Kenyon Hall Studio 2", LocalDate.of(2025, 5, 13), LocalTime.of(17, 0)));
     }
 }

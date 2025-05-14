@@ -25,7 +25,7 @@ import edu.vassar.cmpu203.astudio.model.Organization;
 
 /**
  * Fragment for browsing and searching organizations and events.
- * Allows filtering between subscribed and non subscribed organizations,
+ * Allows filtering between subscribed and non-subscribed organizations,
  * and supports searching by event title or organization name.
  */
 public class FindOrganizationFragment extends Fragment implements FindOrganizationUI {
@@ -115,6 +115,11 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         List<Event> events = subscribedOnly ? OrgDatabase.getSubscribedEvents() : OrgDatabase.getAllEvents();
         organizationAdapter.setOrganizations(organizations);
         eventAdapter.setEvents(events);
+
+        // Show toast only if neither events nor organizations are found
+        if (organizations.isEmpty() && events.isEmpty()) {
+            Toast.makeText(getContext(), "No organizations or events found.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     /**
@@ -148,6 +153,7 @@ public class FindOrganizationFragment extends Fragment implements FindOrganizati
         eventAdapter.setEvents(filteredEvents);
         organizationAdapter.setOrganizations(filteredOrgs);
 
+        // Show toast only if neither events nor organizations are found in search results
         if (normalizedQuery.length() > 0 && filteredEvents.isEmpty() && filteredOrgs.isEmpty()) {
             Toast.makeText(getContext(), "No events or organizations found.", Toast.LENGTH_SHORT).show();
         }

@@ -1,36 +1,31 @@
+
 package edu.vassar.cmpu203.astudio.controller;
 
 import android.os.Bundle;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import edu.vassar.cmpu203.astudio.model.OrgDatabase;
 import edu.vassar.cmpu203.astudio.model.Organization;
 import edu.vassar.cmpu203.astudio.model.Event;
-import edu.vassar.cmpu203.astudio.view.*;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.firestore.CollectionReference;
-import com.google.firebase.firestore.DocumentSnapshot;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.Query;
-import com.google.firebase.firestore.QuerySnapshot;
 import edu.vassar.cmpu203.astudio.persistence.FirestoreFacade;
-
-import java.util.Arrays;
-import java.util.Map;
-
+import edu.vassar.cmpu203.astudio.persistence.PersistenceFacade;
+import edu.vassar.cmpu203.astudio.view.*;
 
 /**
- * Main controller for the app, responsible for handling navigation between fragments,
- * interfacing with the OrgDatabase, and responding to user interactions.
+ * ControllerActivity is the main activity of the app that manages user interactions and
+ * navigates between various UI fragments. It acts as the controller in for
+ * (UI fragments) and the model (OrgDatabase and events).
  */
 
 
@@ -44,33 +39,58 @@ public class ControllerActivity extends AppCompatActivity implements
         EventDescriptionUI,
         PasscodeUI {
 
+    /** Main UI handler for fragment display */
     private MainUI mainUI;
+
+    /** Keeps track of the last organization the user interacted with */
     private String lastUsedOrgName;
+
+    /** organization description fragments to avoid recreation */
     private final Map<String, OrganizationDescriptionFragment> orgDescriptionFragments = new HashMap<>();
 
-    /**
-     * Called when the activity is starting.
-     *
-     * @param savedInstanceState If non-null, this activity is being re-initialized
-     * from a previous saved state as given.
-     */
+    /** Facade for data persistence operations */
+    private PersistenceFacade persistenceFacade;
 
+    /**
+     * Initializes the controller, sets up the main UI, loads events from Firestore,
+     * and displays the welcome screen.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         this.mainUI = new MainUI(this);
         setContentView(this.mainUI.getRootView());
+        this.persistenceFacade = new FirestoreFacade();
+
+        // Load events from Firestore
+        this.persistenceFacade.loadEvents(new PersistenceFacade.DataListener<List<Event>>() {
+            @Override
+            public void onDataReceived(@NonNull List<Event> events) {
+                for (Event event : events) {
+                    Organization org = OrgDatabase.getOrganization(event.getOrganization().getName());
+                    if (org == null) {
+                        org = new Organization(event.getOrganization().getName());
+                        org.setPin(event.getOrganization().getPin());
+                        OrgDatabase.addOrganization(org);
+                    }
+                    org.addEvent(event);
+                    OrgDatabase.addCreatedEvent(event);
+                }
+                Log.d("ControllerActivity", "Events loaded successfully from Firestore.");
+            }
+
+            @Override
+            public void onNoDataFound() {
+                Log.d("ControllerActivity", "No events found in Firestore.");
+            }
+        });
 
         WelcomeFragment welcomeFragment = new WelcomeFragment();
         welcomeFragment.setListener(this);
         this.mainUI.displayFragment(welcomeFragment);
     }
 
-    /**
-     * Called when the student user selects their role.
-     * Navigates to the FindOrganizaion fragment
-     */
-
+    /** Callback when the student role is selected, navigates to organization search. */
     @Override
     public void onStudentSelected() {
         FindOrganizationFragment fragment = new FindOrganizationFragment();
@@ -78,11 +98,7 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(fragment);
     }
 
-    /**
-     * Called when the event planner role is selected.
-     * Navigates to the PasscodeFragment
-     */
-
+    /** Callback when the event planner role is selected, navigates to passcode input. */
     @Override
     public void onEventPlannerSelected() {
         PasscodeFragment fragment = new PasscodeFragment();
@@ -90,10 +106,7 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(fragment);
     }
 
-    /**
-     * Navigates back to the WelcomeFragment
-     */
-
+    /** Navigates back to the welcome screen. */
     @Override
     public void onReturnToWelcomeFragment() {
         WelcomeFragment fragment = new WelcomeFragment();
@@ -101,10 +114,7 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(fragment);
     }
 
-    /**
-     * Returns to FindOrganizationFragment
-     */
-
+    /** Navigates back to the organization search screen. */
     @Override
     public void onReturnToFindOrganization() {
         FindOrganizationFragment fragment = new FindOrganizationFragment();
@@ -112,9 +122,7 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(fragment);
     }
 
-    /**
-     * Returns to the EventPlannerFragment using the last accessed organization (organization associated with code)
-     */
+    /** Navigates back to the event planner screen using the last accessed organization. */
     public void onReturnToEventPlanner() {
         if (this.lastUsedOrgName != null) {
             Organization org = OrgDatabase.getOrganization(lastUsedOrgName);
@@ -127,11 +135,10 @@ public class ControllerActivity extends AppCompatActivity implements
     }
 
     /**
-     * Called after a passcode is submitted
+     * Verifies the passcode entered by the user and navigates to the appropriate event planner UI.
      *
-     * @param passcode The submitted passcode string.
+     * @param passcode The passcode entered by the user.
      */
-
     @Override
     public void onPasscodeSubmitted(String passcode) {
         passcode = passcode.trim();
@@ -156,14 +163,12 @@ public class ControllerActivity extends AppCompatActivity implements
         }
     }
 
-
     /**
-     * Displays the OrganizationDescriptionFragment for the selected organization.
+     * Displays the description screen for the selected organization.
      *
-     * @param orgName       The name of the organization.
+     * @param orgName        The name of the organization.
      * @param orgDescription The description of the organization.
      */
-
     @Override
     public void onOrganizationSelected(String orgName, String orgDescription) {
         OrganizationDescriptionFragment fragment = orgDescriptionFragments.get(orgName);
@@ -177,14 +182,12 @@ public class ControllerActivity extends AppCompatActivity implements
         this.mainUI.displayFragment(fragment);
     }
 
-
     /**
-     * Called when the user toggles their subscription to an organization.
+     * Updates the subscription status for the given organization.
      *
-     * @param org           The organization being subscribed/unsubscribed to.
-     * @param isSubscribed  Whether the organization is now subscribed.
+     * @param org          The organization.
+     * @param isSubscribed True if the organization is being subscribed to, false otherwise.
      */
-
     public void onToggleSubscription(Organization org, boolean isSubscribed) {
         if (isSubscribed) {
             OrgDatabase.addSubscribedOrg(org);
@@ -193,13 +196,7 @@ public class ControllerActivity extends AppCompatActivity implements
         }
     }
 
-    /**
-     * Called when event planner wants to create an event under the organization
-     *
-     * @param orgName The org the event is added to
-     * @param orgPin the pin associated with the org
-     */
-
+    /** Displays the Create Event UI for a given organization. */
     @Override
     public void onCreateEventSelected(String orgName, int orgPin) {
         CreateEventFragment fragment = CreateEventFragment.newInstance(orgName, orgPin);
@@ -208,17 +205,8 @@ public class ControllerActivity extends AppCompatActivity implements
     }
 
     /**
-     * Called when event details are submitted in the CreateEventFragment
-     *
-     * @param orgName     The name of the organization.
-     * @param orgPin      The PIN of the organization.
-     * @param title  The title of the event.
-     * @param desc The event description.
-     * @param location    The location of the event.
-     * @param date        The date of the event.
-     * @param time        The time of the event.
+     * Creates a new event and adds it to the organization's list and persistence layer.
      */
-
     @Override
     public void onAddDetails(String orgName, int orgPin, String title, String desc, String location, LocalDate date, LocalTime time) {
         Organization org = OrgDatabase.getOrganization(orgName);
@@ -228,39 +216,29 @@ public class ControllerActivity extends AppCompatActivity implements
             OrgDatabase.addOrganization(org);
         }
 
-        Event event = new Event(org, title, desc, location, date, time);
+        String id = UUID.randomUUID().toString();
+        Event event = new Event(id, org, title, desc, location, date, time);
         org.addEvent(event);
         OrgDatabase.addCreatedEvent(event);
+        this.persistenceFacade.saveEvent(event);
 
         this.lastUsedOrgName = orgName;
         onReturnToEventPlanner();
     }
 
-    /**
-     * Called when the user cancels creating an event.
-     */
-
+    /** Handles cancellation of event creation and navigates back. */
     @Override
     public void onCancelCreateEvent() {
         onReturnToEventPlanner();
     }
 
-
-    /**
-     * Called when the user submits a new event.
-     */
-
+    /** Handles successful submission of event creation and navigates back. */
     @Override
     public void onSubmitCreateEvent() {
         onReturnToEventPlanner();
     }
 
-    /**
-     * Called when the user selects an event to edit.
-     *
-     * @param event The selected event to be edited.
-     */
-
+    /** Opens the Edit Event screen with the selected event. */
     @Override
     public void onEditEventSelected(Event event) {
         EditEventFragment fragment = EditEventFragment.newInstance(event);
@@ -269,16 +247,8 @@ public class ControllerActivity extends AppCompatActivity implements
     }
 
     /**
-     * Called when the user updates the details of an event.
-     *
-     * @param event     The event being edited.
-     * @param title     New title.
-     * @param desc      New description.
-     * @param location  New location.
-     * @param date      New date.
-     * @param time      New time.
+     * Updates the event with new values and saves it to the persistence layer.
      */
-
     @Override
     public void onUpdateEventDetails(Event event, String title, String desc, String location, LocalDate date, LocalTime time) {
         event.setTitle(title);
@@ -286,42 +256,32 @@ public class ControllerActivity extends AppCompatActivity implements
         event.setLocation(location);
         event.setDate(date);
         event.setTime(time);
+        this.persistenceFacade.saveEvent(event);
     }
 
-
-    /**
-     * Called when the user submits the edited event.
-     */
-
+    /** Confirms edit submission and navigates back with a toast notification. */
     @Override
     public void onSubmitEditEvent() {
         Toast.makeText(this, "Event details updated successfully!", Toast.LENGTH_SHORT).show();
         onReturnToEventPlanner();
     }
 
-    /**
-     * Called when the event planner cancels editing an event.
-     */
-
+    /** Cancels the edit and navigates back. */
     @Override
     public void onCancelEditEvent() {
         onReturnToEventPlanner();
     }
 
-    /**
-     * Called when the event planner deletes an event.
-     *
-     * @param event The event to delete.
-     */
-
+    /** Deletes the given event from both the local model and the persistence layer. */
     @Override
     public void onDeleteEvent(Event event) {
         OrgDatabase.deleteEvent(event);
+        this.persistenceFacade.deleteEvent(event);
         onReturnToEventPlanner();
     }
 
     /**
-     * Called when an event is selected by title to display its description.
+     * Displays the event description for the selected event.
      *
      * @param eventTitle The title of the selected event.
      */
