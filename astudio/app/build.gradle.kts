@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -26,14 +27,19 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     buildFeatures{
         viewBinding = true
         dataBinding = true
     }
+
+    testOptions {
+        animationsDisabled = true
+    }
+
 }
 
 dependencies {
@@ -45,7 +51,14 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-    // https://mvnrepository.com/artifact/org.apache.commons/commons-csv
-    implementation("org.apache.commons:commons-csv:1.14.0")
+    implementation ("com.opencsv:opencsv:5.7.1")
+
+    // fixes issue with Espresso testing in Firestore applications
+    androidTestImplementation ("androidx.test.espresso:espresso-contrib:3.5.1"){
+        exclude("com.google.protobuf","protobuf-lite")
+    }
+
+    implementation(platform("com.google.firebase:firebase-bom:33.13.0"))
+    implementation("com.google.firebase:firebase-firestore:25.1.4")
 
 }

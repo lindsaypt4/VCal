@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "50792915899",
+    "project_id": "astudio-1d650",
+    "storage_bucket": "astudio-1d650.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:50792915899:android:819d84b8491467993ada9e",
+        "android_client_info": {
+          "package_name": "edu.vassar.cmpu203.astudio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1uInOLnNsugm6psYua4_pudJ1h9IOkjg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
